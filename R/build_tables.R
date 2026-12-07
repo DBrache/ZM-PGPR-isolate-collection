@@ -373,6 +373,54 @@ pangenome_figures <- tibble(file = sort(list.files(fig_dir))) |>
          group = if_else(file %in% c("plant_growth_promoting_genes.svg", "pan_matrix_presence_absence.png", "nif_dotplot.png"), "summary", "gallery")) |>
   select(run, file, title, group, path)
 
+# ---- genes (Prokka 1.14.6 + eggNOG-mapper 2.1.12), for the gene search -------------------------
+# Source: data-raw/genes/<isolate number>.tsv.gz, written by cleanup/extract_genes.R from the Box originals.
+# Outputs: data/genes/<isolate_id>.csv (every CDS and RNA feature of one genome), data/gene_isolates.csv
+# (the genomes covered, in a fixed order) and data/gene_catalogue.csv (one row per distinct type + gene name +
+# product, with the number of copies in each genome).
+gene_files <- list.files(file.path(raw, "genes"), pattern = "\\.tsv\\.gz$", full.names = TRUE)
+genes_all <- map_dfr(gene_files, \(f) read_tsv(f, col_types = cols(.default = "c"), na = "", progress = FALSE) |>
+                       mutate(isolate_id = canon(as.integer(str_extract(basename(f), "^\\d+"))))) |>
+  transmute(isolate_id, locus_tag, type = ftype, length_bp, gene, product, ec_number, cog,
+            kegg_ko = str_replace_all(kegg_ko, ",", "|"), eggnog_name, eggnog_description)
+gene_isolates <- genes_all |> group_by(isolate_id) |>
+  summarise(features = n(), cds = sum(type == "CDS"), cds_with_gene_name = sum(type == "CDS" & !is.na(gene)),
+            cds_with_ko = sum(type == "CDS" & !is.na(kegg_ko)), .groups = "drop") |>
+  arrange(isolate_id) |> mutate(position = row_number(), .before = 1)
+# Prokka numbers repeated gene names within a genome (lysA_1, lysA_2); the catalogue uses the name without the number.
+gkey <- genes_all |> mutate(gene = str_remove(gene, "_\\d+$"))
+top1 <- function(col) gkey |> filter(!is.na(.data[[col]])) |> count(type, gene, product, v = .data[[col]]) |>
+  group_by(type, gene, product) |> slice_max(n, n = 1, with_ties = FALSE) |> ungroup() |> select(type, gene, product, !!col := v)
+top_ko <- gkey |> filter(!is.na(kegg_ko)) |> separate_rows(kegg_ko, sep = "\\|") |> count(type, gene, product, kegg_ko) |>
+  group_by(type, gene, product) |> slice_max(n, n = 3, with_ties = FALSE) |> summarise(kegg_ko = paste(kegg_ko, collapse = "|"), .groups = "drop")
+gcount <- gkey |> count(type, gene, product, isolate_id, name = "copies")
+gene_catalogue <- gcount |> group_by(type, gene, product) |> summarise(n_isolates = n(), copies = sum(copies), .groups = "drop")
+gm <- matrix(0L, nrow(gene_catalogue), nrow(gene_isolates))
+gm[cbind(match(paste(gcount$type, gcount$gene, gcount$product), paste(gene_catalogue$type, gene_catalogue$gene, gene_catalogue$product)),
+         match(gcount$isolate_id, gene_isolates$isolate_id))] <- gcount$copies
+# per_isolate: one digit per genome in gene_isolates.csv order; the number of copies, 9 meaning nine or more.
+gene_catalogue <- gene_catalogue |> mutate(per_isolate = apply(pmin(gm, 9L), 1, paste, collapse = "")) |>
+  left_join(top1("ec_number"), by = c("type", "gene", "product")) |> left_join(top1("cog"), by = c("type", "gene", "product")) |>
+  left_join(top_ko, by = c("type", "gene", "product")) |> left_join(top1("eggnog_name"), by = c("type", "gene", "product")) |>
+  select(type, gene, product, ec_number, cog, kegg_ko, eggnog_name, n_isolates, copies, per_isolate) |>
+  arrange(desc(n_isolates), desc(copies), gene, product) |>
+  # The catch-all rows mix thousands of unrelated genes; a "most common" annotation for them means nothing.
+  mutate(across(c(ec_number, cog, kegg_ko, eggnog_name), \(x) if_else(is.na(gene) & product %in% c("hypothetical protein", "putative protein"), NA_character_, x)))
+# ko_catalogue: one row per KEGG ortholog assigned by eggNOG-mapper, whatever Prokka called the gene. A gene with
+# several KOs counts under each. name and description are the most common eggNOG values for that KO.
+kkey <- genes_all |> filter(!is.na(kegg_ko)) |> separate_rows(kegg_ko, sep = "\\|")
+kcount <- kkey |> count(kegg_ko, isolate_id, name = "copies")
+ktop <- function(col) kkey |> filter(!is.na(.data[[col]])) |> count(kegg_ko, v = .data[[col]]) |> group_by(kegg_ko) |>
+  slice_max(n, n = 1, with_ties = FALSE) |> ungroup() |> select(kegg_ko, !!col := v)
+ko_catalogue <- kcount |> group_by(kegg_ko) |> summarise(n_isolates = n(), copies = sum(copies), .groups = "drop")
+km <- matrix(0L, nrow(ko_catalogue), nrow(gene_isolates))
+km[cbind(match(kcount$kegg_ko, ko_catalogue$kegg_ko), match(kcount$isolate_id, gene_isolates$isolate_id))] <- kcount$copies
+ko_catalogue <- ko_catalogue |> mutate(per_isolate = apply(pmin(km, 9L), 1, paste, collapse = "")) |>
+  left_join(ktop("eggnog_name"), by = "kegg_ko") |> left_join(ktop("eggnog_description"), by = "kegg_ko") |>
+  left_join(ktop("product") |> rename(prokka_product = product), by = "kegg_ko") |>
+  select(kegg_ko, eggnog_name, eggnog_description, prokka_product, n_isolates, copies, per_isolate) |>
+  arrange(desc(n_isolates), desc(copies), kegg_ko)
+
 # ---- papers.csv ------------------------------------------------------------------------------
 paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))
 # MRA isolates: the six run folders in Jackie_Badillo/Agarivorans_MRA_Assemblies/ (QJM3NY_25, _29, _30, _33,
@@ -428,6 +476,12 @@ check(all(isolates$isolate_id[isolates$has_genome] %in% genomes$isolate_id), "is
 check(all(file.exists(reports$path)), "reports: path does not exist in the repo")
 check(all(file.exists(pangenome_figures$path)) && !anyNA(pangenome_figures$title), "pangenome_figures: missing file or title")
 check(is.logical(assays$result), "assays: result must be TRUE/FALSE/NA")
+check(all(gene_isolates$isolate_id %in% isolates$isolate_id[isolates$has_genome]), "gene_isolates: isolate without a genome")
+check(sum(gene_catalogue$copies) == nrow(genes_all) && sum(gm) == nrow(genes_all), "gene_catalogue: copies do not add up to the gene tables")
+check(all(nchar(gene_catalogue$per_isolate) == nrow(gene_isolates)) && all(nchar(str_remove_all(gene_catalogue$per_isolate, "0")) == gene_catalogue$n_isolates), "gene_catalogue: per_isolate does not match gene_isolates")
+check(all(str_detect(ko_catalogue$kegg_ko, "^K\\d{5}$")) && all(nchar(ko_catalogue$per_isolate) == nrow(gene_isolates)) &&
+        all(nchar(str_remove_all(ko_catalogue$per_isolate, "0")) == ko_catalogue$n_isolates), "ko_catalogue: bad KO id or per_isolate")
+check(!any(str_detect(c(genes_all$product, genes_all$gene), "\\|"), na.rm = TRUE), "genes: pipe character in gene or product")
 
 if (length(problems)) {
   cat("VALIDATION FAILED; nothing written:\n", paste0(" - ", problems, collapse = "\n"), "\n", sep = "")
@@ -446,6 +500,11 @@ write_csv(pangenome_genomes, file.path(out, "pangenome_genomes.csv"), na = "NA")
 write_csv(pangenome_figures, file.path(out, "pangenome_figures.csv"), na = "NA")
 dir.create(file.path(out, "pangenome"), showWarnings = FALSE)
 iwalk(pan, \(x, run) write_csv(x$genes, file.path(out, "pangenome", paste0(run, "_genes.csv")), na = "NA"))
+write_csv(gene_isolates, file.path(out, "gene_isolates.csv"), na = "NA")
+write_csv(gene_catalogue, file.path(out, "gene_catalogue.csv"), na = "NA")
+write_csv(ko_catalogue, file.path(out, "ko_catalogue.csv"), na = "NA")
+dir.create(file.path(out, "genes"), showWarnings = FALSE)
+genes_all |> group_by(isolate_id) |> group_walk(\(x, k) write_csv(x, file.path(out, "genes", paste0(k$isolate_id, ".csv")), na = "NA"))
 write_parquet(annotations, file.path(out, "annotations.parquet"))
 
 cat("Validation passed.\n")
@@ -461,4 +520,5 @@ cat(sprintf("annotations       %d rows, %d isolates\n", nrow(annotations), n_dis
 cat(sprintf("papers.csv        %d papers, %d isolates\n", nrow(papers), length(unique(c(paper_ids, mra_ids)))))
 cat("local genomes with no file_path:", sum(genomes$source == "local_nanopore" & is.na(genomes$file_path)), "\n")
 cat(sprintf("reports.csv       %d reports\n", nrow(reports))); print(count(reports, tool))
+cat(sprintf("genes             %d features in %d genomes; gene_catalogue.csv %d rows; ko_catalogue.csv %d rows\n", nrow(genes_all), nrow(gene_isolates), nrow(gene_catalogue), nrow(ko_catalogue)))
 print(as.data.frame(select(pangenome_runs, run, status, genomes, total_genes, core, soft_core, shell, cloud)))

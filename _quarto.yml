@@ -6,6 +6,7 @@ project:
   resources:
     - "data/*.csv"
     - "data/pangenome/*.csv"
+    - "data/genes/*.csv"
     - "reports/**"
 
 website:
@@ -18,6 +19,8 @@ website:
         text: Isolates
       - href: genomes.qmd
         text: Genomes
+      - href: genes.qmd
+        text: Genes
       - href: assays.qmd
         text: Assays
       - href: metabolism.qmd

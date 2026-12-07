@@ -2,7 +2,7 @@
 title: "Isolates"
 ---
 
-Search by isolate number, any older name (for example `iso229`, `QJM3NY_18`), genus or notes. Click an ID for the isolate's page.
+Search by isolate number, any older name (for example `iso229`, `QJM3NY_18`), genus or notes. Click an ID for the isolate's page. To find isolates by the genes they carry, use the [Genes](genes.qmd) page.
 
 ```{r}
 source("R/site_data.R")

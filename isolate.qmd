@@ -13,6 +13,7 @@ bgc <- annotations |> filter(tool == "antismash") |>
   transmute(isolate_id, run_name = str_extract(feature, "^[^:]+"), region = str_remove(feature, "^[^:]+:"), type = value, position = evidence)
 m2m <- annotations |> filter(tool == "metage2metabo_recon") |> select(isolate_id, feature, value)
 pg <- rd("pangenome_genomes.csv") |> left_join(select(rd("pangenome_runs.csv"), run, label, genomes), by = "run")
+ojs_define(gene_iso_cols = rd("gene_isolates.csv"))
 ojs_define(report_cols = reports, bgc_cols = bgc, m2m_cols = m2m, pg_cols = pg)
 ojs_define(iso_cols = isolates, gen_cols = genomes, assay_cols = assays, pgpt_cols = pgpt,
            ann_cols = filter(annotations, tool == "prokka" | (tool == "eggnog_mapper_kegg" & value != "0")),
@@ -100,6 +101,28 @@ myAnn.length ? htl.html`
 myAnn.some(a => a.tool !== "prokka") ? Inputs.table(myAnn.filter(a => a.tool !== "prokka"), {
   columns: ["feature", "evidence"], header: {feature: "KO", evidence: "Function"},
   format: {feature: k => htl.html`<a href="https://www.genome.jp/entry/${k}">${k}</a>`}, select: false, layout: "auto"
+}) : htl.html``
+```
+
+### Genes {#genes}
+
+```{ojs}
+geneInfo = transpose(gene_iso_cols).find(g => g.isolate_id === id)
+myGenes = geneInfo ? d3.csv(`data/genes/${id}.csv`, g => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, v === "NA" ? "" : k === "length_bp" ? +v : v.replaceAll("|", ", ")]))) : []
+geneInfo ? htl.html`<p><b>${(+geneInfo.cds).toLocaleString()}</b> protein-coding genes (Prokka 1.14.6); ${(+geneInfo.cds_with_gene_name).toLocaleString()} have a gene name and ${(+geneInfo.cds_with_ko).toLocaleString()} a KEGG ortholog (eggNOG-mapper 2.1.12).
+  <a href="data/genes/${id}.csv" download>Download the gene table</a> · <a href="genes.html">Search all genomes</a></p>`
+  : md`No gene table for this isolate. Gene tables exist for the 61 genomes sequenced in the lab.`
+```
+
+```{ojs}
+viewof geneHits = geneInfo ? Inputs.search(myGenes, {placeholder: "Search this genome's genes…", width: 400, query: new URLSearchParams(location.search).get("gene") ?? ""}) : Object.assign(htl.html`<span></span>`, {value: []})
+```
+
+```{ojs}
+geneInfo ? Inputs.table(geneHits, {
+  columns: ["locus_tag", "type", "gene", "product", "ec_number", "cog", "kegg_ko", "eggnog_name", "eggnog_description", "length_bp"],
+  header: {locus_tag: "Locus tag", type: "Type", gene: "Gene", product: "Product (Prokka)", ec_number: "EC", cog: "COG", kegg_ko: "KEGG ortholog", eggnog_name: "eggNOG name", eggnog_description: "eggNOG description", length_bp: "Length (bp)"},
+  format: {gene: g => htl.html`<i>${g}</i>`}, rows: 15, select: false, layout: "auto"
 }) : htl.html``
 ```
 

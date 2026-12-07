@@ -1,0 +1,92 @@
+---
+title: "Genes"
+---
+
+Find out which isolates carry a gene. This covers the **61 genomes sequenced in the lab**, annotated with Prokka 1.14.6 and eggNOG-mapper 2.1.12. The genomes sequenced at JGI are not included yet. A match means an annotation tool gave a gene that name; it is not proof of function, and names transfer poorly between distant bacteria. When it matters, search by KEGG ortholog as well and compare.
+
+```{r}
+source("R/site_data.R")
+comp_names <- str_to_sentence(str_remove(lab("compartment"), "^Zostera marina "))
+gi <- rd("gene_isolates.csv") |>
+  left_join(select(isolates, isolate_id, genus, species, compartment), by = "isolate_id") |>
+  mutate(compartment = unname(comp_names[compartment]))
+ojs_define(gi_cols = gi)
+```
+
+```{ojs}
+gi = transpose(gi_cols).sort((a, b) => +a.position - +b.position)
+modes = [
+  {label: "Gene name or product (Prokka)", file: "data/gene_catalogue.csv", fields: ["gene", "product", "ec_number", "cog"]},
+  {label: "KEGG ortholog (eggNOG-mapper)", file: "data/ko_catalogue.csv", fields: ["kegg_ko", "eggnog_name", "eggnog_description", "prokka_product"]}
+]
+viewof mode = Inputs.radio(modes, {label: "Search in", format: m => m.label, value: modes[0]})
+viewof q = Inputs.text({label: "Search", placeholder: mode === modes[0] ? "for example nifH, nitrogenase, 1.18.6.1" : "for example K02588, nifH, nitrogenase", width: 420, value: new URLSearchParams(location.search).get("q") ?? ""})
+```
+
+```{ojs}
+blank = v => v === "NA" || v == null ? "" : v
+catalogue = d3.csv(mode.file, d => {
+  const r = Object.fromEntries(Object.entries(d).map(([k, v]) => [k, blank(v)]));
+  r.n_isolates = +r.n_isolates; r.copies = +r.copies;
+  r.name = mode === modes[0] ? (r.gene || r.product) : r.kegg_ko;
+  r.text = mode.fields.map(f => r[f]).join(" \u0001 ");
+  return r;
+})
+// Every word typed must start a word somewhere in the searched columns (so nif finds nifH but not "significant").
+terms = q.trim().split(/\s+/).filter(t => t).map(t => new RegExp("(^|[^A-Za-z0-9])" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"))
+results = terms.length ? catalogue.filter(r => terms.every(t => t.test(r.text))) : []
+```
+
+```{ojs}
+terms.length === 0 ? md`Type a gene name, a word from the product, an EC number or a K number. The catalogue holds ${catalogue.length.toLocaleString()} ${mode === modes[0] ? "distinct gene names and products" : "KEGG orthologs"}.`
+  : md`**${results.length.toLocaleString()}** ${mode === modes[0] ? "gene names or products" : "KEGG orthologs"} match.`
+```
+
+```{ojs}
+prokkaTable = () => Inputs.table(results, {
+  columns: ["gene", "product", "type", "ec_number", "cog", "kegg_ko", "eggnog_name", "n_isolates", "copies"],
+  header: {gene: "Gene", product: "Product (Prokka)", type: "Type", ec_number: "EC", cog: "COG", kegg_ko: "Most common KEGG ortholog", eggnog_name: "eggNOG name", n_isolates: "Genomes", copies: "Copies in all genomes"},
+  format: {gene: g => htl.html`<i>${g}</i>`, kegg_ko: k => k.replaceAll("|", ", ")},
+  rows: 15, select: false, layout: "auto"
+})
+koTable = () => Inputs.table(results, {
+  columns: ["kegg_ko", "eggnog_name", "eggnog_description", "prokka_product", "n_isolates", "copies"],
+  header: {kegg_ko: "KEGG ortholog", eggnog_name: "eggNOG name", eggnog_description: "eggNOG description", prokka_product: "Most common Prokka product", n_isolates: "Genomes", copies: "Copies in all genomes"},
+  format: {kegg_ko: k => htl.html`<a href="https://www.genome.jp/entry/${k}" target="_blank" rel="noopener">${k}</a>`},
+  rows: 15, select: false, layout: "auto"
+})
+results.length ? (mode === modes[0] ? prokkaTable() : koTable()) : htl.html``
+```
+
+## Isolates with a match
+
+```{ojs}
+viewof pick = Inputs.select([null, ...results.slice(0, 300)], {label: "Count", format: r => r === null ? `all ${results.length.toLocaleString()} matches` : (mode === modes[0] ? [r.gene, r.product].filter(x => x).join(": ") : [r.kegg_ko, r.eggnog_name].filter(x => x).join(" ")), width: 420})
+viewof showAll = Inputs.toggle({label: "Also list genomes with no match"})
+```
+
+```{ojs}
+counted = pick ? [pick] : results
+perIso = gi.map((g, i) => {
+  const hits = counted.filter(r => r.per_isolate[i] !== "0");
+  const capped = hits.some(r => r.per_isolate[i] === "9");
+  const names = [...new Set(hits.map(r => r.name))];
+  return {...g, matches: hits.length, copies: hits.reduce((s, r) => s + +r.per_isolate[i], 0), capped,
+          which: names.slice(0, 8).join(", ") + (names.length > 8 ? `, and ${names.length - 8} more` : "")};
+})
+withHit = perIso.filter(g => g.matches > 0)
+results.length ? md`**${withHit.length}** of ${gi.length} genomes have at least one match.` : md`Search above to see which isolates carry a gene.`
+```
+
+```{ojs}
+results.length ? Inputs.table(showAll ? perIso : withHit, {
+  columns: ["isolate_id", "genus", "species", "compartment", "matches", "copies", "which"],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", compartment: "Compartment", matches: "Matching genes", copies: "Copies", which: "Which"},
+  format: {isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}&gene=${encodeURIComponent(pick ? pick.name : q.trim())}#genes">${id}</a>`,
+           genus: g => g ? htl.html`<i>${g}</i>` : "", species: s => s ? htl.html`<i>${s}</i>` : "",
+           copies: (c, i, data) => data[i].capped ? `${c}+` : c},
+  sort: "copies", reverse: true, rows: 61, select: false, layout: "auto"
+}) : htl.html``
+```
+
+**How to read this.** *Matching genes* is the number of different gene names (or KEGG orthologs) from the list above that the genome has; *Copies* adds up how many times they occur, and a plus sign means a count was cut off at nine. Prokka numbers repeated names within a genome (`lysA_1`, `lysA_2`); here they are counted together as `lysA`. Clicking an isolate opens its page with its own gene list filtered to the same term. Full tables for download: [gene catalogue](data/gene_catalogue.csv), [KEGG ortholog catalogue](data/ko_catalogue.csv), [genomes covered](data/gene_isolates.csv).

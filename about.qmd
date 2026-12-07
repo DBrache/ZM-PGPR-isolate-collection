@@ -10,7 +10,7 @@ source("R/site_data.R")
 
 Every page is generated from six tables (`isolates`, `genomes`, `assays`, `annotations`, `papers`, `vocab`), which are built by script from the archived project folder on Box (`Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/`; see the `README.md` there). Nothing on the site is typed by hand.
 
-Download the tables: [isolates.csv](data/isolates.csv) · [genomes.csv](data/genomes.csv) · [assays.csv](data/assays.csv) · [papers.csv](data/papers.csv) · [vocab.csv](data/vocab.csv) · [reports.csv](data/reports.csv) · [pangenome_runs.csv](data/pangenome_runs.csv) · [pangenome_genomes.csv](data/pangenome_genomes.csv)
+Download the tables: [isolates.csv](data/isolates.csv) · [genomes.csv](data/genomes.csv) · [assays.csv](data/assays.csv) · [papers.csv](data/papers.csv) · [vocab.csv](data/vocab.csv) · [reports.csv](data/reports.csv) · [pangenome_runs.csv](data/pangenome_runs.csv) · [pangenome_genomes.csv](data/pangenome_genomes.csv) · [gene_catalogue.csv](data/gene_catalogue.csv) · [ko_catalogue.csv](data/ko_catalogue.csv) · [gene_isolates.csv](data/gene_isolates.csv)
 
 ## Isolate IDs
 
@@ -34,6 +34,7 @@ cat(sprintf("- %d JGI samples are not released (awaiting 16S confirmation, in th
 - antiSMASH 7.1.0 reports are available for 20 isolates (21 runs; isolate 87 was run twice). The full reports are served as produced; their GenBank download links do not work here, and no known-cluster comparison was run. The run for isolate 161 did not finish and has no report.
 - Metabolic reconstructions (metage2metabo 1.6.1) cover the 61 locally sequenced genomes. Only the reconstruction step is shown; community analyses are not on the site.
 - Assembly graph images are drawn with Bandage 0.8.1 from the 61 final assembly graphs. The Streptomyces assemblies (372, 384, 385) and Micrococcus 26 have messy ends or plasmids and many graph segments; the archive readme says they need further polishing.
+- The gene search (Genes page) covers the 61 genomes sequenced in the lab: Prokka 1.14.6 gene calls with eggNOG-mapper 2.1.12 KEGG orthologs. Gene names are what the tools assigned and are not checked; the same name can be given to unrelated genes in distant bacteria. The JGI genomes are not included.
 - The pangenome analyses are unpublished. Seven Panaroo runs finished and five did not (see the Pangenome page). The *Agarivorans* figures there are shown as the notebook produced them. In the single all-genome run, isolate 290 was included twice.
 - The assembly for isolate 372 is listed as 371 in one source; this is being checked.
 - The anemone isolates' project number and host line are placeholders.

@@ -52,7 +52,7 @@ location with `archive/`. "Copied" means a copy is in this repo under `data-raw/
 
 | Source | Location | Contains | Feeds | Naming scheme | Copied |
 |---|---|---|---|---|---|
-| Prokka | `P/Prokka_Results/prokka-results/` (61 folders), `All-WGS-gff/`, `isolate_prokka_faa/`, `rename_map.txt`, `tRNA_rRNA_summary.tsv` | Per-genome Prokka output; rRNA/tRNA summary | annotations.parquet | bare number folders; `.faa` by run ID | map, summary |
+| Prokka | `P/Prokka_Results/prokka-results/` (61 folders), `All-WGS-gff/`, `isolate_prokka_faa/`, `rename_map.txt`, `tRNA_rRNA_summary.tsv` | Per-genome Prokka output; rRNA/tRNA summary | annotations.parquet; per-genome `.tsv` feature tables -> `data/genes/`, gene catalogues (2026-12-07) | bare number folders; `.faa` by run ID | map, summary |
 | PGPT-finder (PGPg_finder) | `P/PGPfinder_out/` (`*_diamond.txt`, `tables/`, `figures/`) | DIAMOND hits and gene-count tables for 61 | annotations.parquet, reports/ | run IDs, `iso_NN` | listing |
 | eggNOG-mapper / KEGG | `P/eggnogmapper_WGS_results/`, `P/KeggDecoder/`, `Manuscript_sheets/Supplementary_Table4_PGPR_gene_presence.csv` | eggNOG output, KEGG presence/absence matrices, KEGG-Decoder | annotations.parquet | not inspected in detail | Table 4 only |
 | antiSMASH | `P/antismash/` | 22 runs (19 isolates incl. `b` variants; includes 161 and 380, which are outside the 61) | annotations.parquet, reports/ | `isoNN_consensus_cov`, `isoNNb` | listing |
