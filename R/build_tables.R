@@ -338,8 +338,11 @@ read_pan <- function(run) {
   ids <- canon(as.integer(coalesce(str_extract(g, "^\\d+"), str_match(g, "iso_(\\d+)")[, 2])))
   stopifnot(!anyNA(ids), all(ids %in% all_ids))
   pres <- !is.na(as.matrix(d[, g])); n <- rowSums(pres); frac <- n / length(g)
+  # pattern: one character per genome (1 present, 0 absent), in the order of this run's rows in pangenome_genomes.csv.
   genes <- tibble(gene = d$Gene, annotation = d$Annotation, n_genomes = n,
-                  category = case_when(frac >= 0.99 ~ "core", frac >= 0.95 ~ "soft_core", frac >= 0.15 ~ "shell", TRUE ~ "cloud"))
+                  category = case_when(frac >= 0.99 ~ "core", frac >= 0.95 ~ "soft_core", frac >= 0.15 ~ "shell", TRUE ~ "cloud"),
+                  pattern = apply(pres, 1, \(r) paste(as.integer(r), collapse = "")))
+  stopifnot(all(nchar(genes$pattern) == length(g)), all(str_count(genes$pattern, "1") == n))
   genomes <- tibble(run = run, isolate_id = ids, genome_column = g, genes = colSums(pres), unique_genes = colSums(pres[n == 1, , drop = FALSE]))
   list(genes = genes, genomes = genomes)
 }
@@ -357,7 +360,8 @@ fig_dir <- "reports/pangenome/agarivorans/figures"
 svg_title <- function(f) { x <- read_file(f); m <- str_match_all(x, "<text[^>]*>([^<]*)</text>")[[1]][, 2]; str_replace_all(tail(m, 1), "&amp;", "&") }
 pangenome_figures <- tibble(file = sort(list.files(fig_dir))) |>
   mutate(run = "agarivorans", path = file.path(fig_dir, file),
-         title = case_when(file == "pan_matrix_heatmap.png" ~ "Gene presence/absence across the six genomes (pagoo pan-matrix heatmap)",
+         title = case_when(file == "pan_matrix_presence_absence.png" ~ "Gene clusters that differ between the six genomes, grouped by which genomes have them. Redrawn on 2026-12-07 from the Panaroo table by analysis/pangenome_pagoo/pan_matrix_presence_absence.R; the 4,085 clusters found in all six genomes are not drawn.",
+                           file == "pan_matrix_heatmap.png" ~ "Original pagoo pan-matrix heatmap from the March 2025 notebook (all 5,344 gene clusters). The two shades of orange come from the plotting function rescaling each row and do not mean anything; use the redrawn figure above the gallery.",
                            file == "nif_heatmap.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (heatmap)",
                            file == "nif_dotplot.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (dot plot)",
                            TRUE ~ map_chr(path, \(f) if (str_detect(f, "svg$")) svg_title(f) else NA_character_)),
@@ -366,7 +370,7 @@ pangenome_figures <- tibble(file = sort(list.files(fig_dir))) |>
            file == "plant_growth_genes_nodulation.svg" ~ "LysR-family regulator nodD2_1 (labelled Nodulation in the figure). Prokka gives LysR-family transcriptional regulators the name Nodulation protein D 2; this is not evidence of nodulation. All six genomes carry three other copies.",
            file == "plant_growth_promoting_genes.svg" ~ paste0(title, ". The row labelled Nodulation (nodD2_1) is a LysR-family regulator, not a nodulation gene."),
            TRUE ~ title),
-         group = if_else(file %in% c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png"), "summary", "gallery")) |>
+         group = if_else(file %in% c("plant_growth_promoting_genes.svg", "pan_matrix_presence_absence.png", "nif_dotplot.png"), "summary", "gallery")) |>
   select(run, file, title, group, path)
 
 # ---- papers.csv ------------------------------------------------------------------------------

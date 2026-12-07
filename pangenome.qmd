@@ -29,13 +29,13 @@ Categories use Panaroo's thresholds: core, in at least 99% of genomes; soft core
 
 ## *Agarivorans* pangenome figures
 
-Six *Agarivorans* genomes (isolates 290, 299, 309, 311, 317 and 324) were analysed on their own with Panaroo and the `pagoo` R package. The figures below are shown exactly as the notebook produced them in March 2025; they are unpublished and have not been reviewed. Genes were matched by KEGG ortholog (eggNOG-mapper) or by gene name, so a few of the function labels are loose. The notebooks are in the repository under [analysis/pangenome_pagoo](https://github.com/DBrache/ZM-PGPR-isolate-collection/tree/main/analysis/pangenome_pagoo), and the Panaroo table is in the run list above.
+Six *Agarivorans* genomes (isolates 290, 299, 309, 311, 317 and 324) were analysed on their own with Panaroo and the `pagoo` R package. The figures below are shown exactly as the notebook produced them in March 2025, except the presence/absence figure, which was redrawn from the same Panaroo table in December 2026 because the original was hard to read (the original is kept in the gallery). They are unpublished and have not been reviewed. Genes were matched by KEGG ortholog (eggNOG-mapper) or by gene name, so a few of the function labels are loose. The notebooks are in the repository under [analysis/pangenome_pagoo](https://github.com/DBrache/ZM-PGPR-isolate-collection/tree/main/analysis/pangenome_pagoo), and the Panaroo table is in the run list above.
 
 ```{r}
 #| results: asis
 figs <- rd("pangenome_figures.csv")
 show_fig <- function(f) cat(sprintf('<figure style="max-width:900px;margin-bottom:1.5em"><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" style="width:100%%;border:1px solid #ddd;background:#fff"></a><figcaption>%s</figcaption></figure>\n\n', f$path, f$path, gsub('"', '&quot;', f$title, fixed = TRUE), f$title))
-ord <- c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png")
+ord <- c("plant_growth_promoting_genes.svg", "pan_matrix_presence_absence.png", "nif_dotplot.png")
 s <- filter(figs, group == "summary"); s <- s[match(ord, s$file), ]
 for (i in seq_len(nrow(s))) show_fig(s[i, ])
 g <- filter(figs, group == "gallery")
@@ -66,20 +66,53 @@ Inputs.table(myGenomes, {
 
 ### Gene clusters
 
+Use the search box and slider to find gene clusters, and the tick boxes to ask which clusters a particular set of genomes has or lacks. For example, tick three genomes under *Present in* and switch on *Only these genomes* to list the clusters found in those three and nowhere else.
+
 ```{ojs}
-genes = d3.csv(`data/pangenome/${run.run}_genes.csv`, d => ({gene: d.gene, annotation: d.annotation === "NA" ? "" : d.annotation, n_genomes: +d.n_genomes, category: d.category.replace("_", " ")}))
-viewof minGenomes = Inputs.range([1, +run.genomes], {label: "Present in at least this many genomes", step: 1, value: 2})
-viewof found = Inputs.search(genes.filter(g => g.n_genomes >= minGenomes), {placeholder: "Search gene name or annotation…", width: 400})
+genes = d3.csv(`data/pangenome/${run.run}_genes.csv`, d => ({gene: d.gene, annotation: d.annotation === "NA" ? "" : d.annotation, n_genomes: +d.n_genomes, category: d.category.replace("_", " "), pattern: d.pattern}))
+// One entry per genome of the run, in the order used by the pattern column of the gene file.
+gl = myGenomes.map((g, i) => {
+  const num = String(+g.isolate_id.slice(-4));
+  const dup = myGenomes.filter(o => o.isolate_id === g.isolate_id).length > 1;
+  return {i, num, label: num + (g.genus ? " " + g.genus : "") + (dup ? " (" + g.genome_column + ")" : "")};
+})
+viewof inSet = Inputs.checkbox(gl, {label: "Present in", format: g => g.label})
+viewof only = Inputs.toggle({label: "Only these genomes (absent from all others)"})
+viewof outSet = Inputs.checkbox(gl, {label: "Absent from", format: g => g.label})
+viewof minGenomes = Inputs.range([1, +run.genomes], {label: "Present in at least this many genomes", step: 1, value: 1})
+combo = genes.filter(g => g.n_genomes >= minGenomes
+  && inSet.every(s => g.pattern[s.i] === "1")
+  && outSet.every(s => g.pattern[s.i] === "0")
+  && (!only || inSet.length === 0 || g.n_genomes === inSet.length))
+viewof found = Inputs.search(combo, {placeholder: "Search gene name or annotation…", width: 400})
 ```
 
 ```{ojs}
-md`**${found.length.toLocaleString()}** gene clusters shown`
+md`**${found.length.toLocaleString()}** gene clusters shown${inSet.some(s => outSet.includes(s)) ? ". A genome is ticked under both *Present in* and *Absent from*, so nothing can match." : ""}`
 ```
 
 ```{ojs}
+whichGenomes = p => { const on = gl.filter(g => p[g.i] === "1"); const off = gl.filter(g => p[g.i] === "0");
+  return off.length === 0 ? "all" : on.length <= 8 ? on.map(g => g.num).join(", ") : off.length <= 8 ? "all except " + off.map(g => g.num).join(", ") : ""; }
 Inputs.table(found, {
-  columns: ["gene", "annotation", "n_genomes", "category"],
-  header: {gene: "Gene cluster", annotation: "Annotation", n_genomes: "Genomes", category: "Category"},
+  columns: ["gene", "annotation", "n_genomes", "pattern", "category"],
+  header: {gene: "Gene cluster", annotation: "Annotation", n_genomes: "Genomes", pattern: "Which isolates", category: "Category"},
+  format: {pattern: whichGenomes},
   sort: "n_genomes", reverse: true, rows: 25, select: false, layout: "auto"
+})
+```
+
+### Most common sharing patterns
+
+How the gene clusters of this run are shared out: each row is one combination of genomes and the number of clusters found in exactly that combination.
+
+```{ojs}
+patterns = d3.rollups(genes, v => v.length, d => d.pattern)
+  .map(([p, n]) => ({isolates: whichGenomes(p) || `${[...p].filter(c => c === "1").length} genomes`, genomes: [...p].filter(c => c === "1").length, clusters: n}))
+  .sort((a, b) => b.clusters - a.clusters).slice(0, 15)
+Inputs.table(patterns, {
+  columns: ["isolates", "genomes", "clusters"],
+  header: {isolates: "Present in exactly these isolates", genomes: "Genomes", clusters: "Gene clusters"},
+  format: {clusters: n => n.toLocaleString()}, select: false, layout: "auto"
 })
 ```

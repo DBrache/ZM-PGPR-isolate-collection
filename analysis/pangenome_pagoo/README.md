@@ -1,12 +1,13 @@
 # Pagoo pangenome notebooks (unpublished)
 
 R Markdown notebooks Diane Brache-Smith used in March and April 2025 to explore the Panaroo pangenomes with
-the `pagoo` package. Copied here unchanged on 2026-12-07 so the analysis can be rerun.
+the `pagoo` package. The two notebooks and their input lists were copied here unchanged on 2026-12-07 so the analysis can be rerun.
 
 | File | What it does |
 |---|---|
 | `Agarivorans-Panaroo-Pagoo.Rmd` | Loads the six-genome *Agarivorans* Panaroo run into pagoo, adds eggNOG-mapper KEGG annotations, and draws presence/absence plots for nitrogen, sulfur and other plant-growth-related genes. Produced the figures in `reports/pangenome/agarivorans/figures/`. |
 | `All-PGPR-WGS-Panaroo-Pagoo.Rmd` | The same approach for all 61 genomes. No figures were saved from it. |
+| `pan_matrix_presence_absence.R` | Added 2026-12-07, not part of the original analysis. Redraws the *Agarivorans* presence/absence heatmap from the Panaroo table in two colours (the notebook's `heatmap(pan_matrix)` rescales each row, which gives misleading shades). Run from the repository root. |
 | `gene_ids.csv` | Function-to-gene-name list used for the per-function dot plots. |
 | `iaa_auxin_KOs.txt` | KEGG orthologs used for the auxin search. |
 
