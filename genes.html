@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Genes – Sogin Lab Culture Collection</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script type="ojs-define">
+{"contents":[{"name":"gi_cols","value":{"position":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59","60","61"],"isolate_id":["ISO-PGPR-S23_0022","ISO-PGPR-S23_0023","ISO-PGPR-S23_0025","ISO-PGPR-S23_0026","ISO-PGPR-S23_0040","ISO-PGPR-S23_0049","ISO-PGPR-S23_0065","ISO-PGPR-S23_0068","ISO-PGPR-S23_0074","ISO-PGPR-S23_0077","ISO-PGPR-S23_0087","ISO-PGPR-S23_0103","ISO-PGPR-S23_0121","ISO-PGPR-S23_0127","ISO-PGPR-S23_0186","ISO-PGPR-S23_0195","ISO-PGPR-S23_0202","ISO-PGPR-S23_0204","ISO-PGPR-S23_0206","ISO-PGPR-S23_0208","ISO-PGPR-S23_0214","ISO-PGPR-S23_0215","ISO-PGPR-S23_0217","ISO-PGPR-S23_0228","ISO-PGPR-S23_0229","ISO-PGPR-S23_0230","ISO-PGPR-S23_0236","ISO-PGPR-S23_0237","ISO-PGPR-S23_0238","ISO-PGPR-S23_0239","ISO-PGPR-S23_0250","ISO-PGPR-S23_0251","ISO-PGPR-S23_0253","ISO-PGPR-S23_0255","ISO-PGPR-S23_0259","ISO-PGPR-S23_0269","ISO-PGPR-S23_0278","ISO-PGPR-S23_0290","ISO-PGPR-S23_0294","ISO-PGPR-S23_0298","ISO-PGPR-S23_0299","ISO-PGPR-S23_0309","ISO-PGPR-S23_0311","ISO-PGPR-S23_0317","ISO-PGPR-S23_0322","ISO-PGPR-S23_0324","ISO-PGPR-S23_0325","ISO-PGPR-S23_0327","ISO-PGPR-S23_0352","ISO-PGPR-S23_0361","ISO-PGPR-S23_0362","ISO-PGPR-S23_0364","ISO-PGPR-S23_0372","ISO-PGPR-S23_0384","ISO-PGPR-S23_0385","ISO-PGPR-S23_0394","ISO-PGPR-S23_0413","ISO-PGPR-S23_0420","ISO-PGPR-S23_0430","ISO-PGPR-S23_0444","ISO-PGPR-S23_0453"],"features":["6849","6202","5793","2477","5307","5531","4891","6065","3279","3933","4178","4902","7075","4923","4951","5328","4885","3854","4469","5795","4563","5252","5141","4662","2398","4531","2508","5875","5651","2385","4334","6931","2332","4890","5246","3824","4795","4733","4831","4832","4754","4749","4753","4698","4511","4803","4966","4833","2134","3604","7300","4966","7459","7660","7282","3665","4466","5186","4500","2373","3028"],"cds":["6685","5997","5677","2404","5201","5305","4715","5760","3126","3750","3929","4726","6917","4705","4852","5236","4709","3707","4270","5679","4457","5019","4982","4461","2324","4300","2434","5768","5542","2312","4232","6743","2258","4650","5041","3586","4601","4540","4595","4600","4570","4565","4569","4505","4312","4553","4722","4593","2059","3530","7120","4722","7277","7509","7128","3585","4265","4974","4304","2298","2914"],"cds_with_gene_name":["2625","2546","2311","1174","2157","2900","2675","2848","1638","2423","1982","2672","2778","2408","2140","2628","2673","1978","2350","2313","2312","2705","2635","2406","1132","2259","1163","2401","2359","1151","2261","3375","1136","2639","2114","2048","2589","2490","2606","2609","2518","2515","2518","2511","2372","2537","2627","2577","1122","1620","3262","2627","2646","2862","2861","1665","2368","2581","2358","1125","1616"],"cds_with_ko":["2665","2600","2474","1383","2228","2874","2747","2881","1775","2299","2111","2743","2768","2448","2216","2957","2743","2207","2320","2476","2469","2718","2761","2359","1320","2302","1378","2413","2417","1362","2344","3316","1322","2627","2528","2295","2680","2709","2616","2618","2750","2747","2750","2745","2320","2771","2629","2618","1257","1729","3185","2629","2853","2930","2908","1853","2325","2556","2302","1322","1708"],"genus":["Streptomyces","Streptomyces","Nocardiopsis","Micrococcus","Nocardiopsis","Peribacillus","Marinomonas","Cytobacillus","Exiguobacterium_A","Bacillus","Solibacillus","Marinomonas","Streptomyces","Mesobacillus","Nocardiopsis_D","Roseibium","Marinomonas","Pseudoalteromonas","Anaerobacillus_A","Nocardiopsis","Paraglaciecola","Vibrio","Marinomonas","Anaerobacillus_A","Micrococcus","Rossellomorea","Micrococcus","Nocardiopsis","Nocardiopsis","Micrococcus","Thalassospira","Pristimantibacillus","Micrococcus","Vibrio","Pseudoalteromonas","Shewanella","Enterovibrio","Agarivorans","Vibrio","Vibrio","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Anaerobacillus_A","Agarivorans","Vibrio","Vibrio","Rothia","Brevibacterium","Paenibacillus","Vibrio","Streptomyces","Streptomyces","Streptomyces","Isoptericola","Anaerobacillus_A","Bacillus_P","Anaerobacillus_A","Micrococcus","Acinetobacter"],"species":["sp001895105","albidoflavus","dassonvillei","luteus","terrae","frigoritolerans",null,"pseudoceanisediminis","oxidotolerans","altitudinis",null,null,null,"sp018613315","ansamitocini",null,null,"sp028401415","hwajinpoensis_B","dassonvillei","atlantica_A","lentus","spartinae_A","hwajinpoensis_B","luteus",null,"luteus",null,null,"luteus","lohafexi","sp001956295","luteus","splendidus_K","fuliginea",null,"norvegicus_A",null,"splendidus_K","splendidus_K",null,null,null,null,"hwajinpoensis_B",null,"splendidus_K","splendidus_I","kristinae","casei","sp001860525","splendidus_K","sp002910825","fimicarius","microflavus",null,"hwajinpoensis_B","idriensis","hwajinpoensis_B","luteus","radioresistens"],"compartment":["Rhizoplane","Rhizoplane","Rhizosphere","Root endosphere","Rhizosphere","Rhizosphere","Root endosphere","Rhizosphere","Rhizosphere","Root endosphere","Rhizosphere","Root endosphere","Rhizosphere","Rhizosphere","Rhizosphere","Root endosphere","Root endosphere","Rhizoplane","Root endosphere","Rhizoplane","Rhizoplane","Rhizoplane","Root endosphere","Root endosphere","Root endosphere","Root endosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizosphere","Rhizoplane","Rhizoplane","Root endosphere","Root endosphere","Root endosphere","Root endosphere","Root endosphere","Root endosphere","Rhizoplane","Rhizoplane","Rhizoplane","Rhizoplane","Root endosphere","Root endosphere","Root endosphere","Rhizoplane","Rhizosphere","Rhizosphere","Rhizosphere","Root endosphere","Rhizosphere","Root endosphere","Rhizoplane","Rhizoplane"]}}]}
+</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Sogin Lab Culture Collection</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./isolates.html"> 
+<span class="menu-text">Isolates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./genomes.html"> 
+<span class="menu-text">Genomes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./genes.html" aria-current="page"> 
+<span class="menu-text">Genes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./assays.html"> 
+<span class="menu-text">Assays</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./metabolism.html"> 
+<span class="menu-text">Metabolism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./pangenome.html"> 
+<span class="menu-text">Pangenome</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About the data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Genes</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Find out which isolates carry a gene. This covers the <strong>61 genomes sequenced in the lab</strong>, annotated with Prokka 1.14.6 and eggNOG-mapper 2.1.12. The genomes sequenced at JGI are not included yet. A match means an annotation tool gave a gene that name; it is not proof of function, and names transfer poorly between distant bacteria. When it matters, search by KEGG ortholog as well and compare.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="17" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 16;"><span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>gi <span class="op">=</span> <span class="fu">transpose</span>(gi_cols)<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="op">+</span>a<span class="op">.</span><span class="at">position</span> <span class="op">-</span> <span class="op">+</span>b<span class="op">.</span><span class="at">position</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>modes <span class="op">=</span> [</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"Gene name or product (Prokka)"</span><span class="op">,</span> <span class="dt">file</span><span class="op">:</span> <span class="st">"data/gene_catalogue.csv"</span><span class="op">,</span> <span class="dt">fields</span><span class="op">:</span> [<span class="st">"gene"</span><span class="op">,</span> <span class="st">"product"</span><span class="op">,</span> <span class="st">"ec_number"</span><span class="op">,</span> <span class="st">"cog"</span>]}<span class="op">,</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">label</span><span class="op">:</span> <span class="st">"KEGG ortholog (eggNOG-mapper)"</span><span class="op">,</span> <span class="dt">file</span><span class="op">:</span> <span class="st">"data/ko_catalogue.csv"</span><span class="op">,</span> <span class="dt">fields</span><span class="op">:</span> [<span class="st">"kegg_ko"</span><span class="op">,</span> <span class="st">"eggnog_name"</span><span class="op">,</span> <span class="st">"eggnog_description"</span><span class="op">,</span> <span class="st">"prokka_product"</span>]}</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>viewof mode <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">radio</span>(modes<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Search in"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> m <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">label</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> modes[<span class="dv">0</span>]})</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>viewof q <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"Search"</span><span class="op">,</span> <span class="dt">placeholder</span><span class="op">:</span> mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> <span class="st">"for example nifH, nitrogenase, 1.18.6.1"</span> <span class="op">:</span> <span class="st">"for example K02588, nifH, nitrogenase"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="kw">new</span> <span class="fu">URLSearchParams</span>(location<span class="op">.</span><span class="at">search</span>)<span class="op">.</span><span class="fu">get</span>(<span class="st">"q"</span>) <span class="op">??</span> <span class="st">""</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="27" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 26;"><span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>blank <span class="op">=</span> v <span class="kw">=&gt;</span> v <span class="op">===</span> <span class="st">"NA"</span> <span class="op">||</span> v <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> v</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>catalogue <span class="op">=</span> d3<span class="op">.</span><span class="fu">csv</span>(mode<span class="op">.</span><span class="at">file</span><span class="op">,</span> d <span class="kw">=&gt;</span> {</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">fromEntries</span>(<span class="bu">Object</span><span class="op">.</span><span class="fu">entries</span>(d)<span class="op">.</span><span class="fu">map</span>(([k<span class="op">,</span> v]) <span class="kw">=&gt;</span> [k<span class="op">,</span> <span class="fu">blank</span>(v)]))<span class="op">;</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  r<span class="op">.</span><span class="at">n_isolates</span> <span class="op">=</span> <span class="op">+</span>r<span class="op">.</span><span class="at">n_isolates</span><span class="op">;</span> r<span class="op">.</span><span class="at">copies</span> <span class="op">=</span> <span class="op">+</span>r<span class="op">.</span><span class="at">copies</span><span class="op">;</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  r<span class="op">.</span><span class="at">name</span> <span class="op">=</span> mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> (r<span class="op">.</span><span class="at">gene</span> <span class="op">||</span> r<span class="op">.</span><span class="at">product</span>) <span class="op">:</span> r<span class="op">.</span><span class="at">kegg_ko</span><span class="op">;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  r<span class="op">.</span><span class="at">text</span> <span class="op">=</span> mode<span class="op">.</span><span class="at">fields</span><span class="op">.</span><span class="fu">map</span>(f <span class="kw">=&gt;</span> r[f])<span class="op">.</span><span class="fu">join</span>(<span class="st">" </span><span class="sc">\u0001</span><span class="st"> "</span>)<span class="op">;</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> r<span class="op">;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="co">// Every word typed must start a word somewhere in the searched columns (so nif finds nifH but not "significant").</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>terms <span class="op">=</span> q<span class="op">.</span><span class="fu">trim</span>()<span class="op">.</span><span class="fu">split</span>(<span class="ss">/</span><span class="sc">\s+</span><span class="ss">/</span>)<span class="op">.</span><span class="fu">filter</span>(t <span class="kw">=&gt;</span> t)<span class="op">.</span><span class="fu">map</span>(t <span class="kw">=&gt;</span> <span class="kw">new</span> <span class="bu">RegExp</span>(<span class="st">"(^|[^A-Za-z0-9])"</span> <span class="op">+</span> t<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">[.*+?^${}()|[\]\\]</span><span class="ss">/g</span><span class="op">,</span> <span class="st">"</span><span class="sc">\\</span><span class="st">$&amp;"</span>)<span class="op">,</span> <span class="st">"i"</span>))</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> terms<span class="op">.</span><span class="at">length</span> <span class="op">?</span> catalogue<span class="op">.</span><span class="fu">filter</span>(r <span class="kw">=&gt;</span> terms<span class="op">.</span><span class="fu">every</span>(t <span class="kw">=&gt;</span> t<span class="op">.</span><span class="fu">test</span>(r<span class="op">.</span><span class="at">text</span>))) <span class="op">:</span> []</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="40" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>terms<span class="op">.</span><span class="at">length</span> <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="fu">md</span><span class="vs">`Type a gene name, a word from the product, an EC number or a K number. The catalogue holds </span><span class="sc">${</span>catalogue<span class="op">.</span><span class="at">length</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> </span><span class="sc">${</span>mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> <span class="st">"distinct gene names and products"</span> <span class="op">:</span> <span class="st">"KEGG orthologs"</span><span class="sc">}</span><span class="vs">.`</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>  <span class="op">:</span> <span class="fu">md</span><span class="vs">`**</span><span class="sc">${</span>results<span class="op">.</span><span class="at">length</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs">** </span><span class="sc">${</span>mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> <span class="st">"gene names or products"</span> <span class="op">:</span> <span class="st">"KEGG orthologs"</span><span class="sc">}</span><span class="vs"> match.`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="46" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>prokkaTable <span class="op">=</span> () <span class="kw">=&gt;</span> Inputs<span class="op">.</span><span class="fu">table</span>(results<span class="op">,</span> {</span>
+<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"gene"</span><span class="op">,</span> <span class="st">"product"</span><span class="op">,</span> <span class="st">"type"</span><span class="op">,</span> <span class="st">"ec_number"</span><span class="op">,</span> <span class="st">"cog"</span><span class="op">,</span> <span class="st">"kegg_ko"</span><span class="op">,</span> <span class="st">"eggnog_name"</span><span class="op">,</span> <span class="st">"n_isolates"</span><span class="op">,</span> <span class="st">"copies"</span>]<span class="op">,</span></span>
+<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">gene</span><span class="op">:</span> <span class="st">"Gene"</span><span class="op">,</span> <span class="dt">product</span><span class="op">:</span> <span class="st">"Product (Prokka)"</span><span class="op">,</span> <span class="dt">type</span><span class="op">:</span> <span class="st">"Type"</span><span class="op">,</span> <span class="dt">ec_number</span><span class="op">:</span> <span class="st">"EC"</span><span class="op">,</span> <span class="dt">cog</span><span class="op">:</span> <span class="st">"COG"</span><span class="op">,</span> <span class="dt">kegg_ko</span><span class="op">:</span> <span class="st">"Most common KEGG ortholog"</span><span class="op">,</span> <span class="dt">eggnog_name</span><span class="op">:</span> <span class="st">"eggNOG name"</span><span class="op">,</span> <span class="dt">n_isolates</span><span class="op">:</span> <span class="st">"Genomes"</span><span class="op">,</span> <span class="dt">copies</span><span class="op">:</span> <span class="st">"Copies in all genomes"</span>}<span class="op">,</span></span>
+<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">gene</span><span class="op">:</span> g <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>g<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span><span class="op">,</span> <span class="dt">kegg_ko</span><span class="op">:</span> k <span class="kw">=&gt;</span> k<span class="op">.</span><span class="fu">replaceAll</span>(<span class="st">"|"</span><span class="op">,</span> <span class="st">", "</span>)}<span class="op">,</span></span>
+<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>koTable <span class="op">=</span> () <span class="kw">=&gt;</span> Inputs<span class="op">.</span><span class="fu">table</span>(results<span class="op">,</span> {</span>
+<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"kegg_ko"</span><span class="op">,</span> <span class="st">"eggnog_name"</span><span class="op">,</span> <span class="st">"eggnog_description"</span><span class="op">,</span> <span class="st">"prokka_product"</span><span class="op">,</span> <span class="st">"n_isolates"</span><span class="op">,</span> <span class="st">"copies"</span>]<span class="op">,</span></span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">kegg_ko</span><span class="op">:</span> <span class="st">"KEGG ortholog"</span><span class="op">,</span> <span class="dt">eggnog_name</span><span class="op">:</span> <span class="st">"eggNOG name"</span><span class="op">,</span> <span class="dt">eggnog_description</span><span class="op">:</span> <span class="st">"eggNOG description"</span><span class="op">,</span> <span class="dt">prokka_product</span><span class="op">:</span> <span class="st">"Most common Prokka product"</span><span class="op">,</span> <span class="dt">n_isolates</span><span class="op">:</span> <span class="st">"Genomes"</span><span class="op">,</span> <span class="dt">copies</span><span class="op">:</span> <span class="st">"Copies in all genomes"</span>}<span class="op">,</span></span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">kegg_ko</span><span class="op">:</span> k <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;a href="https://www.genome.jp/entry/</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">" target="_blank" rel="noopener"&gt;</span><span class="sc">${</span>k<span class="sc">}</span><span class="vs">&lt;/a&gt;`</span>}<span class="op">,</span></span>
+<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>results<span class="op">.</span><span class="at">length</span> <span class="op">?</span> (mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> <span class="fu">prokkaTable</span>() <span class="op">:</span> <span class="fu">koTable</span>()) <span class="op">:</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">``</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<section id="isolates-with-a-match" class="level2">
+<h2 class="anchored" data-anchor-id="isolates-with-a-match">Isolates with a match</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="64" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 63;"><span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>viewof pick <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="kw">null</span><span class="op">,</span> <span class="op">...</span>results<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">300</span>)]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Count"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> r <span class="kw">=&gt;</span> r <span class="op">===</span> <span class="kw">null</span> <span class="op">?</span> <span class="vs">`all </span><span class="sc">${</span>results<span class="op">.</span><span class="at">length</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> matches`</span> <span class="op">:</span> (mode <span class="op">===</span> modes[<span class="dv">0</span>] <span class="op">?</span> [r<span class="op">.</span><span class="at">gene</span><span class="op">,</span> r<span class="op">.</span><span class="at">product</span>]<span class="op">.</span><span class="fu">filter</span>(x <span class="kw">=&gt;</span> x)<span class="op">.</span><span class="fu">join</span>(<span class="st">": "</span>) <span class="op">:</span> [r<span class="op">.</span><span class="at">kegg_ko</span><span class="op">,</span> r<span class="op">.</span><span class="at">eggnog_name</span>]<span class="op">.</span><span class="fu">filter</span>(x <span class="kw">=&gt;</span> x)<span class="op">.</span><span class="fu">join</span>(<span class="st">" "</span>))<span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">420</span>})</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>viewof showAll <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">toggle</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"Also list genomes with no match"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-5-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="69" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 68;"><span id="cb6-69"><a href="#cb6-69" aria-hidden="true" tabindex="-1"></a>counted <span class="op">=</span> pick <span class="op">?</span> [pick] <span class="op">:</span> results</span>
+<span id="cb6-70"><a href="#cb6-70" aria-hidden="true" tabindex="-1"></a>perIso <span class="op">=</span> gi<span class="op">.</span><span class="fu">map</span>((g<span class="op">,</span> i) <span class="kw">=&gt;</span> {</span>
+<span id="cb6-71"><a href="#cb6-71" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> hits <span class="op">=</span> counted<span class="op">.</span><span class="fu">filter</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">per_isolate</span>[i] <span class="op">!==</span> <span class="st">"0"</span>)<span class="op">;</span></span>
+<span id="cb6-72"><a href="#cb6-72" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> capped <span class="op">=</span> hits<span class="op">.</span><span class="fu">some</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">per_isolate</span>[i] <span class="op">===</span> <span class="st">"9"</span>)<span class="op">;</span></span>
+<span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> names <span class="op">=</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(hits<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">name</span>))]<span class="op">;</span></span>
+<span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> {<span class="op">...</span>g<span class="op">,</span> <span class="dt">matches</span><span class="op">:</span> hits<span class="op">.</span><span class="at">length</span><span class="op">,</span> <span class="dt">copies</span><span class="op">:</span> hits<span class="op">.</span><span class="fu">reduce</span>((s<span class="op">,</span> r) <span class="kw">=&gt;</span> s <span class="op">+</span> <span class="op">+</span>r<span class="op">.</span><span class="at">per_isolate</span>[i]<span class="op">,</span> <span class="dv">0</span>)<span class="op">,</span> capped<span class="op">,</span></span>
+<span id="cb6-75"><a href="#cb6-75" aria-hidden="true" tabindex="-1"></a>          <span class="dt">which</span><span class="op">:</span> names<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> <span class="dv">8</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">", "</span>) <span class="op">+</span> (names<span class="op">.</span><span class="at">length</span> <span class="op">&gt;</span> <span class="dv">8</span> <span class="op">?</span> <span class="vs">`, and </span><span class="sc">${</span>names<span class="op">.</span><span class="at">length</span> <span class="op">-</span> <span class="dv">8</span><span class="sc">}</span><span class="vs"> more`</span> <span class="op">:</span> <span class="st">""</span>)}<span class="op">;</span></span>
+<span id="cb6-76"><a href="#cb6-76" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-77"><a href="#cb6-77" aria-hidden="true" tabindex="-1"></a>withHit <span class="op">=</span> perIso<span class="op">.</span><span class="fu">filter</span>(g <span class="kw">=&gt;</span> g<span class="op">.</span><span class="at">matches</span> <span class="op">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb6-78"><a href="#cb6-78" aria-hidden="true" tabindex="-1"></a>results<span class="op">.</span><span class="at">length</span> <span class="op">?</span> <span class="fu">md</span><span class="vs">`**</span><span class="sc">${</span>withHit<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs">** of </span><span class="sc">${</span>gi<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> genomes have at least one match.`</span> <span class="op">:</span> <span class="fu">md</span><span class="vs">`Search above to see which isolates carry a gene.`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-6-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="81" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 80;"><span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>results<span class="op">.</span><span class="at">length</span> <span class="op">?</span> Inputs<span class="op">.</span><span class="fu">table</span>(showAll <span class="op">?</span> perIso <span class="op">:</span> withHit<span class="op">,</span> {</span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"isolate_id"</span><span class="op">,</span> <span class="st">"genus"</span><span class="op">,</span> <span class="st">"species"</span><span class="op">,</span> <span class="st">"compartment"</span><span class="op">,</span> <span class="st">"matches"</span><span class="op">,</span> <span class="st">"copies"</span><span class="op">,</span> <span class="st">"which"</span>]<span class="op">,</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> <span class="st">"Isolate"</span><span class="op">,</span> <span class="dt">genus</span><span class="op">:</span> <span class="st">"Genus"</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> <span class="st">"Species"</span><span class="op">,</span> <span class="dt">compartment</span><span class="op">:</span> <span class="st">"Compartment"</span><span class="op">,</span> <span class="dt">matches</span><span class="op">:</span> <span class="st">"Matching genes"</span><span class="op">,</span> <span class="dt">copies</span><span class="op">:</span> <span class="st">"Copies"</span><span class="op">,</span> <span class="dt">which</span><span class="op">:</span> <span class="st">"Which"</span>}<span class="op">,</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> id <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;a href="isolate.html?id=</span><span class="sc">${</span><span class="pp">encodeURIComponent</span>(id)<span class="sc">}</span><span class="vs">&amp;gene=</span><span class="sc">${</span><span class="pp">encodeURIComponent</span>(pick <span class="op">?</span> pick<span class="op">.</span><span class="at">name</span> <span class="op">:</span> q<span class="op">.</span><span class="fu">trim</span>())<span class="sc">}</span><span class="vs">#genes"&gt;</span><span class="sc">${</span>id<span class="sc">}</span><span class="vs">&lt;/a&gt;`</span><span class="op">,</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>           <span class="dt">genus</span><span class="op">:</span> g <span class="kw">=&gt;</span> g <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>g<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> s <span class="kw">=&gt;</span> s <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>s<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="op">,</span></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>           <span class="dt">copies</span><span class="op">:</span> (c<span class="op">,</span> i<span class="op">,</span> data) <span class="kw">=&gt;</span> data[i]<span class="op">.</span><span class="at">capped</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>c<span class="sc">}</span><span class="vs">+`</span> <span class="op">:</span> c}<span class="op">,</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sort</span><span class="op">:</span> <span class="st">"copies"</span><span class="op">,</span> <span class="dt">reverse</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">61</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>}) <span class="op">:</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">``</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-7" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<p><strong>How to read this.</strong> <em>Matching genes</em> is the number of different gene names (or KEGG orthologs) from the list above that the genome has; <em>Copies</em> adds up how many times they occur, and a plus sign means a count was cut off at nine. Prokka numbers repeated names within a genome (<code>lysA_1</code>, <code>lysA_2</code>); here they are counted together as <code>lysA</code>. Clicking an isolate opens its page with its own gene list filtered to the same term. Full tables for download: <a href="data/gene_catalogue.csv">gene catalogue</a>, <a href="data/ko_catalogue.csv">KEGG ortholog catalogue</a>, <a href="data/gene_isolates.csv">genomes covered</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdpID0gdHJhbnNwb3NlKGdpX2NvbHMpLnNvcnQoKGEsIGIpID0+ICthLnBvc2l0aW9uIC0gK2IucG9zaXRpb24pXG5tb2RlcyA9IFtcbiAge2xhYmVsOiBcIkdlbmUgbmFtZSBvciBwcm9kdWN0IChQcm9ra2EpXCIsIGZpbGU6IFwiZGF0YS9nZW5lX2NhdGFsb2d1ZS5jc3ZcIiwgZmllbGRzOiBbXCJnZW5lXCIsIFwicHJvZHVjdFwiLCBcImVjX251bWJlclwiLCBcImNvZ1wiXX0sXG4gIHtsYWJlbDogXCJLRUdHIG9ydGhvbG9nIChlZ2dOT0ctbWFwcGVyKVwiLCBmaWxlOiBcImRhdGEva29fY2F0YWxvZ3VlLmNzdlwiLCBmaWVsZHM6IFtcImtlZ2dfa29cIiwgXCJlZ2dub2dfbmFtZVwiLCBcImVnZ25vZ19kZXNjcmlwdGlvblwiLCBcInByb2trYV9wcm9kdWN0XCJdfVxuXVxudmlld29mIG1vZGUgPSBJbnB1dHMucmFkaW8obW9kZXMsIHtsYWJlbDogXCJTZWFyY2ggaW5cIiwgZm9ybWF0OiBtID0+IG0ubGFiZWwsIHZhbHVlOiBtb2Rlc1swXX0pXG52aWV3b2YgcSA9IElucHV0cy50ZXh0KHtsYWJlbDogXCJTZWFyY2hcIiwgcGxhY2Vob2xkZXI6IG1vZGUgPT09IG1vZGVzWzBdID8gXCJmb3IgZXhhbXBsZSBuaWZILCBuaXRyb2dlbmFzZSwgMS4xOC42LjFcIiA6IFwiZm9yIGV4YW1wbGUgSzAyNTg4LCBuaWZILCBuaXRyb2dlbmFzZVwiLCB3aWR0aDogNDIwLCB2YWx1ZTogbmV3IFVSTFNlYXJjaFBhcmFtcyhsb2NhdGlvbi5zZWFyY2gpLmdldChcInFcIikgPz8gXCJcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJibGFuayA9IHYgPT4gdiA9PT0gXCJOQVwiIHx8IHYgPT0gbnVsbCA/IFwiXCIgOiB2XG5jYXRhbG9ndWUgPSBkMy5jc3YobW9kZS5maWxlLCBkID0+IHtcbiAgY29uc3QgciA9IE9iamVjdC5mcm9tRW50cmllcyhPYmplY3QuZW50cmllcyhkKS5tYXAoKFtrLCB2XSkgPT4gW2ssIGJsYW5rKHYpXSkpO1xuICByLm5faXNvbGF0ZXMgPSArci5uX2lzb2xhdGVzOyByLmNvcGllcyA9ICtyLmNvcGllcztcbiAgci5uYW1lID0gbW9kZSA9PT0gbW9kZXNbMF0gPyAoci5nZW5lIHx8IHIucHJvZHVjdCkgOiByLmtlZ2dfa287XG4gIHIudGV4dCA9IG1vZGUuZmllbGRzLm1hcChmID0+IHJbZl0pLmpvaW4oXCIgXFx1MDAwMSBcIik7XG4gIHJldHVybiByO1xufSlcbi8vIEV2ZXJ5IHdvcmQgdHlwZWQgbXVzdCBzdGFydCBhIHdvcmQgc29tZXdoZXJlIGluIHRoZSBzZWFyY2hlZCBjb2x1bW5zIChzbyBuaWYgZmluZHMgbmlmSCBidXQgbm90IFwic2lnbmlmaWNhbnRcIikuXG50ZXJtcyA9IHEudHJpbSgpLnNwbGl0KC9cXHMrLykuZmlsdGVyKHQgPT4gdCkubWFwKHQgPT4gbmV3IFJlZ0V4cChcIihefFteQS1aYS16MC05XSlcIiArIHQucmVwbGFjZSgvWy4qKz9eJHt9KCl8W1xcXVxcXFxdL2csIFwiXFxcXCQmXCIpLCBcImlcIikpXG5yZXN1bHRzID0gdGVybXMubGVuZ3RoID8gY2F0YWxvZ3VlLmZpbHRlcihyID0+IHRlcm1zLmV2ZXJ5KHQgPT4gdC50ZXN0KHIudGV4dCkpKSA6IFtdXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJ0ZXJtcy5sZW5ndGggPT09IDAgPyBtZGBUeXBlIGEgZ2VuZSBuYW1lLCBhIHdvcmQgZnJvbSB0aGUgcHJvZHVjdCwgYW4gRUMgbnVtYmVyIG9yIGEgSyBudW1iZXIuIFRoZSBjYXRhbG9ndWUgaG9sZHMgJHtjYXRhbG9ndWUubGVuZ3RoLnRvTG9jYWxlU3RyaW5nKCl9ICR7bW9kZSA9PT0gbW9kZXNbMF0gPyBcImRpc3RpbmN0IGdlbmUgbmFtZXMgYW5kIHByb2R1Y3RzXCIgOiBcIktFR0cgb3J0aG9sb2dzXCJ9LmBcbiAgOiBtZGAqKiR7cmVzdWx0cy5sZW5ndGgudG9Mb2NhbGVTdHJpbmcoKX0qKiAke21vZGUgPT09IG1vZGVzWzBdID8gXCJnZW5lIG5hbWVzIG9yIHByb2R1Y3RzXCIgOiBcIktFR0cgb3J0aG9sb2dzXCJ9IG1hdGNoLmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InByb2trYVRhYmxlID0gKCkgPT4gSW5wdXRzLnRhYmxlKHJlc3VsdHMsIHtcbiAgY29sdW1uczogW1wiZ2VuZVwiLCBcInByb2R1Y3RcIiwgXCJ0eXBlXCIsIFwiZWNfbnVtYmVyXCIsIFwiY29nXCIsIFwia2VnZ19rb1wiLCBcImVnZ25vZ19uYW1lXCIsIFwibl9pc29sYXRlc1wiLCBcImNvcGllc1wiXSxcbiAgaGVhZGVyOiB7Z2VuZTogXCJHZW5lXCIsIHByb2R1Y3Q6IFwiUHJvZHVjdCAoUHJva2thKVwiLCB0eXBlOiBcIlR5cGVcIiwgZWNfbnVtYmVyOiBcIkVDXCIsIGNvZzogXCJDT0dcIiwga2VnZ19rbzogXCJNb3N0IGNvbW1vbiBLRUdHIG9ydGhvbG9nXCIsIGVnZ25vZ19uYW1lOiBcImVnZ05PRyBuYW1lXCIsIG5faXNvbGF0ZXM6IFwiR2Vub21lc1wiLCBjb3BpZXM6IFwiQ29waWVzIGluIGFsbCBnZW5vbWVzXCJ9LFxuICBmb3JtYXQ6IHtnZW5lOiBnID0+IGh0bC5odG1sYDxpPiR7Z308L2k+YCwga2VnZ19rbzogayA9PiBrLnJlcGxhY2VBbGwoXCJ8XCIsIFwiLCBcIil9LFxuICByb3dzOiAxNSwgc2VsZWN0OiBmYWxzZSwgbGF5b3V0OiBcImF1dG9cIlxufSlcbmtvVGFibGUgPSAoKSA9PiBJbnB1dHMudGFibGUocmVzdWx0cywge1xuICBjb2x1bW5zOiBbXCJrZWdnX2tvXCIsIFwiZWdnbm9nX25hbWVcIiwgXCJlZ2dub2dfZGVzY3JpcHRpb25cIiwgXCJwcm9ra2FfcHJvZHVjdFwiLCBcIm5faXNvbGF0ZXNcIiwgXCJjb3BpZXNcIl0sXG4gIGhlYWRlcjoge2tlZ2dfa286IFwiS0VHRyBvcnRob2xvZ1wiLCBlZ2dub2dfbmFtZTogXCJlZ2dOT0cgbmFtZVwiLCBlZ2dub2dfZGVzY3JpcHRpb246IFwiZWdnTk9HIGRlc2NyaXB0aW9uXCIsIHByb2trYV9wcm9kdWN0OiBcIk1vc3QgY29tbW9uIFByb2trYSBwcm9kdWN0XCIsIG5faXNvbGF0ZXM6IFwiR2Vub21lc1wiLCBjb3BpZXM6IFwiQ29waWVzIGluIGFsbCBnZW5vbWVzXCJ9LFxuICBmb3JtYXQ6IHtrZWdnX2tvOiBrID0+IGh0bC5odG1sYDxhIGhyZWY9XCJodHRwczovL3d3dy5nZW5vbWUuanAvZW50cnkvJHtrfVwiIHRhcmdldD1cIl9ibGFua1wiIHJlbD1cIm5vb3BlbmVyXCI+JHtrfTwvYT5gfSxcbiAgcm93czogMTUsIHNlbGVjdDogZmFsc2UsIGxheW91dDogXCJhdXRvXCJcbn0pXG5yZXN1bHRzLmxlbmd0aCA/IChtb2RlID09PSBtb2Rlc1swXSA/IHByb2trYVRhYmxlKCkgOiBrb1RhYmxlKCkpIDogaHRsLmh0bWxgYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC01IiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoidmlld29mIHBpY2sgPSBJbnB1dHMuc2VsZWN0KFtudWxsLCAuLi5yZXN1bHRzLnNsaWNlKDAsIDMwMCldLCB7bGFiZWw6IFwiQ291bnRcIiwgZm9ybWF0OiByID0+IHIgPT09IG51bGwgPyBgYWxsICR7cmVzdWx0cy5sZW5ndGgudG9Mb2NhbGVTdHJpbmcoKX0gbWF0Y2hlc2AgOiAobW9kZSA9PT0gbW9kZXNbMF0gPyBbci5nZW5lLCByLnByb2R1Y3RdLmZpbHRlcih4ID0+IHgpLmpvaW4oXCI6IFwiKSA6IFtyLmtlZ2dfa28sIHIuZWdnbm9nX25hbWVdLmZpbHRlcih4ID0+IHgpLmpvaW4oXCIgXCIpKSwgd2lkdGg6IDQyMH0pXG52aWV3b2Ygc2hvd0FsbCA9IElucHV0cy50b2dnbGUoe2xhYmVsOiBcIkFsc28gbGlzdCBnZW5vbWVzIHdpdGggbm8gbWF0Y2hcIn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTYiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJjb3VudGVkID0gcGljayA/IFtwaWNrXSA6IHJlc3VsdHNcbnBlcklzbyA9IGdpLm1hcCgoZywgaSkgPT4ge1xuICBjb25zdCBoaXRzID0gY291bnRlZC5maWx0ZXIociA9PiByLnBlcl9pc29sYXRlW2ldICE9PSBcIjBcIik7XG4gIGNvbnN0IGNhcHBlZCA9IGhpdHMuc29tZShyID0+IHIucGVyX2lzb2xhdGVbaV0gPT09IFwiOVwiKTtcbiAgY29uc3QgbmFtZXMgPSBbLi4ubmV3IFNldChoaXRzLm1hcChyID0+IHIubmFtZSkpXTtcbiAgcmV0dXJuIHsuLi5nLCBtYXRjaGVzOiBoaXRzLmxlbmd0aCwgY29waWVzOiBoaXRzLnJlZHVjZSgocywgcikgPT4gcyArICtyLnBlcl9pc29sYXRlW2ldLCAwKSwgY2FwcGVkLFxuICAgICAgICAgIHdoaWNoOiBuYW1lcy5zbGljZSgwLCA4KS5qb2luKFwiLCBcIikgKyAobmFtZXMubGVuZ3RoID4gOCA/IGAsIGFuZCAke25hbWVzLmxlbmd0aCAtIDh9IG1vcmVgIDogXCJcIil9O1xufSlcbndpdGhIaXQgPSBwZXJJc28uZmlsdGVyKGcgPT4gZy5tYXRjaGVzID4gMClcbnJlc3VsdHMubGVuZ3RoID8gbWRgKioke3dpdGhIaXQubGVuZ3RofSoqIG9mICR7Z2kubGVuZ3RofSBnZW5vbWVzIGhhdmUgYXQgbGVhc3Qgb25lIG1hdGNoLmAgOiBtZGBTZWFyY2ggYWJvdmUgdG8gc2VlIHdoaWNoIGlzb2xhdGVzIGNhcnJ5IGEgZ2VuZS5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTciLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJyZXN1bHRzLmxlbmd0aCA/IElucHV0cy50YWJsZShzaG93QWxsID8gcGVySXNvIDogd2l0aEhpdCwge1xuICBjb2x1bW5zOiBbXCJpc29sYXRlX2lkXCIsIFwiZ2VudXNcIiwgXCJzcGVjaWVzXCIsIFwiY29tcGFydG1lbnRcIiwgXCJtYXRjaGVzXCIsIFwiY29waWVzXCIsIFwid2hpY2hcIl0sXG4gIGhlYWRlcjoge2lzb2xhdGVfaWQ6IFwiSXNvbGF0ZVwiLCBnZW51czogXCJHZW51c1wiLCBzcGVjaWVzOiBcIlNwZWNpZXNcIiwgY29tcGFydG1lbnQ6IFwiQ29tcGFydG1lbnRcIiwgbWF0Y2hlczogXCJNYXRjaGluZyBnZW5lc1wiLCBjb3BpZXM6IFwiQ29waWVzXCIsIHdoaWNoOiBcIldoaWNoXCJ9LFxuICBmb3JtYXQ6IHtpc29sYXRlX2lkOiBpZCA9PiBodGwuaHRtbGA8YSBocmVmPVwiaXNvbGF0ZS5odG1sP2lkPSR7ZW5jb2RlVVJJQ29tcG9uZW50KGlkKX0mZ2VuZT0ke2VuY29kZVVSSUNvbXBvbmVudChwaWNrID8gcGljay5uYW1lIDogcS50cmltKCkpfSNnZW5lc1wiPiR7aWR9PC9hPmAsXG4gICAgICAgICAgIGdlbnVzOiBnID0+IGcgPyBodGwuaHRtbGA8aT4ke2d9PC9pPmAgOiBcIlwiLCBzcGVjaWVzOiBzID0+IHMgPyBodGwuaHRtbGA8aT4ke3N9PC9pPmAgOiBcIlwiLFxuICAgICAgICAgICBjb3BpZXM6IChjLCBpLCBkYXRhKSA9PiBkYXRhW2ldLmNhcHBlZCA/IGAke2N9K2AgOiBjfSxcbiAgc29ydDogXCJjb3BpZXNcIiwgcmV2ZXJzZTogdHJ1ZSwgcm93czogNjEsIHNlbGVjdDogZmFsc2UsIGxheW91dDogXCJhdXRvXCJcbn0pIDogaHRsLmh0bWxgYFxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdtb2RlJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3EnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgncGljaycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdzaG93QWxsJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/DBrache\.github\.io\/ZM-PGPR-isolate-collection\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Rough draft for lab review. Built from tidy tables in <code>data/</code>; see About the data.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

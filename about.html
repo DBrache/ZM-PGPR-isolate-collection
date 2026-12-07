@@ -108,6 +108,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Genomes</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./genes.html"> 
+<span class="menu-text">Genes</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./assays.html"> 
 <span class="menu-text">Assays</span></a>
   </li>  
@@ -161,7 +165,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="where-this-comes-from" class="level2">
 <h2 class="anchored" data-anchor-id="where-this-comes-from">Where this comes from</h2>
 <p>Every page is generated from six tables (<code>isolates</code>, <code>genomes</code>, <code>assays</code>, <code>annotations</code>, <code>papers</code>, <code>vocab</code>), which are built by script from the archived project folder on Box (<code>Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/</code>; see the <code>README.md</code> there). Nothing on the site is typed by hand.</p>
-<p>Download the tables: <a href="data/isolates.csv">isolates.csv</a> · <a href="data/genomes.csv">genomes.csv</a> · <a href="data/assays.csv">assays.csv</a> · <a href="data/papers.csv">papers.csv</a> · <a href="data/vocab.csv">vocab.csv</a> · <a href="data/reports.csv">reports.csv</a> · <a href="data/pangenome_runs.csv">pangenome_runs.csv</a> · <a href="data/pangenome_genomes.csv">pangenome_genomes.csv</a></p>
+<p>Download the tables: <a href="data/isolates.csv">isolates.csv</a> · <a href="data/genomes.csv">genomes.csv</a> · <a href="data/assays.csv">assays.csv</a> · <a href="data/papers.csv">papers.csv</a> · <a href="data/vocab.csv">vocab.csv</a> · <a href="data/reports.csv">reports.csv</a> · <a href="data/pangenome_runs.csv">pangenome_runs.csv</a> · <a href="data/pangenome_genomes.csv">pangenome_genomes.csv</a> · <a href="data/gene_catalogue.csv">gene_catalogue.csv</a> · <a href="data/ko_catalogue.csv">ko_catalogue.csv</a> · <a href="data/gene_isolates.csv">gene_isolates.csv</a></p>
 </section>
 <section id="isolate-ids" class="level2">
 <h2 class="anchored" data-anchor-id="isolate-ids">Isolate IDs</h2>
@@ -182,6 +186,7 @@ ul.task-list li input[type="checkbox"] {
 <li>antiSMASH 7.1.0 reports are available for 20 isolates (21 runs; isolate 87 was run twice). The full reports are served as produced; their GenBank download links do not work here, and no known-cluster comparison was run. The run for isolate 161 did not finish and has no report.</li>
 <li>Metabolic reconstructions (metage2metabo 1.6.1) cover the 61 locally sequenced genomes. Only the reconstruction step is shown; community analyses are not on the site.</li>
 <li>Assembly graph images are drawn with Bandage 0.8.1 from the 61 final assembly graphs. The Streptomyces assemblies (372, 384, 385) and Micrococcus 26 have messy ends or plasmids and many graph segments; the archive readme says they need further polishing.</li>
+<li>The gene search (Genes page) covers the 61 genomes sequenced in the lab: Prokka 1.14.6 gene calls with eggNOG-mapper 2.1.12 KEGG orthologs. Gene names are what the tools assigned and are not checked; the same name can be given to unrelated genes in distant bacteria. The JGI genomes are not included.</li>
 <li>The pangenome analyses are unpublished. Seven Panaroo runs finished and five did not (see the Pangenome page). The <em>Agarivorans</em> figures there are shown as the notebook produced them. In the single all-genome run, isolate 290 was included twice.</li>
 <li>The assembly for isolate 372 is listed as 371 in one source; this is being checked.</li>
 <li>The anemone isolates’ project number and host line are placeholders.</li>

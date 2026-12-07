@@ -148,6 +148,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Genomes</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./genes.html"> 
+<span class="menu-text">Genes</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./assays.html"> 
 <span class="menu-text">Assays</span></a>
   </li>  
@@ -198,7 +202,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Search by isolate number, any older name (for example <code>iso229</code>, <code>QJM3NY_18</code>), genus or notes. Click an ID for the isolate’s page.</p>
+<p>Search by isolate number, any older name (for example <code>iso229</code>, <code>QJM3NY_18</code>), genus or notes. Click an ID for the isolate’s page. To find isolates by the genes they carry, use the <a href="./genes.html">Genes</a> page.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="22" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 21;"><span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>iso <span class="op">=</span> <span class="fu">transpose</span>(iso_cols)<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> ({<span class="op">...</span>d<span class="op">,</span> <span class="dt">has_16S</span><span class="op">:</span> d<span class="op">.</span><span class="at">has_16S</span> <span class="op">===</span> <span class="st">"TRUE"</span><span class="op">,</span> <span class="dt">has_genome</span><span class="op">:</span> d<span class="op">.</span><span class="at">has_genome</span> <span class="op">===</span> <span class="st">"TRUE"</span>}))</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
