@@ -1,0 +1,3 @@
+fastANI-1_out
+fastANI.sh
+naming_maps_for_R

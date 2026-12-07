@@ -1,0 +1,124 @@
+# Traceability
+
+How every table in `data/` was produced, from which source, and under which decisions and
+assumptions. Update this file whenever a source, decision or parser changes.
+
+## Pipeline
+
+```
+Box: Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/      (read-only source, see its README.md)
+        |  copied by hand on 2026-12-04/05 (small tables and folder listings only)
+        v
+data-raw/                                                   (never hand-edited)
+        |  Rscript cleanup/build_id_reconciliation.R
+        v
+cleanup/id_reconciliation.csv, id_summary.csv, id_conflicts.md   (+ id_decisions.md, written by hand)
+        |  Rscript R/build_tables.R      (validates; writes nothing if validation fails)
+        v
+data/isolates.csv, genomes.csv, assays.csv, annotations.parquet, papers.csv, vocab.csv
+```
+
+What each source is and where it sits on Box: `cleanup/source_inventory.md`.
+
+## Log
+
+| Date | Event |
+|---|---|
+| 2026-12-04 | Prj006 surveyed. Shell move into `archive/` started, cancelled by Diane (Box sync too slow); `processed_data` left at top level. |
+| 2026-12-04 | Sources copied to `data-raw/`. First ID reconciliation: 31 sources, 4,607 names, 477 master IDs, 10 issues raised. |
+| 2026-12-05 | Diane completed the archive move in the Box web app. `README.md` written at the top of Prj006; 53 paths checked. |
+| 2026-12-05 | Diane ruled on the 10 issues (`cleanup/id_decisions.md`) and approved the ID map: 490 IDs = 477 master list + `ISO-PGPR-S23_0240A` + 12 anemone isolates. |
+| 2026-12-05 | `R/build_tables.R` written; first build passed validation. |
+| 2026-12-06 | Diane supplied both journal DOIs and confirmed the HPC holds no rhizoSMASH, CheckM2 or extra Prokka output beyond what is on Box. `papers.csv` now has two rows and a `journal` column. Titles, journals and years taken from Crossref. |
+| 2026-12-06 | `Brache-Smith sample names and IDs.xlsx` (JGI sample list from Danielle, added by Diane) copied to `data-raw/processed_data/GEBA_IV/`. Compared with `JGI_sample_manifest.csv`: same 163 samples, same GOLD IDs, same 55 IMG taxon IDs. Nothing new, so the build still reads the manifest. |
+| 2026-12-06 | Rough Quarto site written at Diane's request for lab review. Pages read only `data/`. Rendered locally; not checked in a browser and not published. |
+| 2026-12-06 | PGPT-finder parser added. Source: `PGPfinder_out/tables/gene_counts_sum_with_pathways.txt` (4,657 PGPT entries by 61 genomes). 91,316 rows with a count above zero go into `annotations.parquet` as tool `pgpt_finder`; `feature` is the PGPT ID, `value` the hit count, `evidence` the ontology path (levels 2 to 5). Pipe characters in PGPT names are written as `/`. All 61 sample names resolve to one isolate each. Tool version is not recorded in the output. |
+
+## ID decisions
+
+Full wording in `cleanup/id_decisions.md`.
+
+| # | Decision | Decided by |
+|---|---|---|
+| 1 | Master list has `242` typed in the number column of two rows. The second row is isolate 342 (ID column says `ISO-PGPR-S23_0342`; 342 has its own freezer and viability rows). The second `242` row of `isolate_compartment.csv` is read as 342. A note is written into the isolate's `notes`. | Diane, 2026-12-05 |
+| 2 | `iso_372` is listed as isolate 371 in `HPC_ARCHIVE/ZM-isolate-assemblies/file-manifest-GTDB-ID.csv` and 372 everywhere else. **Open.** Built as 0372 (via Prokka `rename_map.txt`), with a FOLLOW-UP note in `notes`. | Open, Diane to check |
+| 3 | `b` names (`iso86b`, `iso87b`, `iso229b`) are the same isolates re-sequenced. | Diane |
+| 4 | `240A` is its own isolate, `ISO-PGPR-S23_0240A`. | Diane |
+| 5 | `NNN-AIP` isolates are Sophia MacVittie's *Exaiptasia diaphana* isolates from the wider Sogin lab collection. They are in the dashboard under their own names with a placeholder project number. | Diane |
+| 6 | Compartment comes from `isolate_compartment.csv`. | Diane |
+| 7 | Isolates 86 and 380 have genomes, are part of the collection, and are not in the paper. | Diane |
+| 8 | Missing freezer locations (453 to 477) stay `NA`. | Diane |
+| 9 | Both JGI rows are kept for isolates 160 and 329. | Diane |
+| 10 | Genus strings that differ between sources are accepted; the source of the call is recorded. | Diane |
+
+## Changes to the planned schema
+
+| Change | Why |
+|---|---|
+| `isolates.csv` gains `project_number` | Diane, 2026-12-05: needed to tell collections apart. Seagrass isolates are `Prj006_Zm_DMBS`. Anemone isolates carry the placeholder `PrjTBD_Aip_SM`. |
+| `isolates.csv` gains `host_line` | Diane, 2026-12-05: the anemone host line is still to be obtained. All `NA` for now. |
+| `genomes.csv` gains `status` | Separates final assemblies, vendor-only assemblies, and each JGI state (released, awaiting 16S confirmation, failed...). |
+| `genomes.csv` gains `qc_tool` | Completeness and contamination on hand are from CheckM v1, not CheckM2. `checkm2_version` is `NA` until CheckM2 is run. |
+| `papers.csv` gains `journal` | Two papers in two journals. |
+| `vocab.csv` also covers `project_number` and `taxonomy_source` | Both are validated like `compartment` and `genome_source`. |
+
+## Placeholders and open items
+
+| Item | Where | What is needed |
+|---|---|---|
+| `PrjTBD_Aip_SM` | `isolates.csv` `project_number`, `vocab.csv` | Sophia's real project number. Change the constant `PRJ_ANEMONE` in `R/build_tables.R` and rebuild. |
+| `host_line` | `isolates.csv` | *Exaiptasia diaphana* host line for the 12 anemone isolates. |
+| Isolate 372 vs 371 | `notes` of `ISO-PGPR-S23_0372` | Diane to check which isolate the `iso_372` assembly is. |
+| MRA paper isolate list | `papers.csv` row 2 | The six isolates (290, 299, 309, 311, 317, 324) are inferred from the run folders in `Jackie_Badillo/Agarivorans_MRA_Assemblies/`. Check against the article's strain table. |
+| `ncbi_biosample`, `ncbi_assembly` | `isolates.csv`, all `NA` | Cleanup step 4: BioProject PRJNA1260012 and manuscript Supplementary Table 3. |
+| rhizoSMASH, CheckM2 | not in `annotations.parquet` / `genomes.csv` | Never run on the isolates (Diane checked the HPC, 2026-12-06). They would have to be run before they can appear in the dashboard. |
+| IMG annotations for released JGI genomes | not downloaded | Cleanup step 4. |
+| Migration | whole repo | Diane plans to migrate this project later; project numbers are placeholders until then. |
+
+## isolates.csv, field by field
+
+| Column | Source and rule |
+|---|---|
+| `isolate_id` | `cleanup/id_summary.csv`. Seagrass: master list `isolate_number`. Anemone: name as used in the 16S tables and JGI. |
+| `project_number` | `Prj006_Zm_DMBS`, or the placeholder for `-AIP` isolates. |
+| `legacy_ids` | Every other name the isolate has in any of the 31 sources, pipe-separated. |
+| `strain_name` | `NA`. No strain designations have been assigned. |
+| `genus`, `species`, `taxonomy_source` | First available of: GTDB-Tk call on the local assembly (`gtdbtk_r220`); NCBI BLAST hit in `NCBI_ID_FASTA_PGPR_collection.csv` (`16S_blast_ncbi`); master list genus column (`16S_master_list`); JGI project name (`jgi_submission`). `species` is `NA` when the name is only "sp." or GTDB gives no species. |
+| `taxonomy_gtdb` | Full GTDB-Tk lineage, 61 local assemblies only. |
+| `host` | *Zostera marina*; *Exaiptasia diaphana* for `-AIP` (Diane, 2026-12-05). |
+| `compartment` | `isolate_compartment.csv` (decision 6). Values other than ZR/ZP/ZE in that file (four stray numbers) become `NA`. |
+| `site` | Master list `Metadata` sheet: Bodega Bay, about 38.333446, -123.058785. `NA` for anemone isolates. |
+| `sample_id` | Master list `Origin_Plate_Name`. **Assumption:** the origin plate is the closest thing to a sample ID. |
+| `date_isolated` | `NA`. The master list gives three collection dates for the whole collection (2023-05-11, 2023-05-24, 2023-06-06) but no date per isolate. |
+| `isolation_medium` | Master list `Media Start`, as typed (includes entries such as `PJD OR RS ??`). |
+| `isolation_conditions` | Master list `media_type`, as typed (for example `RT-MB`). **Assumption:** this column describes the conditions the isolate was grown under after picking. |
+| `isolated_by` | `Sophia MacVittie` for anemone isolates. `NA` for seagrass isolates: plate initials (DB, JB) are not recorded per isolate. |
+| `freezer_location` | Master list `FreezeThaw`: `shelf-rack-column-row`. These are positions in the UC Merced freezer; the strains moved to UC Riverside in August 2026 (per the GEBA IV readme). |
+| `has_16S` | TRUE if the isolate is in the consolidated Sanger table or the NCBI ID table. |
+| `has_genome`, `genome_source` | TRUE if it has local reads/assembly or a **released** JGI genome. Unreleased or failed JGI samples do not count; their state is in `genomes.csv`. |
+| `img_taxon_oid` | `JGI_sample_manifest.csv`, released genomes only. |
+| `img_genome_id` | **Assumption:** the JGI GOLD analysis project ID (`Ga...`) from the same manifest. |
+| `notes` | Master list notes, plus bracketed notes written by the build (dead glycerol stock, decisions 1, 2, 4, 5). |
+
+## Other tables
+
+| Table | Source and rule |
+|---|---|
+| `genomes.csv` | 61 final Autocycler assemblies from the HPC manifest, with CheckM v1 values and file paths under `HPC_ARCHIVE/ZM-isolate-assemblies/fastas/`. Plus Plasmidsaurus vendor assemblies for re-sequenced runs (86b, 87b, 229b) and for isolates 86 and 380. Plus all 163 JGI samples with their status. `file_path` is relative to `Prj006_Zm_DMBS/` on Box. |
+| `assays.csv` | Master list sheet `ASSAY_Isolates`. `value` keeps the code as typed; `result` is TRUE/FALSE where the code is a clear positive/negative and `NA` otherwise (for example `M` = maybe). Medium, replicate, date and tester are not recorded in the sheet. |
+| `annotations.parquet` | KEGG KO presence/absence for 61 genomes from manuscript supplement sheet T2 (122 KOs); Prokka tRNA/rRNA counts from `tRNA_rRNA_summary.tsv`. Tool versions are not recorded in those files. |
+| `papers.csv` | Two rows. Environmental Microbiome 2026 (10.1186/s40793-026-00980-x), linked to the 201 isolates in supplement sheets T1 and T2. Microbiology Resource Announcements 2025 (10.1128/mra.00577-25), linked to six *Agarivorans* isolates (**assumption**, see open items). |
+| `vocab.csv` | Written by `R/build_tables.R`. |
+
+## Validation (runs on every build)
+
+Unique, correctly formatted `isolate_id`; snake_case headers; no blank cells; no Y/N; no pipe
+characters outside list columns; `compartment`, `genome_source`, `project_number` and
+`taxonomy_source` in `vocab.csv`; ISO dates; every `isolate_id` in a companion table exists in
+`isolates.csv`; `has_genome` agrees with `genome_source` and with `genomes.csv`.
+
+## Known gaps in the first build (2026-12-05)
+
+- 182 of 490 isolates have no genus; 36 of those have a 16S sequence but no BLAST hit recorded.
+- 45 isolates have no compartment: 28 blank in the source, 4 with stray numbers, 12 anemone isolates, and 240A.
+- 38 isolates have no freezer location: 453 to 477, the anemone isolates, and 240A.

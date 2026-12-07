@@ -1,0 +1,79 @@
+---
+title: "Sogin Lab Culture Collection"
+---
+
+::: {.callout-warning}
+**Rough draft for lab review.** Gaps are listed under [About the data](about.qmd). Please send corrections to Diane.
+:::
+
+Bacterial isolates from the roots and rhizosphere of the seagrass *Zostera marina* at Bodega Bay, California (collected May and June 2023), plus a small set of isolates from the anemone *Exaiptasia diaphana* held in the same collection.
+
+```{r}
+source("R/site_data.R")
+n <- function(x) format(sum(x), big.mark = ",")
+tf <- function(x) x %in% "TRUE"
+jgi <- filter(genomes, source == "jgi_img")
+stats <- tribble(
+  ~` `, ~Count,
+  "Isolates in the collection", n(rep(TRUE, nrow(isolates))),
+  "  from *Zostera marina*", n(isolates$host %in% "Zostera marina"),
+  "  from *Exaiptasia diaphana*", n(isolates$host %in% "Exaiptasia diaphana"),
+  "Isolates with a 16S sequence", n(tf(isolates$has_16S)),
+  "Isolates with a genus assigned", n(!is.na(isolates$genus)),
+  "Isolates with a genome available", n(tf(isolates$has_genome)),
+  "  sequenced locally (Nanopore)", n(str_detect(coalesce(isolates$genome_source, ""), "local")),
+  "  released by JGI (GEBA IV)", n(str_detect(coalesce(isolates$genome_source, ""), "jgi")),
+  "JGI samples not yet released or failed", n(jgi$status != "jgi_released"),
+  "Isolates with plate assay results", n(isolates$isolate_id %in% assays$isolate_id)
+)
+knitr::kable(stats, align = "lr")
+
+ojs_define(iso_cols = select(isolates, isolate_id, genus, compartment, host, has_genome))
+ojs_define(comp_labels = as.list(lab("compartment")))
+```
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-7}
+### Most common genera
+
+```{ojs}
+iso = transpose(iso_cols)
+genusCounts = d3.rollups(iso.filter(d => d.genus), v => ({n: v.length, g: v.filter(d => d.has_genome === "TRUE").length}), d => d.genus)
+  .map(([genus, c]) => ({genus, ...c})).sort((a, b) => d3.descending(a.n, b.n)).slice(0, 20)
+Plot.plot({
+  marginLeft: 150, height: 460, x: {label: "Isolates", grid: true}, y: {label: null},
+  marks: [
+    Plot.barX(genusCounts, {x: "n", y: "genus", sort: {y: "-x"}, fill: "#9fb8c9", title: d => `${d.genus}: ${d.n} isolates, ${d.g} with a genome`}),
+    Plot.barX(genusCounts, {x: "g", y: "genus", fill: "#2a6f97"}),
+    Plot.text(genusCounts, {x: "n", y: "genus", text: "n", dx: 4, textAnchor: "start"})
+  ]
+})
+```
+
+Dark portion: isolates with a genome available. 20 most common genera shown.
+:::
+
+::: {.g-col-12 .g-col-md-5}
+### Root compartment
+
+```{ojs}
+compCounts = d3.rollups(iso.filter(d => d.host === "Zostera marina"), v => v.length, d => d.compartment ?? "not recorded")
+  .map(([c, n]) => ({compartment: comp_labels[c] ? `${c}: ${String(comp_labels[c]).replace("Zostera marina ", "")}` : c, n}))
+Plot.plot({
+  marginLeft: 150, height: 200, x: {label: "Isolates", grid: true}, y: {label: null},
+  marks: [Plot.barX(compCounts, {x: "n", y: "compartment", sort: {y: "-x"}, fill: "#2a6f97"}),
+          Plot.text(compCounts, {x: "n", y: "compartment", text: "n", dx: 4, textAnchor: "start"})]
+})
+```
+
+### Publications
+
+```{r}
+#| results: asis
+for (i in seq_len(nrow(papers))) {
+  k <- length(str_split(papers$isolate_ids[i], "\\|")[[1]])
+  cat(sprintf("- %s. *%s* (%s). [%s](https://doi.org/%s). %d isolates.\n", papers$title[i], papers$journal[i], papers$year[i], papers$doi[i], papers$doi[i], k))
+}
+```
+:::
+:::

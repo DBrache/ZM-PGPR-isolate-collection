@@ -1,0 +1,7 @@
+1st_run
+2nd_run
+GEBA_pass_brache.xlsx
+PGPR_GEBA_SangerID_20251023
+col_names.txt
+isolateR_output_low_quality
+row_names.txt

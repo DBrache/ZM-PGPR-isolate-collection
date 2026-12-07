@@ -1,0 +1,6 @@
+Agarivorans-close-hit-fastas
+assembled-WGS-fasta
+autocycler-complete
+autocycler-complete-cleaned
+autocycler-needs-clean
+reoriented_consensus_assemblies

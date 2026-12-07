@@ -1,0 +1,6 @@
+eggnog-out
+eggnog-results
+filtered_kegg_ids.csv
+kegg_presence_absence.csv
+kegg_presence_absencePmobility_kegg_filtered.csv
+kegg_presence_absence_hormones_filtered.csv

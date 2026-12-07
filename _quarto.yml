@@ -1,0 +1,35 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+  resources:
+    - "data/*.csv"
+
+website:
+  title: "Sogin Lab Culture Collection"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: isolates.qmd
+        text: Isolates
+      - href: genomes.qmd
+        text: Genomes
+      - href: assays.qmd
+        text: Assays
+      - href: about.qmd
+        text: About the data
+  page-footer: "Rough draft for lab review. Built from tidy tables in `data/`; see About the data."
+
+format:
+  html:
+    theme: cosmo
+    toc: false
+    page-layout: full
+    code-tools: false
+
+execute:
+  echo: false
+  warning: false
+  message: false

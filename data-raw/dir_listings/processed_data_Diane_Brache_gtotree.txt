@@ -1,0 +1,10 @@
+Tree-24-11-26-FAA
+Tree-24-11-26-FNA
+agarivorans_fastas
+etc
+get-accessions-test
+just-isolate-WGS
+pfam-update-Tree-24-12-3
+pfam-update-Tree-24-12-3-gtotree-runlog.txt
+previous_testing
+tree-24-11-25

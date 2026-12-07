@@ -1,0 +1,7 @@
+align
+classify
+gtdbtk.bac120.summary_split1.tsv
+gtdbtk.json
+gtdbtk.log
+gtdbtk.warnings.log
+identify

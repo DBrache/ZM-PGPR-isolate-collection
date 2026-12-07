@@ -1,0 +1,330 @@
+# Build the tidy tables in data/ from the copied sources in data-raw/ and the approved ID map
+# in cleanup/id_reconciliation.csv, then validate them against the conventions in CLAUDE.md.
+# Run from the repo root:
+#   Rscript cleanup/build_id_reconciliation.R   # only when sources or ID decisions change
+#   Rscript R/build_tables.R
+# Field-by-field provenance and assumptions: TRACEABILITY.md
+
+suppressPackageStartupMessages({
+  library(readxl); library(readr); library(dplyr); library(tidyr); library(stringr); library(purrr); library(arrow)
+})
+
+raw <- "data-raw"; out <- "data"
+dir.create(out, showWarnings = FALSE)
+master_xlsx <- file.path(raw, "processed_data/PGPR Bacterial Isolate Master List.xlsx")
+supp_xlsx   <- file.path(raw, "processed_data/Manuscript_sheets/Supplements_table_PGPR_Isolates_20260313_updated.xlsx")
+box_root    <- "archive"  # file_path values are relative to Sogin Lab/data_repository/Prj006_Zm_DMBS/
+
+PRJ_SEAGRASS <- "Prj006_Zm_DMBS"
+PRJ_ANEMONE  <- "PrjTBD_Aip_SM"   # placeholder until Sophia MacVittie's project number is known
+
+rd <- function(...) suppressMessages(read_excel(..., col_types = "text", .name_repair = "unique_quiet"))
+rc <- function(...) read_csv(..., col_types = cols(.default = "c"), show_col_types = FALSE)
+as_int <- function(x) suppressWarnings(as.integer(round(as.numeric(x))))
+canon <- function(n) ifelse(is.na(n), NA_character_, sprintf("ISO-PGPR-S23_%04d", as.integer(n)))
+blank_na <- function(x) { x <- str_squish(as.character(x)); ifelse(is.na(x) | x == "", NA_character_, x) }
+num_chr <- function(x) str_remove(x, "(?<=^\\d{1,5})\\.0$")
+
+# ---- ID map ----------------------------------------------------------------------------------
+rec <- rc("cleanup/id_reconciliation.csv") |> mutate(across(everything(), ~ na_if(.x, "NA")))
+summ <- rc("cleanup/id_summary.csv") |> mutate(across(everything(), ~ na_if(.x, "NA")))
+id_of <- function(src, name) {
+  key <- rec |> filter(source == src) |> distinct(legacy_name, proposed_isolate_id)
+  key$proposed_isolate_id[match(num_chr(as.character(name)), key$legacy_name)]
+}
+all_ids <- summ$proposed_isolate_id
+is_aip <- function(id) str_detect(id, "-AIP$")
+
+# ---- sources ---------------------------------------------------------------------------------
+meta <- rd(master_xlsx, sheet = "Isolate Meta Data", skip = 2)
+names(meta)[c(1, 2, 7, 9, 10, 11, 17, 19)] <-
+  c("iso_xxxx", "isolate_number", "origin_plate", "media_type", "media_start", "notes_raw", "genus_16s", "on_glycerol")
+meta <- meta |> filter(!is.na(isolate_number)) |> mutate(isolate_id = isolate_number)
+
+ft <- rd(master_xlsx, sheet = "FreezeThaw", skip = 3)
+names(ft)[1] <- "n"
+ft <- ft |> filter(!is.na(as_int(n))) |>
+  transmute(isolate_id = canon(as_int(n)),
+            freezer_location = if_else(is.na(Shelf) | is.na(Rack) | is.na(Column) | is.na(Row), NA_character_,
+                                       paste(num_chr(Shelf), num_chr(Rack), Column, num_chr(Row), sep = "-")))
+
+comp <- rc(file.path(raw, "PGPR_Culture_Collection/isolate_compartment.csv")) |>
+  filter(!is.na(isolate_id)) |>
+  # Decision 1: the second "242" row is isolate 342 (number typed twice).
+  mutate(n = as_int(isolate_id), n = if_else(n == 242 & duplicated(n), 342L, n)) |>
+  transmute(isolate_id = canon(n), compartment)
+
+ncbi <- rc(file.path(raw, "PGPR_Culture_Collection/NCBI_ID_FASTA_PGPR_collection.csv")) |>
+  filter(!is.na(isolate_id)) |>
+  mutate(id = id_of("NCBI_ID_FASTA_PGPR_collection.csv", isolate_id))
+sanger <- rc(file.path(raw, "PGPR_Culture_Collection/consolidated_sanger_sequences_4manuscript.csv")) |>
+  filter(!is.na(isolate_id)) |>
+  mutate(id = id_of("consolidated_sanger_sequences_4manuscript.csv", isolate_id))
+
+hpc <- rc(file.path(raw, "processed_data/HPC_ARCHIVE/file-manifest-GTDB-ID.csv"))
+gtdb <- read_tsv(file.path(raw, "processed_data/GTDBtk/gtdbtk.bac120.summary.tsv"), col_types = cols(.default = "c")) |>
+  mutate(isolate_id = id_of("gtdbtk.bac120.summary.tsv", user_genome))
+checkm <- read_tsv(file.path(raw, "processed_data/checkM/checkm_qa_results.txt"), col_types = cols(.default = "c"),
+                   name_repair = "unique_quiet")
+jgi <- rc(file.path(raw, "processed_data/GEBA_IV/JGI_sample_manifest.csv")) |>
+  mutate(isolate_id = id_of("JGI_sample_manifest.csv", sam_name))
+t1 <- rd(supp_xlsx, sheet = "T1"); t2 <- rd(supp_xlsx, sheet = "T2")
+assay_sheet <- rd(master_xlsx, sheet = "ASSAY_Isolates", skip = 1) |> filter(!is.na(Isolate)) |>
+  mutate(isolate_id = id_of("master:ASSAY_Isolates", Isolate))
+trna <- read_tsv(file.path(raw, "processed_data/Prokka_Results/tRNA_rRNA_summary.tsv"), col_types = cols(.default = "c"))
+
+# ---- vocab.csv -------------------------------------------------------------------------------
+vocab <- tribble(
+  ~vocabulary, ~value, ~label, ~notes,
+  "compartment", "ZR", "Zostera marina rhizosphere", NA,
+  "compartment", "ZP", "Zostera marina rhizoplane", NA,
+  "compartment", "ZE", "Zostera marina root endosphere", NA,
+  "genome_source", "local_nanopore", "Plasmidsaurus Nanopore, assembled in the lab", NA,
+  "genome_source", "jgi_img", "JGI GEBA IV PacBio, released on IMG", NA,
+  "genome_source", "local_nanopore_and_jgi_img", "Both of the above", NA,
+  "project_number", PRJ_SEAGRASS, "Zostera marina root isolate collection (D. Brache-Smith)", NA,
+  "project_number", PRJ_ANEMONE, "Exaiptasia diaphana isolates (S. MacVittie), Sogin lab culture collection",
+  "PLACEHOLDER: real project number to be confirmed with Sophia",
+  "taxonomy_source", "gtdbtk_r220", "GTDB-Tk v2.4.0, reference data r220, on the local assembly", NA,
+  "taxonomy_source", "16S_blast_ncbi", "Best NCBI BLAST hit of the Sanger 16S sequence", NA,
+  "taxonomy_source", "16S_master_list", "Genus/species typed in the master list from an earlier 16S lookup", NA,
+  "taxonomy_source", "jgi_submission", "Name the genome was submitted to JGI under", NA
+)
+
+# ---- isolates.csv ----------------------------------------------------------------------------
+split_binomial <- function(x) {
+  x <- blank_na(str_replace_all(x, "_", " "))
+  genus <- word(x, 1)
+  sp <- word(x, 2)
+  sp <- ifelse(is.na(sp) | str_detect(sp, "^(sp\\.?|spp\\.?|bacterium|strain)$") | str_detect(sp, "[0-9]"), NA_character_, sp)
+  tibble(genus = genus, species = sp)
+}
+
+tax_gtdb <- gtdb |> filter(!is.na(isolate_id)) |>
+  transmute(isolate_id, taxonomy_gtdb = classification,
+            genus = blank_na(str_match(classification, "g__([^;]*)")[, 2]),
+            species = blank_na(str_remove(str_match(classification, "s__([^;]*)")[, 2], "^\\S+\\s*")),
+            taxonomy_source = "gtdbtk_r220")
+tax_ncbi <- ncbi |> filter(!is.na(id), !is.na(blank_na(organism))) |> distinct(id, .keep_all = TRUE) |>
+  (\(d) bind_cols(tibble(isolate_id = d$id), split_binomial(d$organism), tibble(taxonomy_source = "16S_blast_ncbi")))()
+tax_master <- meta |> filter(!is.na(blank_na(genus_16s))) |>
+  (\(d) bind_cols(tibble(isolate_id = d$isolate_id), split_binomial(d$genus_16s), tibble(taxonomy_source = "16S_master_list")))()
+tax_jgi <- jgi |> filter(!is.na(isolate_id)) |> distinct(isolate_id, .keep_all = TRUE) |>
+  (\(d) bind_cols(tibble(isolate_id = d$isolate_id), split_binomial(d$sp_project_name), tibble(taxonomy_source = "jgi_submission")))()
+# Priority: genome-based call, then the manuscript's 16S BLAST call, then the master list, then the JGI name.
+taxonomy <- bind_rows(select(tax_gtdb, isolate_id, genus, species, taxonomy_source), tax_ncbi, tax_master, tax_jgi) |>
+  filter(!is.na(genus)) |> distinct(isolate_id, .keep_all = TRUE)
+
+local_genome_ids <- summ$proposed_isolate_id[summ$in_wgs_raw %in% "TRUE" | summ$in_61_genome_set %in% "TRUE"]
+jgi_released <- jgi |> filter(status == "released", !is.na(isolate_id)) |> distinct(isolate_id, .keep_all = TRUE)
+
+isolates <- tibble(isolate_id = all_ids) |>
+  left_join(select(summ, isolate_id = proposed_isolate_id, legacy_ids), by = "isolate_id") |>
+  left_join(select(meta, isolate_id, origin_plate, media_type, media_start, notes_raw, on_glycerol), by = "isolate_id") |>
+  left_join(taxonomy, by = "isolate_id") |>
+  left_join(select(tax_gtdb, isolate_id, taxonomy_gtdb), by = "isolate_id") |>
+  left_join(comp, by = "isolate_id") |>
+  left_join(ft, by = "isolate_id") |>
+  left_join(select(jgi_released, isolate_id, img_taxon_oid, gold_id), by = "isolate_id") |>
+  mutate(
+    aip = is_aip(isolate_id),
+    project_number = if_else(aip, PRJ_ANEMONE, PRJ_SEAGRASS),
+    strain_name = NA_character_,
+    host = if_else(aip, "Exaiptasia diaphana", "Zostera marina"),
+    host_line = NA_character_,
+    compartment = if_else(compartment %in% c("ZR", "ZP", "ZE"), compartment, NA_character_),
+    site = if_else(aip, NA_character_, "Bodega Bay, California, USA (38.333446, -123.058785)"),
+    sample_id = blank_na(origin_plate),
+    date_isolated = NA_character_,
+    isolation_medium = blank_na(media_start),
+    isolation_conditions = blank_na(media_type),
+    isolated_by = if_else(aip, "Sophia MacVittie", NA_character_),
+    has_16S = isolate_id %in% c(ncbi$id, sanger$id),
+    has_local = isolate_id %in% local_genome_ids,
+    has_jgi = isolate_id %in% jgi_released$isolate_id,
+    has_genome = has_local | has_jgi,
+    genome_source = case_when(has_local & has_jgi ~ "local_nanopore_and_jgi_img", has_local ~ "local_nanopore",
+                              has_jgi ~ "jgi_img", TRUE ~ NA_character_),
+    ncbi_biosample = NA_character_, ncbi_assembly = NA_character_,
+    img_genome_id = gold_id,
+    notes = blank_na(str_replace_all(paste0(
+      coalesce(str_replace_all(notes_raw, "[\r\n]+", " "), ""),
+      if_else(on_glycerol %in% "D", " [glycerol stock recorded as dead]", ""),
+      if_else(isolate_id == "ISO-PGPR-S23_0342", " [master list number column says 242; ID column says 0342]", ""),
+      if_else(isolate_id == "ISO-PGPR-S23_0372", " [FOLLOW-UP: HPC assembly manifest lists this genome as isolate 371]", ""),
+      if_else(isolate_id == "ISO-PGPR-S23_0240A", " [no master list row; known from 16S tables and JGI only]", ""),
+      if_else(aip, " [anemone isolate from the wider Sogin lab collection; not part of the seagrass root collection]", "")),
+      "\\|", "/"))
+  ) |>
+  select(isolate_id, project_number, legacy_ids, strain_name, genus, species, taxonomy_source, taxonomy_gtdb, host,
+         host_line, compartment, site, sample_id, date_isolated, isolation_medium, isolation_conditions, isolated_by,
+         freezer_location, has_16S, has_genome, genome_source, ncbi_biosample, ncbi_assembly, img_taxon_oid,
+         img_genome_id, notes) |>
+  arrange(is_aip(isolate_id), isolate_id)
+
+# ---- genomes.csv -----------------------------------------------------------------------------
+fasta_files <- read_lines(file.path(raw, "dir_listings/processed_data_Diane_Brache_HPC_ARCHIVE_ZM-isolate-assemblies_fastas.txt"))
+fasta_for <- function(name) {
+  hit <- fasta_files[match(name, str_remove(fasta_files, "\\.(fasta|fa|fna)$"))]
+  ifelse(is.na(hit), NA_character_,
+         file.path(box_root, "processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas", hit))
+}
+cm <- checkm |> transmute(assembly_id = .data[["Bin Id"]], completeness = Completeness, contamination = Contamination,
+                          size_bp = .data[["Genome size (bp)"]], contigs = .data[["# contigs   N50"]],
+                          n50 = .data[["N50 (contigs)"]], gc = GC)
+genomes_local <- hpc |>
+  transmute(assembly_id = user_genome,
+            isolate_id = coalesce(id_of("HPC_ARCHIVE:file-manifest-GTDB-ID.csv", user_genome),
+                                  id_of("Prokka:rename_map.txt", user_genome)),
+            source = "local_nanopore", status = "final_assembly") |>
+  left_join(cm, by = "assembly_id") |>
+  mutate(qc_tool = if_else(is.na(completeness), NA_character_, "checkm1"), checkm2_version = NA_character_,
+         gtdb_version = if_else(assembly_id %in% gtdb$user_genome, "r220", NA_character_),
+         file_path = fasta_for(assembly_id))
+# Vendor assemblies with no final assembly: isolates outside the 61, and re-sequenced ("b") runs.
+vendor <- rec |> filter(source == "dir:Plasmidasaurus_Assemblies_Good", !is.na(proposed_isolate_id)) |>
+  filter(flag %in% "resequenced" | !proposed_isolate_id %in% genomes_local$isolate_id) |>
+  transmute(assembly_id = legacy_name, isolate_id = proposed_isolate_id, source = "local_nanopore",
+            status = if_else(flag %in% "resequenced", "vendor_assembly_resequenced", "vendor_assembly_not_in_paper"),
+            file_path = file.path(box_root, "raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good", legacy_name))
+genomes_jgi <- jgi |> filter(!is.na(isolate_id)) |>
+  transmute(assembly_id = coalesce(gold_id, paste0("JGI_SP_", sp_project_id)), isolate_id, source = "jgi_img",
+            status = paste0("jgi_", status), file_path = NA_character_)
+genomes <- bind_rows(genomes_local, vendor, genomes_jgi) |>
+  group_by(assembly_id) |> mutate(assembly_id = if (n() > 1) paste0(assembly_id, "_", row_number()) else assembly_id) |> ungroup() |>
+  select(isolate_id, assembly_id, source, status, completeness, contamination, size_bp, contigs, n50, gc, qc_tool,
+         checkm2_version, gtdb_version, file_path) |>
+  arrange(isolate_id, assembly_id)
+
+# ---- assays.csv ------------------------------------------------------------------------------
+# result: TRUE/FALSE/NA; the raw code from the sheet is kept in value.
+assay_spec <- tribble(
+  ~col, ~assay, ~true, ~false, ~unit,
+  "N_fixing", "nitrogen_fixation_growth", "Y", "N", "code Y/N",
+  "N_pH", "nitrogen_fixation_medium_ph_change", NA, NA, "code A=acidic B=basic",
+  "S_oxidation", "sulfur_oxidation_growth", "G", "N", "code G=growth N=no growth",
+  "S_NOTES", "sulfur_oxidation_ph_change", "A", "O", "code A=acidic O=no pH change",
+  "IAA_production", "iaa_production", "P", "N", "code P/N",
+  "P_solubility", "phosphate_solubilisation", "Y", "N", "code Y/M=maybe/N",
+  "P_sol_notes", "phosphate_solubilisation_strength", NA, NA, "code E=excellent W=weak",
+  "motility", "motility", NA, NA, "code as recorded"
+)
+assays <- pmap_dfr(assay_spec, function(col, assay, true, false, unit) {
+  v <- toupper(blank_na(assay_sheet[[col]]))
+  tibble(isolate_id = assay_sheet$isolate_id, assay = assay, value = v, unit = unit,
+         result = case_when(is.na(v) ~ NA, !is.na(true) & v == true ~ TRUE, !is.na(false) & v == false ~ FALSE, TRUE ~ NA))
+}) |>
+  filter(!is.na(value), !is.na(isolate_id)) |>
+  mutate(medium = NA_character_, replicate = NA_character_, date = NA_character_, tested_by = NA_character_) |>
+  select(isolate_id, assay, result, value, unit, medium, replicate, date, tested_by) |>
+  arrange(isolate_id, assay)
+
+# ---- annotations.parquet ---------------------------------------------------------------------
+ko_cols <- names(t2)[str_detect(names(t2), "^K\\d{5}")]
+ann_kegg <- t2 |> mutate(isolate_id = id_of("Supp:T2", Isolate_number)) |>
+  select(isolate_id, all_of(ko_cols)) |>
+  pivot_longer(-isolate_id, names_to = "col", values_to = "value") |>
+  transmute(isolate_id, tool = "eggnog_mapper_kegg", tool_version = NA_character_,
+            feature = str_extract(col, "^K\\d{5}"), value = num_chr(value),
+            evidence = str_match(col, "\\((.*)\\)\\s*$")[, 2])
+ann_prokka <- trna |> mutate(isolate_id = canon(as_int(Isolate))) |>
+  select(isolate_id, Unique_tRNA_Count, Total_tRNA_Count, X5S_rRNA, X16S_rRNA) |>
+  pivot_longer(-isolate_id, names_to = "feature", values_to = "value") |>
+  transmute(isolate_id, tool = "prokka", tool_version = NA_character_,
+            feature = recode(feature, Unique_tRNA_Count = "unique_trna_count", Total_tRNA_Count = "total_trna_count",
+                             X5S_rRNA = "rrna_5s_count", X16S_rRNA = "rrna_16s_count"),
+            value, evidence = "tRNA_rRNA_summary.tsv")
+# PGPT-finder (PLaBAse PGPT ontology, DIAMOND hits per genome). Sample names are run names; they are
+# resolved through every source in the ID reconciliation and must map to exactly one isolate.
+pgpt_raw <- read_tsv(file.path(raw, "processed_data/PGPfinder_out/tables/gene_counts_sum_with_pathways.txt"),
+                     col_types = cols(.default = "c"), progress = FALSE) |> filter(!is.na(Lv1))
+pgpt_samples <- setdiff(names(pgpt_raw), c("ID", "Lv1", "Lv2", "Lv3", "Lv4", "Lv5", "PGPT_ID"))
+pgpt_key <- rec |> filter(legacy_name %in% pgpt_samples, !is.na(proposed_isolate_id), !flag %in% "resequenced") |>
+  distinct(legacy_name, proposed_isolate_id)
+stopifnot(!anyDuplicated(pgpt_key$legacy_name), all(pgpt_samples %in% pgpt_key$legacy_name))
+bar <- function(x) str_replace_all(x, "\\|", "/")
+ann_pgpt <- pgpt_raw |>
+  pivot_longer(all_of(pgpt_samples), names_to = "sample", values_to = "value") |>
+  filter(as.numeric(value) > 0) |>
+  transmute(isolate_id = pgpt_key$proposed_isolate_id[match(sample, pgpt_key$legacy_name)],
+            tool = "pgpt_finder", tool_version = NA_character_, feature = bar(PGPT_ID), value = num_chr(value),
+            evidence = bar(paste(Lv2, Lv3, Lv4, Lv5, sep = " > "))) |>
+  distinct()
+annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
+
+# ---- papers.csv ------------------------------------------------------------------------------
+paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))
+# MRA isolates: the six run folders in Jackie_Badillo/Agarivorans_MRA_Assemblies/ (QJM3NY_25, _29, _30, _33,
+# Z349TD_7, _8), mapped through the ID crosswalk. Not yet checked against the article's own strain table.
+mra_ids <- paste0("ISO-PGPR-S23_", c("0290", "0299", "0309", "0311", "0317", "0324"))
+papers <- tibble(
+  doi = c("10.1186/s40793-026-00980-x", "10.1128/mra.00577-25"),
+  title = c("Identification of putative bacterial candidates predicted to promote the growth of the seagrass Zostera marina",
+            "Six complete genome sequences of a putative nitrogen-fixing bacteria from the genus Agarivorans sp. isolated from the seagrass, Zostera marina"),
+  journal = c("Environmental Microbiome", "Microbiology Resource Announcements"),
+  year = c(2026L, 2025L),
+  isolate_ids = c(paste(paper_ids, collapse = "|"), paste(mra_ids, collapse = "|")))
+
+# ---- validation ------------------------------------------------------------------------------
+problems <- character()
+check <- function(ok, msg) if (!isTRUE(ok)) problems <<- c(problems, msg)
+tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab)
+list_cols <- c("legacy_ids", "isolate_ids")
+
+iwalk(tables, function(d, nm) {
+  check(all(str_detect(names(d), "^[a-z][a-z0-9_]*$") | names(d) == "has_16S"), paste0(nm, ": headers must be snake_case"))
+  chr <- d |> select(where(is.character))
+  check(!any(map_lgl(chr, ~ any(!is.na(.x) & str_squish(.x) == ""))), paste0(nm, ": blank cells (use NA)"))
+  check(!any(map_lgl(chr, ~ any(.x %in% c("Y", "N", "y", "n", "yes", "no")))) || nm == "assays", paste0(nm, ": Y/N values (use TRUE/FALSE)"))
+  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "notes", "evidence", "label", "file_path")))
+  check(!any(map_lgl(not_list, ~ any(str_detect(.x, "\\|"), na.rm = TRUE))), paste0(nm, ": pipe character outside a list column"))
+})
+check(!anyDuplicated(isolates$isolate_id), "isolates: isolate_id not unique")
+check(all(str_detect(isolates$isolate_id, "^ISO-PGPR-S23_\\d{4}[A-Z]?$|^\\d{3}-AIP$")), "isolates: isolate_id format")
+check(!any(is.na(isolates$isolate_id)), "isolates: missing isolate_id")
+check(is.logical(isolates$has_16S) && is.logical(isolates$has_genome) && !anyNA(isolates$has_16S) && !anyNA(isolates$has_genome),
+      "isolates: has_16S / has_genome must be TRUE/FALSE")
+in_vocab <- function(x, v) all(is.na(x) | x %in% vocab$value[vocab$vocabulary == v])
+check(in_vocab(isolates$compartment, "compartment"), "isolates: compartment not in vocab.csv")
+check(in_vocab(isolates$genome_source, "genome_source"), "isolates: genome_source not in vocab.csv")
+check(in_vocab(isolates$project_number, "project_number"), "isolates: project_number not in vocab.csv")
+check(in_vocab(isolates$taxonomy_source, "taxonomy_source"), "isolates: taxonomy_source not in vocab.csv")
+check(in_vocab(genomes$source, "genome_source"), "genomes: source not in vocab.csv")
+check(all(is.na(isolates$taxonomy_source) == is.na(isolates$genus)), "isolates: genus without taxonomy_source (or the reverse)")
+check(all(isolates$has_genome == !is.na(isolates$genome_source)), "isolates: has_genome and genome_source disagree")
+iso_date <- function(x) all(is.na(x) | str_detect(x, "^\\d{4}-\\d{2}-\\d{2}$"))
+check(iso_date(isolates$date_isolated) && iso_date(assays$date), "dates must be ISO 8601")
+check(!anyDuplicated(genomes$assembly_id), "genomes: assembly_id not unique")
+for (nm in c("genomes", "assays", "annotations")) {
+  check(all(tables[[nm]]$isolate_id %in% isolates$isolate_id), paste0(nm, ": isolate_id not in isolates.csv"))
+  check(!anyNA(tables[[nm]]$isolate_id), paste0(nm, ": missing isolate_id"))
+}
+check(all(unlist(str_split(papers$isolate_ids, "\\|")) %in% isolates$isolate_id), "papers: isolate_ids not in isolates.csv")
+check(all(isolates$isolate_id[isolates$has_genome] %in% genomes$isolate_id), "isolates: has_genome TRUE with no genomes.csv row")
+check(is.logical(assays$result), "assays: result must be TRUE/FALSE/NA")
+
+if (length(problems)) {
+  cat("VALIDATION FAILED; nothing written:\n", paste0(" - ", problems, collapse = "\n"), "\n", sep = "")
+  quit(status = 1)
+}
+
+# ---- write -----------------------------------------------------------------------------------
+write_csv(isolates, file.path(out, "isolates.csv"), na = "NA")
+write_csv(genomes, file.path(out, "genomes.csv"), na = "NA")
+write_csv(assays, file.path(out, "assays.csv"), na = "NA")
+write_csv(papers, file.path(out, "papers.csv"), na = "NA")
+write_csv(vocab, file.path(out, "vocab.csv"), na = "NA")
+write_parquet(annotations, file.path(out, "annotations.parquet"))
+
+cat("Validation passed.\n")
+cat(sprintf("isolates.csv      %d rows (%d %s, %d %s)\n", nrow(isolates), sum(isolates$project_number == PRJ_SEAGRASS), PRJ_SEAGRASS,
+            sum(isolates$project_number == PRJ_ANEMONE), PRJ_ANEMONE))
+cat(sprintf("  has_16S %d | has_genome %d | compartment known %d | genus known %d | freezer_location known %d\n",
+            sum(isolates$has_16S), sum(isolates$has_genome), sum(!is.na(isolates$compartment)), sum(!is.na(isolates$genus)),
+            sum(!is.na(isolates$freezer_location))))
+print(count(isolates, genome_source)); print(count(isolates, taxonomy_source)); print(count(isolates, compartment))
+cat(sprintf("genomes.csv       %d rows\n", nrow(genomes))); print(count(genomes, source, status))
+cat(sprintf("assays.csv        %d rows, %d isolates\n", nrow(assays), n_distinct(assays$isolate_id)))
+cat(sprintf("annotations       %d rows, %d isolates\n", nrow(annotations), n_distinct(annotations$isolate_id))); print(count(annotations, tool))
+cat(sprintf("papers.csv        %d papers, %d isolates\n", nrow(papers), length(unique(c(paper_ids, mra_ids)))))
+cat("local genomes with no file_path:", sum(genomes$source == "local_nanopore" & is.na(genomes$file_path)), "\n")

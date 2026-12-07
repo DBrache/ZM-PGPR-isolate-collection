@@ -1,0 +1,116 @@
+---
+title: "Isolate"
+---
+
+```{r}
+source("R/site_data.R")
+pgpt <- annotations |> filter(tool == "pgpt_finder") |>
+  separate(evidence, c("lv2", "lv3", "lv4", "lv5"), sep = " > ", extra = "merge", fill = "right") |>
+  mutate(across(c(lv2, lv3), \(x) str_to_sentence(str_replace_all(x, "_", " ")))) |>
+  group_by(isolate_id, lv2, lv3) |>
+  summarise(traits = n_distinct(feature), hits = sum(as.numeric(value)), .groups = "drop")
+ojs_define(iso_cols = isolates, gen_cols = genomes, assay_cols = assays, pgpt_cols = pgpt,
+           ann_cols = filter(annotations, tool == "prokka" | (tool == "eggnog_mapper_kegg" & value != "0")),
+           paper_cols = select(papers, doi, title, journal, year, isolate_ids),
+           vocab_cols = vocab)
+```
+
+```{ojs}
+iso = transpose(iso_cols)
+startId = new URLSearchParams(location.search).get("id")
+viewof id = Inputs.select(iso.map(d => d.isolate_id), {label: "Isolate", value: iso.some(d => d.isolate_id === startId) ? startId : iso[0].isolate_id})
+d = iso.find(x => x.isolate_id === id)
+vocab = transpose(vocab_cols)
+label = (voc, v) => (vocab.find(x => x.vocabulary === voc && x.value === v) ?? {}).label ?? v
+```
+
+```{ojs}
+{
+  history.replaceState(null, "", `?id=${encodeURIComponent(id)}`);
+  const name = d.genus ? htl.html`<i>${d.genus}${d.species ? " " + d.species : " sp."}</i>` : "genus not assigned";
+  const rows = [
+    ["Taxonomy source", d.taxonomy_source ? label("taxonomy_source", d.taxonomy_source) : null],
+    ["GTDB lineage", d.taxonomy_gtdb],
+    ["Host", d.host ? htl.html`<i>${d.host}</i>` : null],
+    ["Compartment", d.compartment ? `${d.compartment} (${label("compartment", d.compartment)})` : null],
+    ["Site", d.site],
+    ["Origin plate", d.sample_id],
+    ["Isolation medium", d.isolation_medium],
+    ["Growth conditions", d.isolation_conditions],
+    ["Isolated by", d.isolated_by],
+    ["Freezer (shelf-rack-column-row)", d.freezer_location],
+    ["16S sequence", d.has_16S === "TRUE" ? "yes" : "no"],
+    ["Genome", d.has_genome === "TRUE" ? label("genome_source", d.genome_source) : "none available"],
+    ["IMG taxon", d.img_taxon_oid ? htl.html`<a href="https://img.jgi.doe.gov/cgi-bin/m/main.cgi?section=TaxonDetail&page=taxonDetail&taxon_oid=${d.img_taxon_oid}">${d.img_taxon_oid}</a>` : null],
+    ["GOLD ID", d.img_genome_id ? htl.html`<a href="https://gold.jgi.doe.gov/analysis_projects?id=${d.img_genome_id}">${d.img_genome_id}</a>` : null],
+    ["Project", d.project_number],
+    ["Other names", d.legacy_ids ? d.legacy_ids.split("|").join(", ") : null],
+    ["Notes", d.notes]
+  ].filter(r => r[1] != null);
+  return htl.html`<h2>${d.isolate_id} · ${name}</h2>
+  <table class="table table-sm" style="max-width:900px"><tbody>${rows.map(([k, v]) => htl.html`<tr><th style="width:240px">${k}</th><td>${v}</td></tr>`)}</tbody></table>`;
+}
+```
+
+### Genomes
+
+```{ojs}
+myGenomes = transpose(gen_cols).filter(g => g.isolate_id === id)
+myGenomes.length ? Inputs.table(myGenomes, {
+  columns: ["assembly_id", "source", "status", "completeness", "contamination", "size_bp", "contigs", "n50", "gc", "qc_tool", "file_path"],
+  header: {assembly_id: "Assembly", source: "Source", status: "Status", completeness: "Completeness %", contamination: "Contamination %", size_bp: "Size (bp)", contigs: "Contigs", n50: "N50", gc: "GC", qc_tool: "QC tool", file_path: "File on Box (under Prj006_Zm_DMBS/)"},
+  select: false, layout: "auto"
+}) : md`No genome records.`
+```
+
+### Plate assays
+
+```{ojs}
+myAssays = transpose(assay_cols).filter(a => a.isolate_id === id)
+myAssays.length ? Inputs.table(myAssays, {
+  columns: ["assay", "result", "value", "unit"],
+  header: {assay: "Assay", result: "Positive", value: "Code as recorded", unit: "Code key"},
+  format: {assay: a => a.replaceAll("_", " "), result: r => r === "TRUE" ? "yes" : r === "FALSE" ? "no" : "unclear"},
+  select: false, layout: "auto"
+}) : md`No assay results.`
+```
+
+### Genome annotations
+
+```{ojs}
+myAnn = transpose(ann_cols).filter(a => a.isolate_id === id)
+myAnn.length ? htl.html`
+  <p>${myAnn.filter(a => a.tool === "prokka").map(a => `${a.feature.replaceAll("_", " ")}: ${a.value}`).join(" · ")}</p>
+  <p><b>${myAnn.filter(a => a.tool !== "prokka").length}</b> of the 122 plant-growth-related KEGG orthologs screened in the paper are present:</p>`
+  : md`No annotations loaded for this isolate.`
+```
+
+```{ojs}
+myAnn.some(a => a.tool !== "prokka") ? Inputs.table(myAnn.filter(a => a.tool !== "prokka"), {
+  columns: ["feature", "evidence"], header: {feature: "KO", evidence: "Function"},
+  format: {feature: k => htl.html`<a href="https://www.genome.jp/entry/${k}">${k}</a>`}, select: false, layout: "auto"
+}) : htl.html``
+```
+
+### Plant-growth-promoting traits (PGPT-finder)
+
+```{ojs}
+myPgpt = transpose(pgpt_cols).filter(p => p.isolate_id === id)
+myPgpt.length ? htl.html`<p><b>${d3.sum(myPgpt, p => p.traits).toLocaleString()}</b> PGPT ontology entries with at least one protein hit, grouped by trait class. Gene-level rows are in <code>annotations.parquet</code>.</p>`
+  : md`PGPT-finder was not run on this isolate.`
+```
+
+```{ojs}
+myPgpt.length ? Inputs.table(myPgpt, {
+  columns: ["lv2", "lv3", "traits", "hits"],
+  header: {lv2: "Category", lv3: "Trait class", traits: "Traits found", hits: "Protein hits"},
+  sort: "traits", reverse: true, rows: 40, select: false, layout: "auto"
+}) : htl.html``
+```
+
+### Publications
+
+```{ojs}
+myPapers = transpose(paper_cols).filter(p => p.isolate_ids.split("|").includes(id))
+myPapers.length ? htl.html`<ul>${myPapers.map(p => htl.html`<li>${p.title}. <i>${p.journal}</i> (${p.year}). <a href="https://doi.org/${p.doi}">${p.doi}</a></li>`)}</ul>` : md`Not in a publication.`
+```

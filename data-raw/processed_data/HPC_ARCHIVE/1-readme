@@ -1,0 +1,17 @@
+This file contains all completed assemblies for the z.marina culture collection as of February 28,2025
+
+There is a manifest which has isolate ids and GTDBtk information
+
+Isolates where assembled using https://github.com/rrwick/Autocycler
+
+The following assemblies need further polishing and finessing if they are to be used for genome annoucement
+
+These isolates are:
+stretomyces which have linear genomes there ends can be quite messy forming secondary structures
+iso_372
+iso_384
+iso_385
+
+micrococcus which have plasmids with hairpin or linear terminal inverted repeats
+iso_26
+refer to the manifest for more detailed info

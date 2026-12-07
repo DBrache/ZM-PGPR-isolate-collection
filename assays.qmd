@@ -1,0 +1,36 @@
+---
+title: "Plate assays"
+---
+
+Results from the master list's assay sheet. A filled cell is a clear positive, an open cell a clear negative, and a letter is the code as recorded where it is neither. Medium, replicate, date and tester were not recorded.
+
+```{r}
+source("R/site_data.R")
+a <- assays |> left_join(select(isolates, isolate_id, genus, species), by = "isolate_id")
+ojs_define(assay_cols = a)
+```
+
+```{ojs}
+assays = transpose(assay_cols)
+names = [...new Set(assays.map(d => d.assay))].sort()
+wide = d3.rollups(assays, v => Object.fromEntries(v.map(x => [x.assay, x])), d => d.isolate_id)
+  .map(([isolate_id, o]) => ({isolate_id, genus: Object.values(o)[0].genus, species: Object.values(o)[0].species,
+                              ...Object.fromEntries(names.map(n => [n, o[n] ? (o[n].result === "TRUE" ? "●" : o[n].result === "FALSE" ? "○" : o[n].value) : ""]))}))
+viewof found = Inputs.search(wide, {placeholder: "Search by isolate or genus…", width: 400})
+Inputs.table(found, {
+  columns: ["isolate_id", "genus", "species", ...names],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", ...Object.fromEntries(names.map(n => [n, n.replaceAll("_", " ")]))},
+  format: {isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}">${id}</a>`,
+           genus: g => g ? htl.html`<i>${g}</i>` : "", species: s => s ? htl.html`<i>${s}</i>` : ""},
+  align: Object.fromEntries(names.map(n => [n, "center"])),
+  rows: 30, select: false, layout: "auto"
+})
+```
+
+### Positives per assay
+
+```{r}
+assays |> filter(!is.na(result)) |>
+  group_by(Assay = str_replace_all(assay, "_", " ")) |>
+  summarise(Tested = n(), Positive = sum(result == "TRUE"), .groups = "drop") |> knitr::kable()
+```

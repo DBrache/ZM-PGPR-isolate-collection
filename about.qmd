@@ -1,0 +1,45 @@
+---
+title: "About the data"
+---
+
+```{r}
+source("R/site_data.R")
+```
+
+## Where this comes from
+
+Every page is generated from six tables (`isolates`, `genomes`, `assays`, `annotations`, `papers`, `vocab`), which are built by script from the archived project folder on Box (`Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/`; see the `README.md` there). Nothing on the site is typed by hand.
+
+Download the tables: [isolates.csv](data/isolates.csv) · [genomes.csv](data/genomes.csv) · [assays.csv](data/assays.csv) · [papers.csv](data/papers.csv) · [vocab.csv](data/vocab.csv)
+
+## Isolate IDs
+
+Seagrass isolates are `ISO-PGPR-S23_NNNN` (four digits). Older names for the same isolate (bare numbers, `iso229`, Plasmidsaurus run IDs such as `QJM3NY_18`, JGI names) are listed under "Other names" and are searchable. Anemone isolates keep their own names (`042-AIP`).
+
+## Known gaps
+
+```{r}
+#| results: asis
+z <- filter(isolates, host == "Zostera marina")
+cat(sprintf("- %d of %d isolates have no genus assigned yet.\n", sum(is.na(isolates$genus)), nrow(isolates)))
+cat(sprintf("- %d seagrass isolates have no compartment recorded.\n", sum(is.na(z$compartment))))
+cat(sprintf("- %d isolates have no freezer position recorded.\n", sum(is.na(isolates$freezer_location))))
+cat(sprintf("- %d JGI samples are not released (awaiting 16S confirmation, in the pipeline, or failed); their status is on the Genomes page.\n", sum(genomes$source == "jgi_img" & genomes$status != "jgi_released")))
+```
+- Freezer positions are from the UC Merced freezer log; the strains have since moved to UC Riverside.
+- Dates of isolation are not recorded per isolate. Collections were on 2023-05-11, 2023-05-24 and 2023-06-06.
+- NCBI BioSample and assembly accessions are not filled in yet. Raw reads are under BioProject PRJNA1260012.
+- Genome quality values are CheckM v1. CheckM2 and rhizoSMASH have not been run.
+- Annotations cover the 61 locally sequenced genomes only: the 122 KEGG orthologs screened in the paper (from eggNOG-mapper), PGPT-finder trait hits, and Prokka tRNA and rRNA counts. Full Prokka and eggNOG output files stay on Box.
+- The assembly for isolate 372 is listed as 371 in one source; this is being checked.
+- The anemone isolates' project number and host line are placeholders.
+
+## Vocabulary
+
+```{r}
+knitr::kable(select(vocab, Field = vocabulary, Value = value, Meaning = label))
+```
+
+## Contact
+
+Maggie Sogin (PI). Diane Brache-Smith built this collection and this site.

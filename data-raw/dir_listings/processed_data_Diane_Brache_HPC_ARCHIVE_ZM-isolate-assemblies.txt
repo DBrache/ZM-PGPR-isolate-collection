@@ -1,0 +1,4 @@
+1-readme
+fastas
+file-manifest-GTDB-ID.csv
+gfas

@@ -1,0 +1,25 @@
+2408013_QJM3NY
+240814_Z349TD_RERUN
+63XJN7_1_ISO-PGPR-S23-121.fastq.gz
+63XJN7_2_ISO-PGPR-S23-208.fastq.gz
+63XJN7_3_ISO-PGPR-S23-394.fastq.gz
+63XJN7_4_ISO-PGPR-S23-413.fastq.gz
+63XJN7_5_ISO-PGPR-S23-430.fastq.gz
+63XJN7_6_ISO-PGPR-S23-444.fastq.gz
+63XJN7_7_ISO-PGPR-S23-202.fastq.gz
+63XJN7_8_ISO-PGPR-S23-253.fastq.gz
+63XJN7_9_ISO-PGPR-S23-217.fastq.gz
+63XJN7_fastq.zip
+63XJN7_results
+63XJN7_results.zip
+All-fastq_gz
+All-fastq_gz.zip
+Brache_W6J_results 86_2run.zip
+Brache_W6J_results.zip
+MSGPD8_1_rerun_ISO-PGPR-S23-394_3.fastq
+MSGPD8_fastq.zip
+MSGPD8_results
+Plasmidasaurus_Assemblies_Fail
+Plasmidasaurus_Assemblies_Good
+ReadMe_PGPR_isolate_genomes.docx
+Renamed_Fastas
