@@ -1,0 +1,3 @@
+/* Row-selection checkboxes in data tables do nothing on this site; hide them and their column. */
+.cell-output-display table th:first-child:has(input[type="checkbox"]),
+.cell-output-display table td:first-child:has(input[type="checkbox"]) { display: none; }
