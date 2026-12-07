@@ -312,6 +312,45 @@ reports <- bind_rows(reports, reports_bandage) |> arrange(tool, isolate_id, run_
 
 annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt, ann_antismash, ann_m2m) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
 
+# ---- pangenome (Panaroo) ---------------------------------------------------------------------
+# Every Panaroo run found on Box is listed, finished or not. Finished runs have their presence/absence table in
+# reports/pangenome/<run>/ (cleanup/copy_reports.sh). Genome columns are isolate numbers, or number_runname.
+pan_box <- "archive/processed_data/Diane Brache/Panaroo_Pangenome/"
+pan_runs <- tribble(
+  ~run, ~label, ~status, ~box_folder, ~notes,
+  "all_wgs", "All genomes, single run", "complete", "panaroo-pangenome_WGS", "Panaroo run directly on all genomes (strict clean mode). Isolate 290 was given to this run twice (columns 290_QJM3NY_25 and QJM3NY_25-iso_290_PROKKA_03032025), so it has 62 inputs for 61 genomes.",
+  "merge_abp", "All genomes, merged from the three phylum runs", "complete", "panaroo-A-B-P-merge/ABP_merge", "panaroo-merge of Actinomycetota + Bacillota, then + Pseudomonadota. The table in All-WGS-Panaroo/ is an identical copy.",
+  "merge_ab", "Actinomycetota + Bacillota, merged", "complete", "panaroo-A-B-P-merge/AB_merge", "Intermediate panaroo-merge of the two phylum runs.",
+  "actinomycetota", "Actinomycetota", "complete", "panaroo-pangenome-Actinos/panaroo-results-actino", NA,
+  "bacillota", "Bacillota", "complete", "panaroo-pangenome-Bacillus/panaroo-results-Bacillus", NA,
+  "pseudomonadota", "Pseudomonadota", "complete", "panaroo-pangenome-Pseudomonadota/panaroo-results-Pseudomona", NA,
+  "alphaproteobacteria", "Alphaproteobacteria", "incomplete", "panaroo-pangenome-Aplha/panaroo-results-alpha", "Stopped before the final graph; no presence/absence table.",
+  "moraxella", "Moraxella group", "failed", "panaroo-pangenome-Moraxella", "Job failed at input (invalid file extension); no results.",
+  "paraglaciecola", "Paraglaciecola group", "failed", "panaroo-pangenome-Paraglaciecola", "Job failed at input (invalid file extension); no results.",
+  "shewanella", "Shewanella group", "failed", "panaroo-pangenome-Shewanella", "Job failed at input (invalid file extension); no results.",
+  "brevibacteria", "Brevibacteria group", "not_run", "panaroo-pangenome-Brevi", "Submission script only; no job output."
+) |> mutate(box_folder = paste0(pan_box, box_folder))
+read_pan <- function(run) {
+  d <- read_csv(file.path("reports/pangenome", run, "gene_presence_absence.csv"), col_types = cols(.default = "c"), progress = FALSE)
+  g <- setdiff(names(d), c("Gene", "Non-unique Gene name", "Annotation"))
+  # Leading isolate number, or iso_NNN inside the name (one column of the single all-genome run).
+  ids <- canon(as.integer(coalesce(str_extract(g, "^\\d+"), str_match(g, "iso_(\\d+)")[, 2])))
+  stopifnot(!anyNA(ids), all(ids %in% all_ids))
+  pres <- !is.na(as.matrix(d[, g])); n <- rowSums(pres); frac <- n / length(g)
+  genes <- tibble(gene = d$Gene, annotation = d$Annotation, n_genomes = n,
+                  category = case_when(frac >= 0.99 ~ "core", frac >= 0.95 ~ "soft_core", frac >= 0.15 ~ "shell", TRUE ~ "cloud"))
+  genomes <- tibble(run = run, isolate_id = ids, genome_column = g, genes = colSums(pres), unique_genes = colSums(pres[n == 1, , drop = FALSE]))
+  list(genes = genes, genomes = genomes)
+}
+pan <- map(set_names(pan_runs$run[pan_runs$status == "complete"]), read_pan)
+pangenome_genomes <- map_dfr(pan, "genomes") |> mutate(across(c(genes, unique_genes), as.integer))
+pan_counts <- imap_dfr(pan, \(x, run) tibble(run = run, genomes = nrow(x$genomes), total_genes = nrow(x$genes),
+  core = sum(x$genes$category == "core"), soft_core = sum(x$genes$category == "soft_core"),
+  shell = sum(x$genes$category == "shell"), cloud = sum(x$genes$category == "cloud")))
+pangenome_runs <- pan_runs |> left_join(pan_counts, by = "run") |>
+  mutate(download = if_else(status == "complete", file.path("reports/pangenome", run, "gene_presence_absence.csv"), NA_character_)) |>
+  select(run, label, status, genomes, total_genes, core, soft_core, shell, cloud, download, box_folder, notes)
+
 # ---- papers.csv ------------------------------------------------------------------------------
 paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))
 # MRA isolates: the six run folders in Jackie_Badillo/Agarivorans_MRA_Assemblies/ (QJM3NY_25, _29, _30, _33,
@@ -328,7 +367,8 @@ papers <- tibble(
 # ---- validation ------------------------------------------------------------------------------
 problems <- character()
 check <- function(ok, msg) if (!isTRUE(ok)) problems <<- c(problems, msg)
-tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab, reports = reports)
+tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab, reports = reports,
+               pangenome_runs = pangenome_runs, pangenome_genomes = pangenome_genomes)
 list_cols <- c("legacy_ids", "isolate_ids")
 
 iwalk(tables, function(d, nm) {
@@ -336,7 +376,7 @@ iwalk(tables, function(d, nm) {
   chr <- d |> select(where(is.character))
   check(!any(map_lgl(chr, ~ any(!is.na(.x) & str_squish(.x) == ""))), paste0(nm, ": blank cells (use NA)"))
   check(!any(map_lgl(chr, ~ any(.x %in% c("Y", "N", "y", "n", "yes", "no")))) || nm == "assays", paste0(nm, ": Y/N values (use TRUE/FALSE)"))
-  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path", "path")))
+  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path", "path", "box_folder")))
   check(!any(map_lgl(not_list, ~ any(str_detect(.x, "\\|"), na.rm = TRUE))), paste0(nm, ": pipe character outside a list column"))
 })
 check(!anyDuplicated(isolates$isolate_id), "isolates: isolate_id not unique")
@@ -357,7 +397,7 @@ check(all(isolates$has_genome == !is.na(isolates$genome_source)), "isolates: has
 iso_date <- function(x) all(is.na(x) | str_detect(x, "^\\d{4}-\\d{2}-\\d{2}$"))
 check(iso_date(isolates$date_isolated) && iso_date(assays$date), "dates must be ISO 8601")
 check(!anyDuplicated(genomes$assembly_id), "genomes: assembly_id not unique")
-for (nm in c("genomes", "assays", "annotations", "reports")) {
+for (nm in c("genomes", "assays", "annotations", "reports", "pangenome_genomes")) {
   check(all(tables[[nm]]$isolate_id %in% isolates$isolate_id), paste0(nm, ": isolate_id not in isolates.csv"))
   check(!anyNA(tables[[nm]]$isolate_id), paste0(nm, ": missing isolate_id"))
 }
@@ -378,6 +418,10 @@ write_csv(assays, file.path(out, "assays.csv"), na = "NA")
 write_csv(papers, file.path(out, "papers.csv"), na = "NA")
 write_csv(vocab, file.path(out, "vocab.csv"), na = "NA")
 write_csv(reports, file.path(out, "reports.csv"), na = "NA")
+write_csv(pangenome_runs, file.path(out, "pangenome_runs.csv"), na = "NA")
+write_csv(pangenome_genomes, file.path(out, "pangenome_genomes.csv"), na = "NA")
+dir.create(file.path(out, "pangenome"), showWarnings = FALSE)
+iwalk(pan, \(x, run) write_csv(x$genes, file.path(out, "pangenome", paste0(run, "_genes.csv")), na = "NA"))
 write_parquet(annotations, file.path(out, "annotations.parquet"))
 
 cat("Validation passed.\n")
@@ -393,3 +437,4 @@ cat(sprintf("annotations       %d rows, %d isolates\n", nrow(annotations), n_dis
 cat(sprintf("papers.csv        %d papers, %d isolates\n", nrow(papers), length(unique(c(paper_ids, mra_ids)))))
 cat("local genomes with no file_path:", sum(genomes$source == "local_nanopore" & is.na(genomes$file_path)), "\n")
 cat(sprintf("reports.csv       %d reports\n", nrow(reports))); print(count(reports, tool))
+print(as.data.frame(select(pangenome_runs, run, status, genomes, total_genes, core, soft_core, shell, cloud)))

@@ -5,6 +5,7 @@ project:
     - "*.qmd"
   resources:
     - "data/*.csv"
+    - "data/pangenome/*.csv"
     - "reports/**"
 
 website:
@@ -21,6 +22,8 @@ website:
         text: Assays
       - href: metabolism.qmd
         text: Metabolism
+      - href: pangenome.qmd
+        text: Pangenome
       - href: about.qmd
         text: About the data
   page-footer: "Rough draft for lab review. Built from tidy tables in `data/`; see About the data."

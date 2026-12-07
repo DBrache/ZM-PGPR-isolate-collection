@@ -1,0 +1,68 @@
+---
+title: "Pangenome"
+---
+
+Panaroo pangenome analyses of the locally sequenced genomes. **This work is unpublished.** Every run found in the project folder is listed here, finished or not, so that future lab members can pick it up. The full output of each run (graphs, gene data, reference sequences) is on Box in the folder shown; the gene presence/absence table of each finished run can be downloaded here.
+
+```{r}
+source("R/site_data.R")
+runs <- rd("pangenome_runs.csv")
+pg <- rd("pangenome_genomes.csv") |> left_join(select(isolates, isolate_id, genus, species), by = "isolate_id")
+ojs_define(run_cols = runs, pg_cols = pg)
+```
+
+## Runs
+
+```{ojs}
+runs = transpose(run_cols)
+num = x => x == null ? "" : (+x).toLocaleString()
+Inputs.table(runs, {
+  columns: ["label", "status", "genomes", "total_genes", "core", "soft_core", "shell", "cloud", "download", "notes", "box_folder"],
+  header: {label: "Run", status: "Status", genomes: "Genomes", total_genes: "Gene clusters", core: "Core", soft_core: "Soft core", shell: "Shell", cloud: "Cloud", download: "Table", notes: "Notes", box_folder: "Folder on Box (under Prj006_Zm_DMBS/)"},
+  format: {status: s => s.replaceAll("_", " "), genomes: num, total_genes: num, core: num, soft_core: num, shell: num, cloud: num,
+           download: p => p ? htl.html`<a href="${p}" download>CSV</a>` : ""},
+  rows: 20, select: false, layout: "auto"
+})
+```
+
+Categories use Panaroo's thresholds: core, in at least 99% of genomes; soft core, 95 to 99%; shell, 15 to 95%; cloud, under 15%. The genomes span several phyla, so the all-genome runs have no core genes and almost everything is cloud.
+
+## Explore a finished run
+
+```{ojs}
+done = runs.filter(r => r.status === "complete")
+viewof run = Inputs.select(done, {label: "Run", format: r => r.label})
+```
+
+### Genes per genome
+
+```{ojs}
+myGenomes = transpose(pg_cols).filter(g => g.run === run.run).map(g => ({...g, genes: +g.genes, unique_genes: +g.unique_genes}))
+Inputs.table(myGenomes, {
+  columns: ["isolate_id", "genus", "species", "genes", "unique_genes", "genome_column"],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", genes: "Gene clusters", unique_genes: "Only in this genome", genome_column: "Name in the run"},
+  format: {isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}">${id}</a>`,
+           genus: g => g ? htl.html`<i>${g}</i>` : "", species: s => s ? htl.html`<i>${s}</i>` : ""},
+  sort: "genes", reverse: true, rows: 15, select: false, layout: "auto"
+})
+```
+
+### Gene clusters
+
+```{ojs}
+genes = d3.csv(`data/pangenome/${run.run}_genes.csv`, d => ({gene: d.gene, annotation: d.annotation === "NA" ? "" : d.annotation, n_genomes: +d.n_genomes, category: d.category.replace("_", " ")}))
+viewof minGenomes = Inputs.range([1, +run.genomes], {label: "Present in at least this many genomes", step: 1, value: 2})
+viewof found = Inputs.search(genes.filter(g => g.n_genomes >= minGenomes), {placeholder: "Search gene name or annotation…", width: 400})
+```
+
+```{ojs}
+md`**${found.length.toLocaleString()}** gene clusters shown`
+```
+
+```{ojs}
+Inputs.table(found, {
+  columns: ["gene", "annotation", "n_genomes", "category"],
+  header: {gene: "Gene cluster", annotation: "Annotation", n_genomes: "Genomes", category: "Category"},
+  sort: "n_genomes", reverse: true, rows: 25, select: false, layout: "auto"
+})
+```

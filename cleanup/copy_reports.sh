@@ -29,3 +29,20 @@ for f in "$M2M"/sbml/*.sbml; do
   cp "$f" "$ROOT/reports/sbml/$(printf 'ISO-PGPR-S23_%04d' "$((10#$n))").sbml"
 done
 echo "sbml: $(ls "$ROOT/reports/sbml" | wc -l | tr -d ' ') files"
+
+# Panaroo pangenome runs: the gene presence/absence table and summary of every run that finished,
+# to reports/pangenome/<run>/ (served as downloads and read by the build).
+PAN="$HOME/Library/CloudStorage/Box-Box/Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/processed_data/Diane Brache/Panaroo_Pangenome"
+copy_pan() {  # run_name, folder relative to Panaroo_Pangenome
+  mkdir -p "$ROOT/reports/pangenome/$1"
+  cp "$PAN/$2/gene_presence_absence.csv" "$ROOT/reports/pangenome/$1/"
+  [ -f "$PAN/$2/summary_statistics.txt" ] && cp "$PAN/$2/summary_statistics.txt" "$ROOT/reports/pangenome/$1/" || true
+}
+copy_pan all_wgs            panaroo-pangenome_WGS
+# All-WGS-Panaroo/gene_presence_absence.csv is byte-identical to the ABP_merge table (md5 checked 2026-12-07); not copied twice.
+copy_pan actinomycetota     panaroo-pangenome-Actinos/panaroo-results-actino
+copy_pan bacillota          panaroo-pangenome-Bacillus/panaroo-results-Bacillus
+copy_pan pseudomonadota     panaroo-pangenome-Pseudomonadota/panaroo-results-Pseudomona
+copy_pan merge_ab           panaroo-A-B-P-merge/AB_merge
+copy_pan merge_abp          panaroo-A-B-P-merge/ABP_merge
+echo "pangenome: $(ls "$ROOT/reports/pangenome" | wc -l | tr -d ' ') runs"
