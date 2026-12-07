@@ -11,3 +11,5 @@ taxonomy_source,gtdbtk_r220,"GTDB-Tk v2.4.0, reference data r220, on the local a
 taxonomy_source,16S_blast_ncbi,Best NCBI BLAST hit of the Sanger 16S sequence,NA
 taxonomy_source,16S_master_list,Genus/species typed in the master list from an earlier 16S lookup,NA
 taxonomy_source,jgi_submission,Name the genome was submitted to JGI under,NA
+lineage_source,gtdbtk_r220,GTDB lineage of the isolate's own genome,NA
+lineage_source,ncbi_taxonomy_by_genus,"NCBI Taxonomy lineage of the assigned genus (higher ranks looked up, not measured)",NA
