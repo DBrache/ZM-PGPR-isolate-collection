@@ -1,7 +1,8 @@
 run,file,title,group,path
 agarivorans,nif_dotplot.png,Presence/Absence of Nitrogen Metabolism Genes (dot plot),summary,reports/pangenome/agarivorans/figures/nif_dotplot.png
 agarivorans,nif_heatmap.png,Presence/Absence of Nitrogen Metabolism Genes (heatmap),gallery,reports/pangenome/agarivorans/figures/nif_heatmap.png
-agarivorans,pan_matrix_heatmap.png,Gene presence/absence across the six genomes (pagoo pan-matrix heatmap),summary,reports/pangenome/agarivorans/figures/pan_matrix_heatmap.png
+agarivorans,pan_matrix_heatmap.png,"Original pagoo pan-matrix heatmap from the March 2025 notebook (all 5,344 gene clusters). The two shades of orange come from the plotting function rescaling each row and do not mean anything; use the redrawn figure above the gallery.",gallery,reports/pangenome/agarivorans/figures/pan_matrix_heatmap.png
+agarivorans,pan_matrix_presence_absence.png,"Gene clusters that differ between the six genomes, grouped by which genomes have them. Redrawn on 2026-12-07 from the Panaroo table by analysis/pangenome_pagoo/pan_matrix_presence_absence.R; the 4,085 clusters found in all six genomes are not drawn.",summary,reports/pangenome/agarivorans/figures/pan_matrix_presence_absence.png
 agarivorans,plant_growth_genes_ammonia_production.svg,Presence/Absence of Ammonia Production Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_ammonia_production.svg
 agarivorans,plant_growth_genes_auxin_synthesis_iaa_l_trp_pathway.svg,Presence/Absence of Auxin synthesis - IAA L-trp-pathway Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_auxin_synthesis_iaa_l_trp_pathway.svg
 agarivorans,plant_growth_genes_auxin_synthesis_iaa_production_ipa_path.svg,Presence/Absence of Auxin synthesis - IAA production IPA path Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_auxin_synthesis_iaa_production_ipa_path.svg
