@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='720.00pt' height='432.00pt' viewBox='0 0 720.00 432.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpNDQuOTl8NjM5LjUyfDIzLjM0fDM5My44NA=='>
+    <rect x='44.99' y='23.34' width='594.53' height='370.50' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDQuOTl8NjM5LjUyfDIzLjM0fDM5My44NA==)'>
+<polyline points='44.99,208.59 639.52,208.59 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='102.52' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='198.42' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='294.31' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='390.20' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='486.09' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='581.98' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='102.52' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='198.42' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='294.31' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='390.20' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='486.09' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='581.98' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<rect x='44.99' y='23.34' width='594.53' height='370.50' style='stroke-width: 1.07; stroke: #BEBEBE;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA=)'>
+<text x='40.06' y='211.82' text-anchor='end' style='font-size: 9.00px;fill: #4D4D4D; font-family: "Arial";' textLength='21.51px' lengthAdjust='spacingAndGlyphs'>dhaD</text>
+<text transform='translate(108.83,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>290</text>
+<text transform='translate(204.72,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>299</text>
+<text transform='translate(300.61,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>309</text>
+<text transform='translate(396.51,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>311</text>
+<text transform='translate(492.40,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>317</text>
+<text transform='translate(588.29,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>324</text>
+<text x='342.25' y='424.09' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='42.20px' lengthAdjust='spacingAndGlyphs'>Genome</text>
+<text transform='translate(13.37,208.59) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='26.91px' lengthAdjust='spacingAndGlyphs'>Gene</text>
+<text x='655.96' y='201.15' style='font-size: 11.00px; font-family: "Arial";' textLength='46.48px' lengthAdjust='spacingAndGlyphs'>Presence</text>
+<circle cx='664.60' cy='216.49' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<text x='678.71' y='219.64' style='font-size: 8.80px; font-family: "Arial";' textLength='30.33px' lengthAdjust='spacingAndGlyphs'>Present</text>
+<text x='44.99' y='14.94' style='font-size: 13.20px; font-family: "Arial";' textLength='415.76px' lengthAdjust='spacingAndGlyphs'>Presence/Absence of Auxin synthesis - IAA production IPA path Genes</text>
+</g>
+</svg>

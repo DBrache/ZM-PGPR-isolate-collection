@@ -1,0 +1,18 @@
+run,file,title,group,path
+agarivorans,nif_dotplot.png,Presence/Absence of Nitrogen Metabolism Genes (dot plot),summary,reports/pangenome/agarivorans/figures/nif_dotplot.png
+agarivorans,nif_heatmap.png,Presence/Absence of Nitrogen Metabolism Genes (heatmap),gallery,reports/pangenome/agarivorans/figures/nif_heatmap.png
+agarivorans,pan_matrix_heatmap.png,Gene presence/absence across the six genomes (pagoo pan-matrix heatmap),summary,reports/pangenome/agarivorans/figures/pan_matrix_heatmap.png
+agarivorans,plant_growth_genes_ammonia_production.svg,Presence/Absence of Ammonia Production Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_ammonia_production.svg
+agarivorans,plant_growth_genes_auxin_synthesis_iaa_l_trp_pathway.svg,Presence/Absence of Auxin synthesis - IAA L-trp-pathway Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_auxin_synthesis_iaa_l_trp_pathway.svg
+agarivorans,plant_growth_genes_auxin_synthesis_iaa_production_ipa_path.svg,Presence/Absence of Auxin synthesis - IAA production IPA path Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_auxin_synthesis_iaa_production_ipa_path.svg
+agarivorans,plant_growth_genes_cytokinin.svg,Presence/Absence of Cytokinin Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_cytokinin.svg
+agarivorans,plant_growth_genes_denitrification.svg,Presence/Absence of Denitrification Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_denitrification.svg
+agarivorans,plant_growth_genes_fe_s_cluster.svg,Presence/Absence of Nitrogen fixation - iron/sulfu cluster Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_fe_s_cluster.svg
+agarivorans,plant_growth_genes_glutamine_transporter.svg,Presence/Absence of glutamine transporter Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_glutamine_transporter.svg
+agarivorans,plant_growth_genes_nitrogenase.svg,Presence/Absence of Nitrogenase Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_nitrogenase.svg
+agarivorans,plant_growth_genes_nodulation.svg,Presence/Absence of Nodulation Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_nodulation.svg
+agarivorans,plant_growth_genes_phosphate_solubilization.svg,Presence/Absence of Phosphate solubilization  Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_phosphate_solubilization.svg
+agarivorans,plant_growth_genes_sulfate_assimilation.svg,Presence/Absence of Sulfate assimilation Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_sulfate_assimilation.svg
+agarivorans,plant_growth_genes_sulfur_assimilation.svg,Presence/Absence of Sulfur assimilation Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_sulfur_assimilation.svg
+agarivorans,plant_growth_genes_sulfur_oxidation_reduction.svg,Presence/Absence of Sulfur oxidation & Reduction Genes,gallery,reports/pangenome/agarivorans/figures/plant_growth_genes_sulfur_oxidation_reduction.svg
+agarivorans,plant_growth_promoting_genes.svg,Presence/Absence of Plant Growth-Promoting Genes,summary,reports/pangenome/agarivorans/figures/plant_growth_promoting_genes.svg

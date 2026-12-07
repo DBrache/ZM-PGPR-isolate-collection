@@ -1,0 +1,99 @@
+﻿Function,GeneID
+Nodulation,NodD
+Nodulation,NodA
+Nodulation,NodB
+Nodulation,NodC
+Nodulation,NodZ
+Cytokinin,miaA
+ACC catabolism,acdA
+ACC deamination,acdS
+Auxin synthesis,ipdD
+Tryptophan synthase,PALP
+Auxin Transporter,auxI
+Auxin synthesis - IAA L-trp-pathway,trpA
+Auxin synthesis - IAA L-trp-pathway,trpB
+Auxin synthesis - IAA L-trp-pathway,trpC
+Auxin synthesis - IAA L-trp-pathway,trpD
+Auxin synthesis - IAA L-trp-pathway,trpE
+Auxin synthesis - IAA L-trp-pathway,trpS
+Auxin synthesis - IAA L-trp-pathway,dhaS
+Auxin synthesis - IAA production IPA path,dha
+Auxin synthesis - IAA production IPA path,ywkB
+Auxin,iaaM
+Algae degradation,agaA
+Algae degradation,agaB
+Algae degradation,agaC
+Agar degradation,psrA
+Agar degradation,pshA
+Sulfur Oxidation,soxA
+Sulfur Oxidation,soxX
+Sulfur Oxidation,soxB
+Sulfur Oxidation,soxC
+Sulfur Oxidation,soxY
+Sulfur Oxidation,soxZ
+Sulfur Oxidation,fccB
+Sulfur oxidation & Reduction,aprA
+Sulfur oxidation & Reduction,aprB
+Sulfur oxidation & Reduction,aprC
+Sulfur oxidation & Reduction,dsrA
+Sulfur oxidation & Reduction,sat
+Sulfur oxidation & Reduction ,dsrB
+Sulfate assimilation,ysA
+Sulfate assimilation,cysB
+Sulfate assimilation,cysC
+Sulfate assimilation,cysD
+Sulfur assimilation,cysN
+Sulfur assimilation,cysH
+Nitrogenase,nifU
+Nitrogenase,nifH
+Nitrogenase,nifD
+Nitrogenase,nifK
+Nitrogenase -alternative (V),vnfH
+Nitrogenase -alternative (V),vnfD
+Nitrogenase -alternative (V),vnfG
+Nitrogenase -alternative (V),vnfK
+Nitrogenase -alternative (Fe),anfH
+Nitrogenase -alternative (Fe),anfD
+Nitrogenase -alternative (Fe),anfH
+Nitrogenase -alternative (Fe),anfK
+Nitrogen fixation,fixH
+Denitrification,nirK
+Denitrification,nirS
+Denitrification,norB
+Denitrification,norC
+Denitrification,nosZ
+Denitrification,narG
+Denitrification,narH
+Denitrification,narA
+Denitrification,narI
+Denitrification,nirJ
+Denitrification,nirM
+DMSO reductase,dmsA
+DMSO reductase,dmsB
+DMSO reductase,dmsC
+Nitrifying,nxrA
+Nitrifying,nxrB
+Denitrification,napA
+Amino Acid degradation,gdhA
+Ammonia oxidation,amoA
+Ammonia oxidation,amoB
+Ammonia oxidation,amoC
+glutamine transporter,glnA
+glutamine synthetase,glnP
+glutamine transporter,glnH
+Nitrogen fixation - iron/sulfu cluster,sufC
+Nitrogen fixation - iron/sulfu cluster,sufB
+Nitrogen fixation - iron/sulfu cluster,sufS
+Nitrogen fixation - iron/sulfu cluster,sufU
+Nitrogen fixation - iron/sulfu cluster,sufD
+Denitrification,nirA
+Denitrification,nirC
+Denitrification,narZ 
+Denitrification,narL 
+Denitrification,narX
+Denitrification,narY
+Ammonia Production,nadE
+Phosphate solubilization ,pstB
+Phosphate solubilization ,pstC
+Phosphate solubilization ,pstS
+Phosphate solubilization ,phoH

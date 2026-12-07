@@ -46,3 +46,23 @@ copy_pan pseudomonadota     panaroo-pangenome-Pseudomonadota/panaroo-results-Pse
 copy_pan merge_ab           panaroo-A-B-P-merge/AB_merge
 copy_pan merge_abp          panaroo-A-B-P-merge/ABP_merge
 echo "pangenome: $(ls "$ROOT/reports/pangenome" | wc -l | tr -d ' ') runs"
+
+# --- Agarivorans pangenome (Panaroo run stored outside Panaroo_Pangenome/) and its Pagoo figures and notebooks ---
+AGA="$HOME/Library/CloudStorage/Box-Box/Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/processed_data/Diane Brache/Prokka_Results/prokka_agarivorans"
+PAGOO="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Documents/Code/Pangenome-Panaroo-Pagoo"
+ROOT="${ROOT:-$(cd "$(dirname "$0")/.." && pwd)}"
+FIG="$ROOT/reports/pangenome/agarivorans/figures"
+mkdir -p "$FIG" "$ROOT/analysis/pangenome_pagoo"
+cp "$AGA/gene_presence_absence.csv" "$ROOT/reports/pangenome/agarivorans/"
+F="$PAGOO/Agarivorans-Panaroo-Pagoo_files"
+cp "$F/figure-html/unnamed-chunk-2-1.png" "$FIG/pan_matrix_heatmap.png"
+cp "$F/figure-html/unnamed-chunk-6-1.png" "$FIG/nif_heatmap.png"
+cp "$F/figure-html/unnamed-chunk-7-1.png" "$FIG/nif_dotplot.png"
+for s in "$F"/*.svg; do
+  n=$(basename "$s" | tr 'A-Z' 'a-z' | sed -E 's/&//g; s/[^a-z0-9._]+/_/g; s/_+/_/g; s/_\.svg$/.svg/')
+  cp "$s" "$FIG/$n"
+done
+cp "$F/plant_growth_genes_nitrogen_fixation_-_iron/sulfu_cluster.svg" "$FIG/plant_growth_genes_fe_s_cluster.svg"
+# Notebooks and their small inputs only; nothing else from that folder.
+cp "$PAGOO/Agarivorans-Panaroo-Pagoo.Rmd" "$PAGOO/All-PGPR-WGS-Panaroo-Pagoo.Rmd" "$PAGOO/gene_ids.csv" "$PAGOO/iaa_auxin_KOs.txt" "$ROOT/analysis/pangenome_pagoo/"
+echo "agarivorans figures: $(ls "$FIG" | wc -l | tr -d ' ')"

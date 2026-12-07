@@ -27,6 +27,23 @@ Inputs.table(runs, {
 
 Categories use Panaroo's thresholds: core, in at least 99% of genomes; soft core, 95 to 99%; shell, 15 to 95%; cloud, under 15%. The genomes span several phyla, so the all-genome runs have no core genes and almost everything is cloud.
 
+## *Agarivorans* pangenome figures
+
+Six *Agarivorans* genomes (isolates 290, 299, 309, 311, 317 and 324) were analysed on their own with Panaroo and the `pagoo` R package. The figures below are shown exactly as the notebook produced them in March 2025; they are unpublished and have not been reviewed. Genes were matched by KEGG ortholog (eggNOG-mapper) or by gene name, so a few of the function labels are loose. The notebooks are in the repository under [analysis/pangenome_pagoo](https://github.com/DBrache/ZM-PGPR-isolate-collection/tree/main/analysis/pangenome_pagoo), and the Panaroo table is in the run list above.
+
+```{r}
+#| results: asis
+figs <- rd("pangenome_figures.csv")
+show_fig <- function(f) cat(sprintf('<figure style="max-width:900px;margin-bottom:1.5em"><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" style="width:100%%;border:1px solid #ddd;background:#fff"></a><figcaption>%s</figcaption></figure>\n\n', f$path, f$path, f$title, f$title))
+ord <- c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png")
+s <- filter(figs, group == "summary"); s <- s[match(ord, s$file), ]
+for (i in seq_len(nrow(s))) show_fig(s[i, ])
+g <- filter(figs, group == "gallery")
+cat(sprintf("<details><summary><b>%d more figures: one plot per function</b></summary>\n\n", nrow(g)))
+for (i in seq_len(nrow(g))) show_fig(g[i, ])
+cat("</details>\n\n")
+```
+
 ## Explore a finished run
 
 ```{ojs}

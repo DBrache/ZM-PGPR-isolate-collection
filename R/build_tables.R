@@ -324,12 +324,13 @@ pan_runs <- tribble(
   "actinomycetota", "Actinomycetota", "complete", "panaroo-pangenome-Actinos/panaroo-results-actino", NA,
   "bacillota", "Bacillota", "complete", "panaroo-pangenome-Bacillus/panaroo-results-Bacillus", NA,
   "pseudomonadota", "Pseudomonadota", "complete", "panaroo-pangenome-Pseudomonadota/panaroo-results-Pseudomona", NA,
+  "agarivorans", "Agarivorans (6 genomes)", "complete", "../Prokka_Results/prokka_agarivorans", "Stored outside Panaroo_Pangenome/, next to the Prokka output it was run on. This run is behind the Pagoo figures.",
   "alphaproteobacteria", "Alphaproteobacteria", "incomplete", "panaroo-pangenome-Aplha/panaroo-results-alpha", "Stopped before the final graph; no presence/absence table.",
   "moraxella", "Moraxella group", "failed", "panaroo-pangenome-Moraxella", "Job failed at input (invalid file extension); no results.",
   "paraglaciecola", "Paraglaciecola group", "failed", "panaroo-pangenome-Paraglaciecola", "Job failed at input (invalid file extension); no results.",
   "shewanella", "Shewanella group", "failed", "panaroo-pangenome-Shewanella", "Job failed at input (invalid file extension); no results.",
   "brevibacteria", "Brevibacteria group", "not_run", "panaroo-pangenome-Brevi", "Submission script only; no job output."
-) |> mutate(box_folder = paste0(pan_box, box_folder))
+) |> mutate(box_folder = str_replace(paste0(pan_box, box_folder), fixed("Panaroo_Pangenome/../"), ""))
 read_pan <- function(run) {
   d <- read_csv(file.path("reports/pangenome", run, "gene_presence_absence.csv"), col_types = cols(.default = "c"), progress = FALSE)
   g <- setdiff(names(d), c("Gene", "Non-unique Gene name", "Annotation"))
@@ -351,6 +352,18 @@ pangenome_runs <- pan_runs |> left_join(pan_counts, by = "run") |>
   mutate(download = if_else(status == "complete", file.path("reports/pangenome", run, "gene_presence_absence.csv"), NA_character_)) |>
   select(run, label, status, genomes, total_genes, core, soft_core, shell, cloud, download, box_folder, notes)
 
+# Figures made from the Agarivorans run by analysis/pangenome_pagoo/Agarivorans-Panaroo-Pagoo.Rmd (March 2025).
+fig_dir <- "reports/pangenome/agarivorans/figures"
+svg_title <- function(f) { x <- read_file(f); m <- str_match_all(x, "<text[^>]*>([^<]*)</text>")[[1]][, 2]; str_replace_all(tail(m, 1), "&amp;", "&") }
+pangenome_figures <- tibble(file = sort(list.files(fig_dir))) |>
+  mutate(run = "agarivorans", path = file.path(fig_dir, file),
+         title = case_when(file == "pan_matrix_heatmap.png" ~ "Gene presence/absence across the six genomes (pagoo pan-matrix heatmap)",
+                           file == "nif_heatmap.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (heatmap)",
+                           file == "nif_dotplot.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (dot plot)",
+                           TRUE ~ map_chr(path, \(f) if (str_detect(f, "svg$")) svg_title(f) else NA_character_)),
+         group = if_else(file %in% c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png"), "summary", "gallery")) |>
+  select(run, file, title, group, path)
+
 # ---- papers.csv ------------------------------------------------------------------------------
 paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))
 # MRA isolates: the six run folders in Jackie_Badillo/Agarivorans_MRA_Assemblies/ (QJM3NY_25, _29, _30, _33,
@@ -368,7 +381,7 @@ papers <- tibble(
 problems <- character()
 check <- function(ok, msg) if (!isTRUE(ok)) problems <<- c(problems, msg)
 tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab, reports = reports,
-               pangenome_runs = pangenome_runs, pangenome_genomes = pangenome_genomes)
+               pangenome_runs = pangenome_runs, pangenome_genomes = pangenome_genomes, pangenome_figures = pangenome_figures)
 list_cols <- c("legacy_ids", "isolate_ids")
 
 iwalk(tables, function(d, nm) {
@@ -376,7 +389,7 @@ iwalk(tables, function(d, nm) {
   chr <- d |> select(where(is.character))
   check(!any(map_lgl(chr, ~ any(!is.na(.x) & str_squish(.x) == ""))), paste0(nm, ": blank cells (use NA)"))
   check(!any(map_lgl(chr, ~ any(.x %in% c("Y", "N", "y", "n", "yes", "no")))) || nm == "assays", paste0(nm, ": Y/N values (use TRUE/FALSE)"))
-  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path", "path", "box_folder")))
+  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path", "path", "box_folder", "title")))
   check(!any(map_lgl(not_list, ~ any(str_detect(.x, "\\|"), na.rm = TRUE))), paste0(nm, ": pipe character outside a list column"))
 })
 check(!anyDuplicated(isolates$isolate_id), "isolates: isolate_id not unique")
@@ -404,6 +417,7 @@ for (nm in c("genomes", "assays", "annotations", "reports", "pangenome_genomes")
 check(all(unlist(str_split(papers$isolate_ids, "\\|")) %in% isolates$isolate_id), "papers: isolate_ids not in isolates.csv")
 check(all(isolates$isolate_id[isolates$has_genome] %in% genomes$isolate_id), "isolates: has_genome TRUE with no genomes.csv row")
 check(all(file.exists(reports$path)), "reports: path does not exist in the repo")
+check(all(file.exists(pangenome_figures$path)) && !anyNA(pangenome_figures$title), "pangenome_figures: missing file or title")
 check(is.logical(assays$result), "assays: result must be TRUE/FALSE/NA")
 
 if (length(problems)) {
@@ -420,6 +434,7 @@ write_csv(vocab, file.path(out, "vocab.csv"), na = "NA")
 write_csv(reports, file.path(out, "reports.csv"), na = "NA")
 write_csv(pangenome_runs, file.path(out, "pangenome_runs.csv"), na = "NA")
 write_csv(pangenome_genomes, file.path(out, "pangenome_genomes.csv"), na = "NA")
+write_csv(pangenome_figures, file.path(out, "pangenome_figures.csv"), na = "NA")
 dir.create(file.path(out, "pangenome"), showWarnings = FALSE)
 iwalk(pan, \(x, run) write_csv(x$genes, file.path(out, "pangenome", paste0(run, "_genes.csv")), na = "NA"))
 write_parquet(annotations, file.path(out, "annotations.parquet"))

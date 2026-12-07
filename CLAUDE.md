@@ -15,6 +15,7 @@ site https://dbrache.github.io/ZM-PGPR-isolate-collection/ served from the `gh-p
 first publish, update with `quarto publish gh-pages --no-prompt --no-browser`. Ask Diane before each publish. Plan approved 2026-12-07 (in order): antiSMASH reports, metabolic reconstruction stats + SBML, Bandage images of the final assembly graphs,
 Panaroo pangenome page. All four are built; files live under `reports/` (copied by `cleanup/copy_reports.sh`,
 images by `cleanup/render_bandage.sh`). The pangenome work is unpublished: label it so, and keep every run listed.
+`analysis/pangenome_pagoo/` holds Diane's Pagoo notebooks, copied unchanged for reuse; the build does not run them.
 Deferred until after the build: cleanup step 4
 (NCBI/JGI accessions), PGPT-finder parser, isolate 371/372, Sophia's project number, anemone host line.
 

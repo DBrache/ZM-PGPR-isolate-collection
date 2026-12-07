@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' class='svglite' width='720.00pt' height='432.00pt' viewBox='0 0 720.00 432.00'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA='>
+    <rect x='0.00' y='0.00' width='720.00' height='432.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA=)'>
+</g>
+<defs>
+  <clipPath id='cpNDEuNDh8NjM5LjUyfDIzLjM0fDM5My44NA=='>
+    <rect x='41.48' y='23.34' width='598.03' height='370.50' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpNDEuNDh8NjM5LjUyfDIzLjM0fDM5My44NA==)'>
+<polyline points='41.48,208.59 639.52,208.59 ' style='stroke-width: 1.07; stroke: #EBEBEB; stroke-linecap: butt;' />
+<circle cx='99.36' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='195.81' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='292.27' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='388.73' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='485.19' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='581.64' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<circle cx='99.36' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='195.81' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='292.27' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='388.73' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='485.19' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<circle cx='581.64' cy='208.59' r='3.56' style='stroke-width: 0.71; stroke: none; fill: #4682B4;' />
+<rect x='41.48' y='23.34' width='598.03' height='370.50' style='stroke-width: 1.07; stroke: #BEBEBE;' />
+</g>
+<g clip-path='url(#cpMC4wMHw3MjAuMDB8MC4wMHw0MzIuMDA=)'>
+<text x='36.55' y='211.82' text-anchor='end' style='font-size: 9.00px;fill: #4D4D4D; font-family: "Arial";' textLength='18.01px' lengthAdjust='spacingAndGlyphs'>satP</text>
+<text transform='translate(105.66,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>290</text>
+<text transform='translate(202.12,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>299</text>
+<text transform='translate(298.58,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>309</text>
+<text transform='translate(395.04,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>311</text>
+<text transform='translate(491.49,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>317</text>
+<text transform='translate(587.95,398.77) rotate(-90)' text-anchor='end' style='font-size: 8.80px;fill: #4D4D4D; font-family: "Arial";' textLength='14.69px' lengthAdjust='spacingAndGlyphs'>324</text>
+<text x='340.50' y='424.09' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='42.20px' lengthAdjust='spacingAndGlyphs'>Genome</text>
+<text transform='translate(13.37,208.59) rotate(-90)' text-anchor='middle' style='font-size: 11.00px; font-family: "Arial";' textLength='26.91px' lengthAdjust='spacingAndGlyphs'>Gene</text>
+<text x='655.96' y='201.15' style='font-size: 11.00px; font-family: "Arial";' textLength='46.48px' lengthAdjust='spacingAndGlyphs'>Presence</text>
+<circle cx='664.60' cy='216.49' r='3.56' style='stroke-width: 0.71; stroke: #4682B4; fill: #4682B4;' />
+<text x='678.71' y='219.64' style='font-size: 8.80px; font-family: "Arial";' textLength='30.33px' lengthAdjust='spacingAndGlyphs'>Present</text>
+<text x='41.48' y='14.94' style='font-size: 13.20px; font-family: "Arial";' textLength='338.05px' lengthAdjust='spacingAndGlyphs'>Presence/Absence of Sulfur oxidation &amp; Reduction Genes</text>
+</g>
+</svg>

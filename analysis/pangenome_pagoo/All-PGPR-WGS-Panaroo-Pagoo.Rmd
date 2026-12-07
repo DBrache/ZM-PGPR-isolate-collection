@@ -1,0 +1,715 @@
+---
+title: "Pangenome-Panaroo-Pagoo-agarivorans"
+author: "Diane"
+date: "2025-03-18"
+output:
+  html_document: default
+  pdf_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+## R Markdown
+To run this you will need outputs from Panaroo or Roary's Pangenome analysis. To have those you will need annotated genomes from prokks' gff files.
+
+
+#R Markdown data wrangling
+The code is preparing Panaroo output (gene presence/absence matrix and GFF files) and converting it into a format suitable for Pagoo analysis. Once the conversion is done, the WGS_pg object is ready for visualization and exploration in Pagoo, such as generating a pangenome plot or analyzing gene families.
+
+Code chunk breakdown:
+
+list.files(): This command lists all files in the specified directory (path/to/gffs/)and stores them in the gffs list.
+
+panaroo_2_pagoo(): This function is converting Panaroo’s output (the gene presence/absence CSV and associated GFF files) into a format that can be used by Pagoo.
+
+Result: The WGS_pg object that is returned is a Pagoo-compatible pangenome object, which you can use for visualization, plotting, and further analysis in R.
+
+
+```{r data wrangling}
+# List all GFF files
+WGS_gffs <- list.files(path = "/Users/dianebrache/Library/CloudStorage/Box-Box/Sogin Lab/data_repository/Prj006_Zm_DMBS/processed_data/Diane Brache/Prokka_Results/All-WGS-gff",
+                     pattern = "[.]gff$",
+                     full.names = TRUE)
+
+# Define path to gene presence/absence CSV
+WGS_gpa_csv <- "/Users/dianebrache/Library/CloudStorage/Box-Box/Sogin Lab/data_repository/Prj006_Zm_DMBS/processed_data/Diane Brache/Prokka_Results/All-WGS-Panaroo/gene_presence_absence.csv"
+
+# Read the CSV file with check.names=FALSE to keep original column names with proper NA handling
+gpa_data <- read.csv(WGS_gpa_csv, check.names = FALSE, colClasses = "character",  
+                     na.strings = c("NA", "", "NULL"))
+
+# Load pagoo library
+library(pagoo)
+
+# Use the temporary CSV file with the panaroo_2_pagoo function
+WGS_pg <- panaroo_2_pagoo(gene_presence_absence_csv = WGS_gpa_csv,
+                         gffs = WGS_gffs)
+```
+
+```{r troubleshooting panaroo2pagoo}
+# Check CSV column names
+csv_cols <- colnames(gpa_data)
+# Extract just the numeric columns (the sample IDs)
+sample_ids <- csv_cols[grep("^[0-9]+$", csv_cols)]
+print(sample_ids)
+
+# Compare with GFF file names
+gff_names <- basename(WGS_gffs)
+gff_names <- sub("\\.gff$", "", gff_names)
+print(gff_names)
+
+# Check for mismatches
+missing_in_gff <- sample_ids[!sample_ids %in% gff_names]
+print("Sample IDs in CSV not found in GFF files:")
+print(missing_in_gff)
+
+```
+
+
+```{r}
+WGS_pan_matrix <- WGS_pg$WGS_pan_matrix
+head(WGS_pan_matrix)  # View the first few rows of the matrix
+
+```
+
+```{r}
+heatmap(WGS_pan_matrix)
+
+```
+#OKAY so I need to retrieve KEGG info using eggnog mapper for KEGG annotations. Pagoo has a way to do this. This code selects representative sequences, translating them into proteins, and saving them in a FASTA file for use in eggnog mapper in terminal. That the representatives.fasta output from here and run it in eggnogg in terminal. 
+
+```{r combine fasta get KEGG anotations}
+library(magrittr)  # For the pipe operator %>%
+WGS_pg$sequences %>%                                     # Get the sequences
+  lapply("[[", 1) %>%                               # Select the first one as representative.
+  unlist() %>%                                      # Unlist and..
+  DNAStringSet() %>%                                # ..transform to DNAStringSet.
+  translate(if.fuzzy.codon = "solve") %>%           # Translate.
+  writeXStringSet(filepath = "representatives.fasta") # Write a fasta file.
+```
+
+#Now for my next trick, I will import the eggnog-mapper annotations. 
+
+```{r}
+library(magrittr)
+
+# Replace this with the actual path to your .annotations file
+emap_file <- "/Users/dianebrache/Library/Mobile Documents/com~apple~CloudDocs/Documents/Code/Pangenome-Panaroo-Pagoo/representative_emapper.emapper.annotations"
+
+emap <- read.csv(emap_file,
+                 sep = "\t",
+                 comment.char = "#",
+                 header = FALSE,
+                 na.strings = "-")
+# Set column names
+colnames(emap) <- c("query", "seed_ortholog", "evalue", "score", "eggNOG_OGs",
+                    "max_annot_lvl", "COG_category", "Description", "Preferred_name",
+                    "GOs", "EC", "KEGG_ko", "KEGG_Pathway", "KEGG_Module", "KE",
+                    "GG_Reaction", "KEGG_rclass", "BRITE", "CAZy",
+                    "BiGG_Reaction", "PFAMs")
+
+# Lets take only some of them which I usually find useful. Subset the data.frame:
+cluster_meta <- emap[, c("query", "COG_category", "KEGG_ko", "CAZy")]
+
+# Clean and parse the fields before feeding it to the pangenome
+cluster_meta$COG_category <- cluster_meta$COG_category %>% strsplit("")
+cluster_meta$KEGG_ko <- cluster_meta$KEGG_ko %>%
+  gsub("ko:", "", .) %>%
+  strsplit(",")
+cluster_meta$CAZy <- cluster_meta$CAZy %>% strsplit("")
+
+# Rename the "query" column to "cluster"
+names(cluster_meta)[names(cluster_meta) == "query"] <- "cluster"
+
+# Add the metadata to the pangenome clusters
+WGS_pg$add_metadata("cluster", cluster_meta)
+
+# Now the object contains the new information in the clusters field:
+WGS_pg$clusters
+```
+
+
+#Used KEGGREST to retrive all kegg ids to check N-genes. Lets see.
+```{r}
+# Load WGS_pan_matrix from pagoo object
+WGS_pan_matrix <- WGS_pg$WGS_pan_matrix
+
+# Example KO list (replace with actual list)
+nitrogen_KOs <- c("K02586", "K02591", "K02592", "K00531", "K02588")  # Replace with your actual KO list
+
+# Filter genes related to nitrogen metabolism
+nitrogen_WGS_pan_matrix <- WGS_pan_matrix[rownames(WGS_pan_matrix) %in% nitrogen_KOs, ]
+
+# View results
+print(nitrogen_WGS_pan_matrix)
+
+```
+
+#GGplot doplot
+
+
+
+```{r}
+# Get your nitrogen KOs
+nitrogen_KOs <- c("K02586", "K02591", "K02592", "K00531", "K02588")
+
+# Find clusters with these KOs
+nitrogen_clusters <- c()
+for (i in 1:nrow(WGS_pg$clusters)) {
+  if (length(WGS_pg$clusters$KEGG_ko[[i]]) > 0 && !is.na(WGS_pg$clusters$KEGG_ko[[i]][1])) {
+    if (any(nitrogen_KOs %in% WGS_pg$clusters$KEGG_ko[[i]])) {
+      nitrogen_clusters <- c(nitrogen_clusters, as.character(WGS_pg$clusters$cluster[i]))
+    }
+  }
+}
+
+print(paste("Found", length(nitrogen_clusters), "clusters with nitrogen KOs:"))
+print(nitrogen_clusters)
+
+# Get the actual KOs for each cluster
+ko_annotations <- list()
+for (cluster in nitrogen_clusters) {
+  idx <- which(WGS_pg$clusters$cluster == cluster)
+  if (length(idx) > 0) {
+    kos <- WGS_pg$clusters$KEGG_ko[[idx[1]]]
+    matching_kos <- kos[kos %in% nitrogen_KOs]
+    ko_annotations[[cluster]] <- matching_kos
+  }
+}
+
+# Now, work with the pangenome matrix
+# In pagoo, the WGS_pan_matrix has genes as columns and organisms as rows
+# We need to transpose it to get genes as rows
+gene_matrix <- t(WGS_pg$WGS_pan_matrix)
+
+# Filter for the genes/clusters we're interested in
+nitrogen_gene_matrix <- gene_matrix[rownames(gene_matrix) %in% nitrogen_clusters, ]
+
+# Double-check if we found any matches
+if (nrow(nitrogen_gene_matrix) == 0) {
+  print("No matching genes found in the WGS_pan_matrix. Let's check column names:")
+  print(head(colnames(gene_matrix)))
+  print("Sample clusters:")
+  print(head(nitrogen_clusters))
+}
+
+# Prepare the data for visualization
+library(reshape2)
+library(ggplot2)
+
+# Convert to data frame
+nitrogen_df <- as.data.frame(nitrogen_gene_matrix)
+
+# Add gene names and KO annotations
+nitrogen_df$Gene <- rownames(nitrogen_df)
+nitrogen_df$Annotation <- sapply(rownames(nitrogen_df), function(gene) {
+  matching_kos <- ko_annotations[[gene]]
+  if (length(matching_kos) > 0) {
+    return(paste0(gene, " (", paste(matching_kos, collapse=", "), ")"))
+  }
+  return(gene)
+})
+
+# Melt the data frame for ggplot
+nitrogen_long <- melt(nitrogen_df, id.vars = c("Gene", "Annotation"), 
+                     variable.name = "Genome", value.name = "Presence")
+```
+
+#Heatmap of KO Genes Present/Absent
+```{r}
+# Create the heatmap with forced legend for both present and absent
+p <- ggplot(nitrogen_long, aes(x = Genome, y = Annotation, fill = as.factor(Presence))) +
+  geom_tile(color = "white") +
+  scale_fill_manual(values = c("0" = "white", "1" = "steelblue"), 
+                   name = "KO Gene Present", 
+                   labels = c("0" = "Absent", "1" = "Present"),
+                   breaks = c("0", "1"),  # Force both values to appear
+                   drop = FALSE) +        # Don't drop unused levels
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1)) +
+  labs(title = "Presence/Absence of Nitrogen Metabolism Genes",
+       x = "Genome", y = "Gene") +
+  theme(panel.grid = element_blank())
+
+print(p)
+
+```
+
+#Dotplot
+
+```{r}
+# Create a dot plot version
+p_dot <- ggplot(nitrogen_long, aes(x = Genome, y = Annotation)) +
+  # Use points instead of tiles
+  geom_point(aes(color = as.factor(Presence)), size = 3) +
+  # Color scheme: absent = empty circle, present = filled blue circle
+  scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                    name = "Presence", 
+                    labels = c("0" = "Absent", "1" = "Present")) +
+  # Add borders to points
+  geom_point(aes(shape = as.factor(Presence)), size = 3, color = "steelblue", fill = NA) +
+  scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+  # Theme adjustments
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1),
+    panel.grid.major.x = element_blank()
+  ) +
+  labs(title = "Presence/Absence of Nitrogen Metabolism Genes",
+       x = "Genome", y = "Gene")
+
+print(p_dot)
+```
+
+#Checking if KO# are there
+```{r}
+# Check if any of your KOs exist in the data
+ko_check <- lapply(WGS_pg$clusters$KEGG_ko, function(ko_list) {
+  if (length(ko_list) > 0) {
+    return(any(nitrogen_KOs %in% ko_list))
+  }
+  return(FALSE)
+})
+
+# Count how many clusters have any of your KOs
+sum(unlist(ko_check))
+
+# Show a few examples of what your KEGG_ko data looks like
+head(WGS_pg$clusters$KEGG_ko, 10)
+```
+
+#Sulfur Clusters Analysis
+```{r eval=FALSE}
+# Define your sulfur KOs
+sulfur_KOs <- c("K13811", "K05907", "K00392", "K00958", "K00955", "K00957", "K00956", "K00860", 
+                "K00390", "K00380", "K00381", "K00394", "K00395", "K11180", "K11181", "K27196", 
+                "K27187", "K27188", "K27189", "K27190", "K27191", "K17222", "K17223", "K17224", 
+                "K17225", "K22622", "K17226", "K17227", "K16937", "K16936", "K05908", "K19713", 
+                "K27925", "K18367", "K17219", "K17220", "K17221", "K17229", "K17230", "K17486", 
+                "K20034", "K20035", "K20036", "K28073", "K28060", "K28061", "K00140", "K28069", 
+                "K28070", "K28071", "K28072", "K19745")
+
+# Find clusters with these sulfur KOs
+sulfur_clusters <- c()
+for (i in 1:nrow(WGS_pg$clusters)) {
+  if (length(WGS_pg$clusters$KEGG_ko[[i]]) > 0 && !is.na(WGS_pg$clusters$KEGG_ko[[i]][1])) {
+    if (any(sulfur_KOs %in% WGS_pg$clusters$KEGG_ko[[i]])) {
+      sulfur_clusters <- c(sulfur_clusters, as.character(WGS_pg$clusters$cluster[i]))
+    }
+  }
+}
+
+print(paste("Found", length(sulfur_clusters), "clusters with sulfur KOs:"))
+print(sulfur_clusters)
+
+# Get the actual KOs for each cluster
+ko_annotations <- list()
+for (cluster in sulfur_clusters) {
+  idx <- which(WGS_pg$clusters$cluster == cluster)
+  if (length(idx) > 0) {
+    kos <- WGS_pg$clusters$KEGG_ko[[idx[1]]]
+    matching_kos <- kos[kos %in% sulfur_KOs]
+    ko_annotations[[cluster]] <- matching_kos
+  }
+}
+
+# Work with the pangenome matrix
+gene_matrix <- t(WGS_pg$WGS_pan_matrix)
+sulfur_gene_matrix <- gene_matrix[rownames(gene_matrix) %in% sulfur_clusters, ]
+
+# Check if we found any matches
+if (nrow(sulfur_gene_matrix) == 0) {
+  print("No matching sulfur genes found in the WGS_pan_matrix.")
+} else {
+  # Prepare the data for the dot plot
+  sulfur_df <- as.data.frame(sulfur_gene_matrix)
+  sulfur_df$Gene <- rownames(sulfur_df)
+  sulfur_df$Annotation <- sapply(rownames(sulfur_df), function(gene) {
+    matching_kos <- ko_annotations[[gene]]
+    if (length(matching_kos) > 0) {
+      return(paste0(gene, " (", paste(matching_kos, collapse=", "), ")"))
+    }
+    return(gene)
+  })
+  
+  # ADD PATHWAY MAPPING HERE
+  # Define pathway mapping
+  ko_pathway_map <- list(
+    "Assimilatory sulfate reduction" = c("K00958", "K00955", "K00957", "K00956", "K00860", "K00390", "K00380", "K00381", "K13811", "K05907", "K00392"),
+    "Dissimilatory sulfate reduction" = c("K00958", "K00394", "K00395", "K11180", "K11181", "K27196", "K27187", "K27188", "K27189", "K27190", "K27191"),
+    "Sox pathway" = c("K17222", "K17223", "K17224", "K17225", "K22622", "K17226", "K17227"),
+    "Thiosulfate oxidation" = c("K16937", "K16936", "K05908", "K19713", "K27925"),
+    "Sulfur reduction" = c("K18367", "K17219", "K17220", "K17221"),
+    "Sulfide oxidation" = c("K17229", "K17230"),
+    "DMSP demethylation" = c("K17486", "K20034", "K20035", "K20036"),
+    "DMSP cleavage" = c("K28073", "K28060", "K28061", "K00140", "K28069", "K28070", "K28071", "K28072", "K19745")
+  )
+  
+  # Add pathway information to each gene
+  sulfur_df$Pathway <- sapply(rownames(sulfur_df), function(gene) {
+    matching_kos <- ko_annotations[[gene]]
+    if (length(matching_kos) == 0) return("Unknown")
+    
+    for (pathway_name in names(ko_pathway_map)) {
+      pathway_kos <- ko_pathway_map[[pathway_name]]
+      if (any(matching_kos %in% pathway_kos)) {
+        return(pathway_name)
+      }
+    }
+    return("Other")
+  })
+  
+  # Sort data frame by pathway for better visualization
+  sulfur_df <- sulfur_df[order(sulfur_df$Pathway), ]
+  
+  # Now create a factor for Annotation that preserves the pathway order
+  sulfur_df$Annotation <- factor(sulfur_df$Annotation, levels = sulfur_df$Annotation[order(sulfur_df$Pathway)])
+
+  # Melt for ggplot
+  library(reshape2)
+  sulfur_long <- melt(sulfur_df, id.vars = c("Gene", "Annotation", "Pathway"), 
+                     variable.name = "Genome", value.name = "Presence")
+```
+  # Create the dot plot with pathways
+```{r}
+p_sulfur <- ggplot(sulfur_long, aes(x = Genome, y = Annotation)) +
+  # Add the points
+  geom_point(aes(color = as.factor(Presence)), size = 3) +
+  scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                    name = "Presence", 
+                    labels = c("0" = "Absent", "1" = "Present")) +
+  geom_point(aes(shape = as.factor(Presence)), size = 3, color = "steelblue", fill = NA) +
+  scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+  # Use faceting with clear dividers
+  facet_grid(Pathway ~ ., scales = "free_y", space = "free_y") +
+  # Improve the theme
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1),
+    panel.grid.major.x = element_blank(),
+    strip.text.y = element_text(angle = 0, size = 10, face = "bold"),
+    strip.background = element_rect(fill = "lightgray", color = "black", linewidth = 1),
+    panel.spacing.y = unit(0.8, "cm"),  # Increase space between facets
+    panel.border = element_rect(color = "gray", fill = NA, linewidth = 0.5)  # Add borders to panels
+  ) +
+  labs(title = "Presence/Absence of Sulfur Metabolism Genes",
+       x = "Genome", y = "Gene")
+
+print(p_sulfur)
+```
+
+#Combined N-fix and sulfur metabolism
+```{r}
+# First, make sure we have the data frames for both nitrogen and sulfur metabolism
+# For consistency, add a Pathway and MetabolismType column to the nitrogen data
+
+# Assuming nitrogen_long is your melted data frame for nitrogen metabolism
+nitrogen_long$MetabolismType <- "N"
+nitrogen_long$Pathway <- "Nitrogen Fixation"  # You can be more specific if you have pathway info
+
+# Make sure sulfur_long has the MetabolismType column
+sulfur_long$MetabolismType <- "S"
+
+# Combine the data frames
+combined_long <- rbind(nitrogen_long, sulfur_long)
+
+# Create a combined plot
+library(ggplot2)
+p_combined <- ggplot(combined_long, aes(x = Genome, y = Annotation)) +
+  # Add the points
+  geom_point(aes(color = as.factor(Presence)), size = 3) +
+  scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                    name = "Presence", 
+                    labels = c("0" = "Absent", "1" = "Present")) +
+  geom_point(aes(shape = as.factor(Presence)), size = 3, color = "SteelBlue", fill = NA) +
+  scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+  
+  # Facet by metabolism type and pathway cange to (MetabolismType + Pathway ~ if you'd like to add that.
+  facet_grid(Pathway ~ ., scales = "free_y", space = "free_y") +
+  
+  # Improve the theme
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 90, hjust = 1),
+    panel.grid.major.x = element_blank(),
+    strip.text.y = element_text(angle = 0, size = 10, face = "bold"),
+    strip.background = element_rect(fill = "lightgray", color = "steelblue", linewidth = 1),
+    panel.spacing.y = unit(0.8, "cm"),  # Increase space between facets
+    panel.border = element_rect(color = "gray", fill = NA, linewidth = 0.5)  # Add borders to panels
+  ) +
+  labs(title = "Presence/Absence of Nitrogen and Sulfur Metabolism Genes",
+       x = "Genome", y = "Gene")
+
+print(p_combined)
+```
+
+#Now we do IAA/Auxin None present for agarivorans keeping for all isolates
+
+```{r}
+# Find clusters with these IAA/auxin KOs
+iaa_auxin_clusters <- c()
+for (i in 1:nrow(WGS_pg$clusters)) {
+  if (length(WGS_pg$clusters$KEGG_ko[[i]]) > 0 && !is.na(WGS_WGS_pg$clusters$KEGG_ko[[i]][1])) {
+    if (any(iaa_auxin_KOs %in% WGS_pg$clusters$KEGG_ko[[i]])) {
+      iaa_auxin_clusters <- c(iaa_auxin_clusters, as.character(WGS_pg$clusters$cluster[i]))
+    }
+  }
+}
+
+print(paste("Found", length(iaa_auxin_clusters), "clusters with IAA/auxin KOs:"))
+print(iaa_auxin_clusters)
+```
+
+#Trying just gene ids
+
+```{r}
+# Specify the full path to your CSV file
+geneid_csv_path <- "/Users/dianebrache/Library/Mobile Documents/com~apple~CloudDocs/Documents/Code/Pangenome-Panaroo-Pagoo/gene_ids.csv"
+
+# First, import your spreadsheet
+gene_functions_id <- read.csv(geneid_csv_path, header = TRUE, stringsAsFactors = FALSE)
+
+# Display the first few rows to confirm it loaded correctly
+head(gene_functions_id)
+
+# Extract the gene IDs using the correct column names
+gene_ids <- gene_functions_id$GeneID
+categories <- gene_functions_id$Function
+```
+
+```{r}
+# Create a named vector for easier lookup later
+gene_categories <- setNames(categories, gene_ids)
+
+# Check which of these genes are present in the pangenome
+present_genes <- c()
+for (gene_id in gene_ids) {
+  # Check if this gene ID exists in the clusters
+  if (any(WGS_pg$clusters$cluster == gene_id)) {
+    present_genes <- c(present_genes, gene_id)
+  }
+}
+
+print(paste("Found", length(present_genes), "out of", length(gene_ids), "genes in the pangenome"))
+print(present_genes)
+
+# Now create a visualization similar to what you did for N and S metabolism
+if (length(present_genes) > 0) {
+  # Find clusters for these genes
+  gene_clusters <- present_genes
+  
+  # Get the pangenome matrix and transpose it
+  gene_matrix <- t(WGS_pg$WGS_pan_matrix)
+  target_gene_matrix <- gene_matrix[rownames(gene_matrix) %in% gene_clusters, ]
+  
+  # Create a data frame for plotting
+  WGS_gene_df <- as.data.frame(target_gene_matrix)
+  WGS_gene_df$Gene <- rownames(WGS_gene_df)
+  WGS_gene_df$Category <- sapply(rownames(WGS_gene_df), function(gene) {
+    if (gene %in% names(gene_categories)) {
+      return(gene_categories[gene])
+    }
+    return("Other")
+  })
+  
+  # Add descriptive labels
+  WGS_gene_df$Annotation <- rownames(WGS_gene_df)
+  
+  # Melt the data frame for plotting
+  library(reshape2)
+  WGS_gene_long <- melt(WGS_gene_df, id.vars = c("Gene", "Annotation", "Category"), 
+                   variable.name = "Genome", value.name = "Presence")
+
+  # Create the dot plot
+  library(ggplot2)
+  WGS_p_genes <- ggplot(WGS_gene_long, aes(x = Genome, y = Annotation)) +
+    geom_point(aes(color = as.factor(Presence)), size = 3) +
+    scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                      name = "Presence", 
+                      labels = c("0" = "Absent", "1" = "Present")) +
+    geom_point(aes(shape = as.factor(Presence)), size = 3, color = "steelblue", fill = NA) +
+    scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+    facet_grid(Category ~ ., scales = "free_y", space = "free_y") +
+    theme_minimal() +
+    theme(
+      axis.text.x = element_text(angle = 90, hjust = 1),
+      panel.grid.major.x = element_blank(),
+      strip.text.y = element_text(angle = 0, size = 10, face = "bold"),
+      strip.background = element_rect(fill = "lightgray", color = "black", linewidth = 1),
+      panel.spacing.y = unit(0.8, "cm"),
+      panel.border = element_rect(color = "gray", fill = NA, linewidth = 0.5)
+    ) +
+    labs(title = "Presence/Absence of Plant Growth-Promoting Genes",
+         x = "Genome", y = "Gene")
+  
+  print(WGS_p_genes)
+}
+
+```
+
+#trying to scan genes and not worry about case sensitivity
+```{r}
+# Start with an empty list of found genes
+present_genes <- c()
+match_info <- list()
+
+# For each gene ID in your list, try multiple search strategies
+for (gene_id in gene_ids) {
+  # Strategy 1: Exact match
+  if (any(WGS_pg$clusters$cluster == gene_id)) {
+    present_genes <- c(present_genes, gene_id)
+    match_info[[gene_id]] <- list(type = "exact", matched_to = gene_id)
+    next  # Skip to next gene
+  }
+  
+  # Strategy 2: Case-insensitive exact match
+  exact_case_insensitive <- which(tolower(WGS_pg$clusters$cluster) == tolower(gene_id))
+  if (length(exact_case_insensitive) > 0) {
+    match <- as.character(WGS_pg$clusters$cluster[exact_case_insensitive[1]])
+    present_genes <- c(present_genes, match)
+    match_info[[gene_id]] <- list(type = "case_insensitive", matched_to = match)
+    next
+  }
+  
+  # Strategy 3: Starts with pattern (for prefixed genes)
+  starts_with_pattern <- paste0("^", gene_id)
+  prefix_matches <- grep(starts_with_pattern, WGS_pg$clusters$cluster, value = TRUE, ignore.case = TRUE)
+  if (length(prefix_matches) > 0) {
+    match <- prefix_matches[1]  # Take the first match
+    present_genes <- c(present_genes, match)
+    match_info[[gene_id]] <- list(type = "prefix", matched_to = match)
+    next
+  }
+  
+  # Strategy 4: Word boundary match (whole word anywhere in name)
+  word_pattern <- paste0("\\b", gene_id, "\\b")
+  word_matches <- grep(word_pattern, WGS_pg$clusters$cluster, value = TRUE, ignore.case = TRUE)
+  if (length(word_matches) > 0) {
+    match <- word_matches[1]
+    present_genes <- c(present_genes, match)
+    match_info[[gene_id]] <- list(type = "word", matched_to = match)
+    next
+  }
+  
+  # Strategy 5: Substring match (anywhere in name)
+  substring_matches <- grep(gene_id, WGS_pg$clusters$cluster, value = TRUE, ignore.case = TRUE)
+  if (length(substring_matches) > 0) {
+    match <- substring_matches[1]
+    present_genes <- c(present_genes, match)
+    match_info[[gene_id]] <- list(type = "substring", matched_to = match)
+    next
+  }
+}
+
+# Print results
+print(paste("Found", length(present_genes), "out of", length(gene_ids), "genes in the pangenome"))
+print(present_genes)
+
+# Print match information
+print("Match details:")
+for (gene_id in names(match_info)) {
+  info <- match_info[[gene_id]]
+  print(paste(gene_id, "matched as", info$type, "to", info$matched_to))
+}
+
+# Update the categories for the found genes
+gene_categories_found <- sapply(present_genes, function(gene) {
+  # Find which original gene_id this matches with
+  for (original_id in names(match_info)) {
+    if (match_info[[original_id]]$matched_to == gene) {
+      return(gene_categories[original_id])
+    }
+  }
+  return("Other")  # Default category if no match found
+})
+
+# Named vector of categories for found genes
+gene_categories_found <- setNames(gene_categories_found, present_genes)
+```
+
+#visualize presence absence of genes with gene ids not worrying about case and a few extra letters
+```{r}
+if (length(present_genes) > 0) {
+  # Get the pangenome matrix and transpose it
+  gene_matrix <- t(WGS_pg$WGS_pan_matrix)
+  target_gene_matrix <- gene_matrix[rownames(gene_matrix) %in% present_genes, ]
+  
+  # Create a data frame for plotting
+  WGS_gene_df <- as.data.frame(target_gene_matrix)
+  WGS_gene_df$Gene <- rownames(WGS_gene_df)
+  WGS_gene_df$Category <- sapply(rownames(WGS_gene_df), function(gene) {
+    gene_categories_found[gene]
+  })
+  
+  # Add descriptive labels
+  WGS_gene_df$Annotation <- rownames(WGS_gene_df)
+  
+  # Melt the data frame for plotting
+  library(reshape2)
+  WGS_gene_long <- melt(WGS_gene_df, id.vars = c("Gene", "Annotation", "Category"), 
+                   variable.name = "Genome", value.name = "Presence")
+  
+  # Create the dot plot
+  library(ggplot2)
+  WGS_p_genes <- ggplot(WGS_gene_long, aes(x = Genome, y = Annotation)) +
+    geom_point(aes(color = as.factor(Presence)), size = 3) +
+    scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                      name = "Presence", 
+                      labels = c("0" = "Absent", "1" = "Present")) +
+    geom_point(aes(shape = as.factor(Presence)), size = 3, color = "steelblue", fill = NA) +
+    scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+    facet_grid(Category ~ ., scales = "free_y", space = "free_y") +
+    theme_minimal() +
+    theme(
+      axis.text.x = element_text(angle = 90, hjust = 1),
+      panel.grid.major.x = element_blank(),
+      strip.text.y = element_text(angle = 0, size = 10, face = "bold"),
+      strip.background = element_rect(fill = "lightgray", color = "steelblue", linewidth = 1),
+      panel.spacing.y = unit(0.8, "cm"),
+      panel.border = element_rect(color = "gray", fill = NA, linewidth = 0.5)
+    ) +
+    labs(title = "Presence/Absence of Plant Growth-Promoting Genes",
+         x = "Genome", y = "Gene")
+  
+  print(WGS_p_genes)
+}
+```
+
+
+```{r}
+# Create a list of unique categories
+categories_list <- unique(WGS_gene_long$Category)
+
+# Now save separate plots for each category
+for (cat in categories_list) {
+  # Filter for this category
+  cat_data <- WGS_gene_long[WGS_gene_long$Category == cat, ]
+  
+  # Ensure Presence is treated as a factor
+  cat_data$Presence <- as.factor(cat_data$Presence)
+  
+  # Create a plot just for this category
+  p_cat <- ggplot(cat_data, aes(x = Genome, y = Annotation)) +
+    geom_point(aes(color = Presence), size = 3) +
+    scale_color_manual(values = c("0" = "white", "1" = "steelblue"), 
+                      name = "Presence", 
+                      labels = c("0" = "Absent", "1" = "Present")) +
+    geom_point(aes(shape = Presence), size = 3, color = "steelblue", fill = NA) +
+    scale_shape_manual(values = c("0" = 1, "1" = 16), guide = "none") +
+    theme_minimal() +
+    theme(
+      axis.text.x = element_text(angle = 90, hjust = 1),
+      axis.text.y = element_text(size = 9),
+      panel.grid.major.x = element_blank(),
+      panel.border = element_rect(color = "gray", fill = NA, linewidth = 0.5)
+    ) +
+    labs(title = paste("Presence/Absence of", cat, "Genes"),
+         x = "Genome", y = "Gene")
+  
+  # Save this category's plot
+  file_name <- paste0("plant_growth_genes_", gsub(" ", "_", tolower(cat)), ".svg")
+  ggsave(filename = file_name, plot = p_cat, width = 10, height = 6, dpi = 300)
+}
+```

@@ -144,7 +144,7 @@ myPan.length ? Inputs.table(myPan, {
 ```
 
 ```{ojs}
-myPan.length ? htl.html`<p><a href="pangenome.html">All pangenome runs</a></p>` : htl.html``
+myPan.length ? htl.html`<p><a href="pangenome.html">All pangenome runs</a>${myPan.some(p => p.run === "agarivorans") ? htl.html` · <a href="pangenome.html#agarivorans-pangenome-figures">Agarivorans pangenome figures</a>` : ""}</p>` : htl.html``
 ```
 
 ### Plant-growth-promoting traits (PGPT-finder)
