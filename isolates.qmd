@@ -6,19 +6,22 @@ Search by isolate number, any older name (for example `iso229`, `QJM3NY_18`), ge
 
 ```{r}
 source("R/site_data.R")
+comp_names <- str_to_sentence(str_remove(lab("compartment"), "^Zostera marina "))
+names(comp_names) <- names(lab("compartment"))
 tbl <- isolates |>
-  mutate(in_paper = isolate_id %in% unlist(str_split(papers$isolate_ids, "\\|")),
+  mutate(compartment = unname(comp_names[compartment]),
+         in_paper = isolate_id %in% unlist(str_split(papers$isolate_ids, "\\|")),
          has_assays = isolate_id %in% assays$isolate_id) |>
   select(isolate_id, genus, species, lineage, lineage_source, taxonomy_source, compartment, host, has_16S, has_genome, genome_source,
          has_assays, in_paper, freezer_location, project_number, legacy_ids, notes)
-ojs_define(iso_cols = tbl)
+ojs_define(iso_cols = tbl, comp_names = unname(comp_names))
 ```
 
 ```{ojs}
 iso = transpose(iso_cols).map(d => ({...d, has_16S: d.has_16S === "TRUE", has_genome: d.has_genome === "TRUE"}))
 
 viewof host = Inputs.checkbox([...new Set(iso.map(d => d.host))], {label: "Host", value: [...new Set(iso.map(d => d.host))]})
-viewof comp = Inputs.checkbox(["ZR", "ZP", "ZE", "not recorded"], {label: "Compartment", value: ["ZR", "ZP", "ZE", "not recorded"]})
+viewof comp = Inputs.checkbox([...comp_names, "not recorded"], {label: "Compartment", value: [...comp_names, "not recorded"]})
 viewof only = Inputs.checkbox(["has a genome", "has a 16S sequence", "has assay results", "in a paper"], {label: "Only isolates that"})
 
 filtered = iso.filter(d => host.includes(d.host)
@@ -51,4 +54,4 @@ Inputs.table(found, {
 })
 ```
 
-Lineage is the GTDB lineage of the genome where the isolate has a local assembly; otherwise it is the NCBI Taxonomy lineage of the genus assigned from 16S. Compartments: ZR = rhizosphere, ZP = rhizoplane, ZE = endosphere. Freezer positions are from the UC Merced freezer log.
+Lineage is the GTDB lineage of the genome where the isolate has a local assembly; otherwise it is the NCBI Taxonomy lineage of the genus assigned from 16S. Freezer positions are from the UC Merced freezer log.

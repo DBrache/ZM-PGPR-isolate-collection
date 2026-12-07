@@ -34,14 +34,14 @@ ojs_define(comp_labels = as.list(lab("compartment")))
 
 ::: {.grid}
 ::: {.g-col-12 .g-col-md-7}
-### Most common genera
+### Genera
 
 ```{ojs}
 iso = transpose(iso_cols)
 genusCounts = d3.rollups(iso.filter(d => d.genus), v => ({n: v.length, g: v.filter(d => d.has_genome === "TRUE").length}), d => d.genus)
-  .map(([genus, c]) => ({genus, ...c})).sort((a, b) => d3.descending(a.n, b.n)).slice(0, 20)
+  .map(([genus, c]) => ({genus, ...c})).sort((a, b) => d3.descending(a.n, b.n))
 Plot.plot({
-  marginLeft: 150, height: 460, x: {label: "Isolates", grid: true}, y: {label: null},
+  marginLeft: 170, height: genusCounts.length * 17 + 50, x: {label: "Isolates", grid: true, axis: "top"}, y: {label: null},
   marks: [
     Plot.barX(genusCounts, {x: "n", y: "genus", sort: {y: "-x"}, fill: "#9fb8c9", title: d => `${d.genus}: ${d.n} isolates, ${d.g} with a genome`}),
     Plot.barX(genusCounts, {x: "g", y: "genus", fill: "#2a6f97"}),
@@ -50,7 +50,7 @@ Plot.plot({
 })
 ```
 
-Dark portion: isolates with a genome available. 20 most common genera shown.
+Dark portion: isolates with a genome available. All genera assigned so far are shown; isolates with no genus yet are left out.
 :::
 
 ::: {.g-col-12 .g-col-md-5}
