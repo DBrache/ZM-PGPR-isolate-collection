@@ -35,6 +35,7 @@ What each source is and where it sits on Box: `cleanup/source_inventory.md`.
 | 2026-12-06 | PGPT-finder parser added. Source: `PGPfinder_out/tables/gene_counts_sum_with_pathways.txt` (4,657 PGPT entries by 61 genomes). 91,316 rows with a count above zero go into `annotations.parquet` as tool `pgpt_finder`; `feature` is the PGPT ID, `value` the hit count, `evidence` the ontology path (levels 2 to 5). Pipe characters in PGPT names are written as `/`. All 61 sample names resolve to one isolate each. Tool version is not recorded in the output. |
 | 2026-12-06 | Committed and pushed to `DBrache/ZM-PGPR-isolate-collection` (public). Site published to GitHub Pages from the `gh-pages` branch: https://dbrache.github.io/ZM-PGPR-isolate-collection/ |
 | 2026-12-06 | Full lineages added (`lineage`, `lineage_source`) and shown on the Isolates, Genomes and isolate pages. |
+| 2026-12-07 | antiSMASH added. `cleanup/copy_reports.sh` copies the viewable part of each report (`index.html`, `regions.js`, `js/`, `css/`, `images/`) from `antismash/isoNN_consensus_cov/` on Box to `reports/antismash/<run>/`; whole-genome and per-region GenBank files, JSON, EMBL and logs are left on Box. 21 reports for 20 isolates (isolate 87 has `iso87` and `iso87b`; 86 and 229 have only the re-sequenced `b` run). `iso161` has no finished report and is skipped. Regions are parsed from `recordData` in `regions.js` into `annotations.parquet` (tool `antismash`, version 7.1.0 from the report header; `feature` = run:contig.region, `value` = cluster type, `evidence` = position). 386 regions; counts per run match the region `.gbk` files on Box. No known-cluster comparison is present in the reports. Run names map by their number (`iso22` = isolate 22). |
 
 ## ID decisions
 
@@ -62,6 +63,7 @@ Full wording in `cleanup/id_decisions.md`.
 | `genomes.csv` gains `status` | Separates final assemblies, vendor-only assemblies, and each JGI state (released, awaiting 16S confirmation, failed...). |
 | `genomes.csv` gains `qc_tool` | Completeness and contamination on hand are from CheckM v1, not CheckM2. `checkm2_version` is `NA` until CheckM2 is run. |
 | `isolates.csv` gains `lineage`, `lineage_source` | Diane, 2026-12-06: full taxonomic strings on the Isolates and Genomes pages. |
+| New table `reports.csv` (`isolate_id, tool, run_name, label, path`) | One row per per-isolate report or file served from `reports/`. Paths are checked to exist on every build. |
 | `papers.csv` gains `journal` | Two papers in two journals. |
 | `vocab.csv` also covers `project_number` and `taxonomy_source` | Both are validated like `compartment` and `genome_source`. |
 

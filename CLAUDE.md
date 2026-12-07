@@ -12,7 +12,10 @@ Isolate detail is one page driven by `?id=`, not one page per isolate. Quarto is
 admin rights at `~/opt/quarto-1.11.9/bin/quarto` (not on PATH). Render: `quarto render`.
 Published 2026-12-06 (public, with Diane's approval): repo `git@github.com:DBrache/ZM-PGPR-isolate-collection.git`,
 site https://dbrache.github.io/ZM-PGPR-isolate-collection/ served from the `gh-pages` branch. After the
-first publish, update with `quarto publish gh-pages --no-prompt --no-browser`. Ask Diane before each publish. Deferred until after the build: cleanup step 4
+first publish, update with `quarto publish gh-pages --no-prompt --no-browser`. Ask Diane before each publish. Plan approved 2026-12-07 (in order): antiSMASH reports (done, `reports/antismash/`, copied by
+`cleanup/copy_reports.sh`), metabolic reconstruction stats + SBML from `~/metage2metabo/recon`, Bandage
+images of consensus assemblies, Panaroo pangenome page (All-WGS plus per-group runs).
+Deferred until after the build: cleanup step 4
 (NCBI/JGI accessions), PGPT-finder parser, isolate 371/372, Sophia's project number, anemone host line.
 
 Keep `TRACEABILITY.md` current: every new source, decision, assumption or schema change goes there.
@@ -40,6 +43,7 @@ isolate-collection/
                           #   contamination, size_bp, contigs, n50, gc, checkm2_version, gtdb_version, file_path
     annotations.parquet   # long: isolate_id, tool, tool_version, feature, value, evidence
     papers.csv            # doi, title, journal, year, isolate_ids (pipe-separated)
+    reports.csv           # isolate_id, tool, run_name, label, path (files served from reports/)
     vocab.csv             # controlled vocabularies (compartment, genome_source, etc.)
   data-raw/               # copies of source inputs, mirroring source folder names; never hand-edited
   cleanup/                # source inventory, ID reconciliation table, conflict list, and their scripts

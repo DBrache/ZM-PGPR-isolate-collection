@@ -6,5 +6,6 @@ genomes  <- rd("genomes.csv")
 assays   <- rd("assays.csv")
 papers   <- rd("papers.csv")
 vocab    <- rd("vocab.csv")
+reports  <- rd("reports.csv")
 annotations <- arrow::read_parquet("data/annotations.parquet") |> mutate(across(everything(), as.character))
 lab <- function(voc) { v <- filter(vocab, vocabulary == voc); setNames(v$label, v$value) }

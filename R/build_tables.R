@@ -264,7 +264,31 @@ ann_pgpt <- pgpt_raw |>
             tool = "pgpt_finder", tool_version = NA_character_, feature = bar(PGPT_ID), value = num_chr(value),
             evidence = bar(paste(Lv2, Lv3, Lv4, Lv5, sep = " > "))) |>
   distinct()
-annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
+# antiSMASH 7.1.0 reports copied by cleanup/copy_reports.sh into reports/antismash/<run>/.
+# Run names are isoNN or isoNNb (b = re-sequenced run of the same isolate).
+as_runs <- list.dirs("reports/antismash", recursive = FALSE, full.names = FALSE)
+as_key <- tibble(run_name = as_runs, m = str_match(as_runs, "^iso(\\d+)(b?)$")) |>
+  transmute(run_name, isolate_id = canon(as.integer(m[, 2])), reseq = m[, 3] == "b")
+stopifnot(!anyNA(as_key$isolate_id))
+read_antismash <- function(run) {
+  js <- read_file(file.path("reports/antismash", run, "regions.js"))
+  body <- str_sub(js, str_locate(js, fixed("var recordData = "))[1, 2] + 1, str_locate(js, fixed("var all_regions = "))[1, 1] - 1)
+  recs <- jsonlite::fromJSON(str_remove(str_trim(body), ";$"), simplifyVector = FALSE)
+  map_dfr(recs, \(r) map_dfr(r$regions, \(g) tibble(run_name = run, contig = r$seq_id, region = g$idx, type = g$type,
+                                                   start = g$start, end = g$end)))
+}
+as_regions <- map_dfr(as_runs, read_antismash) |> left_join(as_key, by = "run_name")
+ann_antismash <- as_regions |>
+  transmute(isolate_id, tool = "antismash", tool_version = "7.1.0",
+            feature = sprintf("%s:%s.region%03d", run_name, contig, region), value = type,
+            evidence = sprintf("%s: %s to %s bp", contig, format(start, big.mark = ",", trim = TRUE), format(end, big.mark = ",", trim = TRUE)))
+reports <- as_key |> left_join(count(as_regions, run_name, name = "n"), by = "run_name") |>
+  transmute(isolate_id, tool = "antismash", run_name,
+            label = paste0("antiSMASH 7.1.0 report, ", coalesce(n, 0L), " regions", if_else(reseq, " (re-sequenced run)", "")),
+            path = file.path("reports/antismash", run_name, "index.html")) |>
+  arrange(isolate_id, run_name)
+
+annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt, ann_antismash) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
 
 # ---- papers.csv ------------------------------------------------------------------------------
 paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))
@@ -282,7 +306,7 @@ papers <- tibble(
 # ---- validation ------------------------------------------------------------------------------
 problems <- character()
 check <- function(ok, msg) if (!isTRUE(ok)) problems <<- c(problems, msg)
-tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab)
+tables <- list(isolates = isolates, genomes = genomes, assays = assays, annotations = annotations, papers = papers, vocab = vocab, reports = reports)
 list_cols <- c("legacy_ids", "isolate_ids")
 
 iwalk(tables, function(d, nm) {
@@ -290,7 +314,7 @@ iwalk(tables, function(d, nm) {
   chr <- d |> select(where(is.character))
   check(!any(map_lgl(chr, ~ any(!is.na(.x) & str_squish(.x) == ""))), paste0(nm, ": blank cells (use NA)"))
   check(!any(map_lgl(chr, ~ any(.x %in% c("Y", "N", "y", "n", "yes", "no")))) || nm == "assays", paste0(nm, ": Y/N values (use TRUE/FALSE)"))
-  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path")))
+  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path", "path")))
   check(!any(map_lgl(not_list, ~ any(str_detect(.x, "\\|"), na.rm = TRUE))), paste0(nm, ": pipe character outside a list column"))
 })
 check(!anyDuplicated(isolates$isolate_id), "isolates: isolate_id not unique")
@@ -311,12 +335,13 @@ check(all(isolates$has_genome == !is.na(isolates$genome_source)), "isolates: has
 iso_date <- function(x) all(is.na(x) | str_detect(x, "^\\d{4}-\\d{2}-\\d{2}$"))
 check(iso_date(isolates$date_isolated) && iso_date(assays$date), "dates must be ISO 8601")
 check(!anyDuplicated(genomes$assembly_id), "genomes: assembly_id not unique")
-for (nm in c("genomes", "assays", "annotations")) {
+for (nm in c("genomes", "assays", "annotations", "reports")) {
   check(all(tables[[nm]]$isolate_id %in% isolates$isolate_id), paste0(nm, ": isolate_id not in isolates.csv"))
   check(!anyNA(tables[[nm]]$isolate_id), paste0(nm, ": missing isolate_id"))
 }
 check(all(unlist(str_split(papers$isolate_ids, "\\|")) %in% isolates$isolate_id), "papers: isolate_ids not in isolates.csv")
 check(all(isolates$isolate_id[isolates$has_genome] %in% genomes$isolate_id), "isolates: has_genome TRUE with no genomes.csv row")
+check(all(file.exists(reports$path)), "reports: path does not exist in the repo")
 check(is.logical(assays$result), "assays: result must be TRUE/FALSE/NA")
 
 if (length(problems)) {
@@ -330,6 +355,7 @@ write_csv(genomes, file.path(out, "genomes.csv"), na = "NA")
 write_csv(assays, file.path(out, "assays.csv"), na = "NA")
 write_csv(papers, file.path(out, "papers.csv"), na = "NA")
 write_csv(vocab, file.path(out, "vocab.csv"), na = "NA")
+write_csv(reports, file.path(out, "reports.csv"), na = "NA")
 write_parquet(annotations, file.path(out, "annotations.parquet"))
 
 cat("Validation passed.\n")
@@ -344,3 +370,4 @@ cat(sprintf("assays.csv        %d rows, %d isolates\n", nrow(assays), n_distinct
 cat(sprintf("annotations       %d rows, %d isolates\n", nrow(annotations), n_distinct(annotations$isolate_id))); print(count(annotations, tool))
 cat(sprintf("papers.csv        %d papers, %d isolates\n", nrow(papers), length(unique(c(paper_ids, mra_ids)))))
 cat("local genomes with no file_path:", sum(genomes$source == "local_nanopore" & is.na(genomes$file_path)), "\n")
+cat(sprintf("reports.csv       %d reports\n", nrow(reports))); print(count(reports, tool))

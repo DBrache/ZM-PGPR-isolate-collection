@@ -5,6 +5,7 @@ project:
     - "*.qmd"
   resources:
     - "data/*.csv"
+    - "reports/**"
 
 website:
   title: "Sogin Lab Culture Collection"

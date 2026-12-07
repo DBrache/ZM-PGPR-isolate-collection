@@ -10,7 +10,7 @@ source("R/site_data.R")
 
 Every page is generated from six tables (`isolates`, `genomes`, `assays`, `annotations`, `papers`, `vocab`), which are built by script from the archived project folder on Box (`Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/`; see the `README.md` there). Nothing on the site is typed by hand.
 
-Download the tables: [isolates.csv](data/isolates.csv) · [genomes.csv](data/genomes.csv) · [assays.csv](data/assays.csv) · [papers.csv](data/papers.csv) · [vocab.csv](data/vocab.csv)
+Download the tables: [isolates.csv](data/isolates.csv) · [genomes.csv](data/genomes.csv) · [assays.csv](data/assays.csv) · [papers.csv](data/papers.csv) · [vocab.csv](data/vocab.csv) · [reports.csv](data/reports.csv)
 
 ## Isolate IDs
 
@@ -31,6 +31,7 @@ cat(sprintf("- %d JGI samples are not released (awaiting 16S confirmation, in th
 - NCBI BioSample and assembly accessions are not filled in yet. Raw reads are under BioProject PRJNA1260012.
 - Genome quality values are CheckM v1. CheckM2 and rhizoSMASH have not been run.
 - Annotations cover the 61 locally sequenced genomes only: the 122 KEGG orthologs screened in the paper (from eggNOG-mapper), PGPT-finder trait hits, and Prokka tRNA and rRNA counts. Full Prokka and eggNOG output files stay on Box.
+- antiSMASH 7.1.0 reports are available for 20 isolates (21 runs; isolate 87 was run twice). The full reports are served as produced; their GenBank download links do not work here, and no known-cluster comparison was run. The run for isolate 161 did not finish and has no report.
 - The assembly for isolate 372 is listed as 371 in one source; this is being checked.
 - The anemone isolates' project number and host line are placeholders.
 
