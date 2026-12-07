@@ -361,6 +361,11 @@ pangenome_figures <- tibble(file = sort(list.files(fig_dir))) |>
                            file == "nif_heatmap.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (heatmap)",
                            file == "nif_dotplot.png" ~ "Presence/Absence of Nitrogen Metabolism Genes (dot plot)",
                            TRUE ~ map_chr(path, \(f) if (str_detect(f, "svg$")) svg_title(f) else NA_character_)),
+         # Caption corrections (Diane, 2026-12-07). The images themselves are unchanged.
+         title = case_when(
+           file == "plant_growth_genes_nodulation.svg" ~ "LysR-family regulator nodD2_1 (labelled Nodulation in the figure). Prokka gives LysR-family transcriptional regulators the name Nodulation protein D 2; this is not evidence of nodulation. All six genomes carry three other copies.",
+           file == "plant_growth_promoting_genes.svg" ~ paste0(title, ". The row labelled Nodulation (nodD2_1) is a LysR-family regulator, not a nodulation gene."),
+           TRUE ~ title),
          group = if_else(file %in% c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png"), "summary", "gallery")) |>
   select(run, file, title, group, path)
 

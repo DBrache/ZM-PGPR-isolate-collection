@@ -34,7 +34,7 @@ Six *Agarivorans* genomes (isolates 290, 299, 309, 311, 317 and 324) were analys
 ```{r}
 #| results: asis
 figs <- rd("pangenome_figures.csv")
-show_fig <- function(f) cat(sprintf('<figure style="max-width:900px;margin-bottom:1.5em"><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" style="width:100%%;border:1px solid #ddd;background:#fff"></a><figcaption>%s</figcaption></figure>\n\n', f$path, f$path, f$title, f$title))
+show_fig <- function(f) cat(sprintf('<figure style="max-width:900px;margin-bottom:1.5em"><a href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" style="width:100%%;border:1px solid #ddd;background:#fff"></a><figcaption>%s</figcaption></figure>\n\n', f$path, f$path, gsub('"', '&quot;', f$title, fixed = TRUE), f$title))
 ord <- c("plant_growth_promoting_genes.svg", "pan_matrix_heatmap.png", "nif_dotplot.png")
 s <- filter(figs, group == "summary"); s <- s[match(ord, s$file), ]
 for (i in seq_len(nrow(s))) show_fig(s[i, ])
