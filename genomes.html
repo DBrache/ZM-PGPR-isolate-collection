@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Genomes – Sogin Lab Culture Collection</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script type="ojs-define">
+{"contents":[{"name":"gen_cols","value":{"isolate_id":["042-AIP","050-AIP","053-AIP","087-AIP","094-AIP","200-AIP","202-AIP","204-AIP","ISO-PGPR-S23_0002","ISO-PGPR-S23_0003","ISO-PGPR-S23_0004","ISO-PGPR-S23_0007","ISO-PGPR-S23_0008","ISO-PGPR-S23_0009","ISO-PGPR-S23_0010","ISO-PGPR-S23_0011","ISO-PGPR-S23_0012","ISO-PGPR-S23_0013","ISO-PGPR-S23_0014","ISO-PGPR-S23_0015","ISO-PGPR-S23_0016","ISO-PGPR-S23_0018","ISO-PGPR-S23_0019","ISO-PGPR-S23_0020","ISO-PGPR-S23_0021","ISO-PGPR-S23_0022","ISO-PGPR-S23_0023","ISO-PGPR-S23_0024","ISO-PGPR-S23_0025","ISO-PGPR-S23_0026","ISO-PGPR-S23_0027","ISO-PGPR-S23_0028","ISO-PGPR-S23_0029","ISO-PGPR-S23_0031","ISO-PGPR-S23_0032","ISO-PGPR-S23_0033","ISO-PGPR-S23_0035","ISO-PGPR-S23_0036","ISO-PGPR-S23_0037","ISO-PGPR-S23_0038","ISO-PGPR-S23_0039","ISO-PGPR-S23_0040","ISO-PGPR-S23_0041","ISO-PGPR-S23_0042","ISO-PGPR-S23_0043","ISO-PGPR-S23_0044","ISO-PGPR-S23_0046","ISO-PGPR-S23_0049","ISO-PGPR-S23_0054","ISO-PGPR-S23_0056","ISO-PGPR-S23_0057","ISO-PGPR-S23_0059","ISO-PGPR-S23_0060","ISO-PGPR-S23_0062","ISO-PGPR-S23_0063","ISO-PGPR-S23_0064","ISO-PGPR-S23_0065","ISO-PGPR-S23_0066","ISO-PGPR-S23_0067","ISO-PGPR-S23_0068","ISO-PGPR-S23_0070","ISO-PGPR-S23_0073","ISO-PGPR-S23_0074","ISO-PGPR-S23_0076","ISO-PGPR-S23_0077","ISO-PGPR-S23_0078","ISO-PGPR-S23_0079","ISO-PGPR-S23_0083","ISO-PGPR-S23_0086","ISO-PGPR-S23_0086","ISO-PGPR-S23_0086","ISO-PGPR-S23_0087","ISO-PGPR-S23_0087","ISO-PGPR-S23_0089","ISO-PGPR-S23_0090","ISO-PGPR-S23_0092","ISO-PGPR-S23_0095","ISO-PGPR-S23_0096","ISO-PGPR-S23_0097","ISO-PGPR-S23_0098","ISO-PGPR-S23_0100","ISO-PGPR-S23_0101","ISO-PGPR-S23_0102","ISO-PGPR-S23_0103","ISO-PGPR-S23_0104","ISO-PGPR-S23_0105","ISO-PGPR-S23_0108","ISO-PGPR-S23_0109","ISO-PGPR-S23_0110","ISO-PGPR-S23_0111","ISO-PGPR-S23_0112","ISO-PGPR-S23_0116","ISO-PGPR-S23_0117","ISO-PGPR-S23_0118","ISO-PGPR-S23_0119","ISO-PGPR-S23_0120","ISO-PGPR-S23_0121","ISO-PGPR-S23_0122","ISO-PGPR-S23_0124","ISO-PGPR-S23_0126","ISO-PGPR-S23_0127","ISO-PGPR-S23_0128","ISO-PGPR-S23_0130","ISO-PGPR-S23_0132","ISO-PGPR-S23_0134","ISO-PGPR-S23_0135","ISO-PGPR-S23_0136","ISO-PGPR-S23_0137","ISO-PGPR-S23_0138","ISO-PGPR-S23_0139","ISO-PGPR-S23_0141","ISO-PGPR-S23_0142","ISO-PGPR-S23_0143","ISO-PGPR-S23_0145","ISO-PGPR-S23_0147","ISO-PGPR-S23_0148","ISO-PGPR-S23_0151","ISO-PGPR-S23_0153","ISO-PGPR-S23_0154","ISO-PGPR-S23_0155","ISO-PGPR-S23_0156","ISO-PGPR-S23_0157","ISO-PGPR-S23_0159","ISO-PGPR-S23_0160","ISO-PGPR-S23_0160","ISO-PGPR-S23_0162","ISO-PGPR-S23_0166","ISO-PGPR-S23_0167","ISO-PGPR-S23_0170","ISO-PGPR-S23_0171","ISO-PGPR-S23_0173","ISO-PGPR-S23_0176","ISO-PGPR-S23_0177","ISO-PGPR-S23_0178","ISO-PGPR-S23_0179","ISO-PGPR-S23_0181","ISO-PGPR-S23_0182","ISO-PGPR-S23_0184","ISO-PGPR-S23_0185","ISO-PGPR-S23_0186","ISO-PGPR-S23_0187","ISO-PGPR-S23_0188","ISO-PGPR-S23_0193","ISO-PGPR-S23_0194","ISO-PGPR-S23_0195","ISO-PGPR-S23_0196","ISO-PGPR-S23_0198","ISO-PGPR-S23_0202","ISO-PGPR-S23_0204","ISO-PGPR-S23_0206","ISO-PGPR-S23_0207","ISO-PGPR-S23_0208","ISO-PGPR-S23_0212","ISO-PGPR-S23_0213","ISO-PGPR-S23_0214","ISO-PGPR-S23_0215","ISO-PGPR-S23_0217","ISO-PGPR-S23_0219","ISO-PGPR-S23_0220","ISO-PGPR-S23_0227","ISO-PGPR-S23_0228","ISO-PGPR-S23_0229","ISO-PGPR-S23_0229","ISO-PGPR-S23_0230","ISO-PGPR-S23_0231","ISO-PGPR-S23_0233","ISO-PGPR-S23_0236","ISO-PGPR-S23_0237","ISO-PGPR-S23_0238","ISO-PGPR-S23_0239","ISO-PGPR-S23_0240A","ISO-PGPR-S23_0241","ISO-PGPR-S23_0250","ISO-PGPR-S23_0251","ISO-PGPR-S23_0252","ISO-PGPR-S23_0253","ISO-PGPR-S23_0255","ISO-PGPR-S23_0259","ISO-PGPR-S23_0260","ISO-PGPR-S23_0262","ISO-PGPR-S23_0268","ISO-PGPR-S23_0269","ISO-PGPR-S23_0270","ISO-PGPR-S23_0271","ISO-PGPR-S23_0274","ISO-PGPR-S23_0275","ISO-PGPR-S23_0278","ISO-PGPR-S23_0282","ISO-PGPR-S23_0283","ISO-PGPR-S23_0284","ISO-PGPR-S23_0285","ISO-PGPR-S23_0288","ISO-PGPR-S23_0289","ISO-PGPR-S23_0290","ISO-PGPR-S23_0294","ISO-PGPR-S23_0296","ISO-PGPR-S23_0298","ISO-PGPR-S23_0298","ISO-PGPR-S23_0299","ISO-PGPR-S23_0299","ISO-PGPR-S23_0300","ISO-PGPR-S23_0301","ISO-PGPR-S23_0304","ISO-PGPR-S23_0308","ISO-PGPR-S23_0309","ISO-PGPR-S23_0309","ISO-PGPR-S23_0311","ISO-PGPR-S23_0317","ISO-PGPR-S23_0322","ISO-PGPR-S23_0324","ISO-PGPR-S23_0325","ISO-PGPR-S23_0327","ISO-PGPR-S23_0329","ISO-PGPR-S23_0329","ISO-PGPR-S23_0352","ISO-PGPR-S23_0361","ISO-PGPR-S23_0362","ISO-PGPR-S23_0364","ISO-PGPR-S23_0372","ISO-PGPR-S23_0380","ISO-PGPR-S23_0384","ISO-PGPR-S23_0385","ISO-PGPR-S23_0394","ISO-PGPR-S23_0406","ISO-PGPR-S23_0413","ISO-PGPR-S23_0420","ISO-PGPR-S23_0430","ISO-PGPR-S23_0444","ISO-PGPR-S23_0453"],"assembly_id":["Ga0697801","Ga0697849","Ga0697892","Ga0697899","Ga0697799","Ga0697781","Ga0697779","Ga0697812","Ga0697868","Ga0697857","Ga0697828","Ga0697814","Ga0697794","Ga0697769","Ga0697792","Ga0697897","Ga0697797","Ga0697766","Ga0697893","Ga0697741","Ga0697819","Ga0697879","Ga0697751","Ga0697783","Ga0697839","iso_22","iso_23","Ga0697816","iso_25","iso_26","Ga0697774","Ga0697866","Ga0697748","Ga0697862","Ga0697790","Ga0697788","Ga0697830","Ga0697786","Ga0697762","Ga0697860","Ga0697802","iso_40","Ga0697855","Ga0697800","Ga0697798","Ga0697745","Ga0697744","QJM3NY_7","Ga0697784","Ga0697772","Ga0697858","Ga0697743","Ga0697771","Ga0697770","Ga0697854","Ga0697782","iso_65","Ga0697826","Ga0697761","QJM3NY_8","Ga0697853","Ga0697760","QJM3NY_9","Ga0697856","iso_77","Ga0697780","Ga0697796","Ga0697824","Brache_W6J_3_iso86","Brache_W6J_3b_iso86","Ga0697852","Brache_V2M_6b_iso87","iso_87","Ga0697778","Ga0697822","Ga0697820","Ga0697874","Ga0697768","Ga0697742","Ga0697872","Ga0697767","Ga0697759","Ga0697898","iso_103","Ga0697833","Ga0697848","Ga0697837","Ga0697831","Ga0697835","Ga0697804","Ga0697829","Ga0697847","Ga0697896","Ga0697758","Ga0697827","Ga0697890","63XJN7_1_ISO-PGPR-S23-121","Ga0697887","Ga0697757","Ga0697846","QJM3NY_10","Ga0697795","Ga0697895","Ga0697885","Ga0697793","Ga0697825","Ga0697756","Ga0697845","Ga0697883","Ga0697844","Ga0697843","Ga0697823","Ga0697791","Ga0697891","Ga0697755","Ga0697754","Ga0697881","Ga0697889","Ga0697753","Ga0697789","Ga0697888","Ga0697821","Ga0697740","Ga0697787","Ga0697861","Ga0697886","Ga0697884","Ga0697785","Ga0697765","Ga0697752","Ga0697842","Ga0697817","Ga0697739","Ga0697841","Ga0697870","Ga0697815","Ga0697877","Ga0697875","Ga0697840","iso_186","Ga0697882","Ga0697859","Ga0697750","Ga0697818","QJM3NY_11","Ga0697813","Ga0697749","63XJN7_7_ISO-PGPR-S23-202","QJM3NY_12","QJM3NY_13","Ga0697851","63XJN7_2_ISO-PGPR-S23-208","Ga0697894","Ga0697764","QJM3NY_14","QJM3NY_15","63XJN7_9_ISO-PGPR-S23-217","Ga0697811","Ga0697738","Ga0697737","QJM3NY_17","Brache_V2M_9b_iso229","iso_229","QJM3NY_18","Ga0697777","Ga0697776","iso_236","iso_237","iso_238","iso_239","Ga0697810","Ga0697838","Z349TD_5","Z349TD_6","Ga0697836","63XJN7_8_ISO-PGPR-S23-253","QJM3NY_21","QJM3NY_22","Ga0697880","Ga0697809","Ga0697775","QJM3NY_23","Ga0697873","Ga0697834","Ga0697808","Ga0697850","QJM3NY_24","Ga0697807","Ga0697806","Ga0697864","Ga0697832","Ga0697871","Ga0697805","QJM3NY_25","QJM3NY_26","Ga0697878","Ga0697869","QJM3NY_27","Ga0697773","Z349TD_7","Ga0697867","Ga0697747","Ga0697865","Ga0697746","Ga0697876","QJM3NY_29","QJM3NY_30","Z349TD_8","QJM3NY_32","QJM3NY_33","QJM3NY_34","QJM3NY_35","Ga0697763","Ga0697803","QJM3NY_36","Z349TD_9","QJM3NY_38","QJM3NY_39","iso_372","Brache_V2M_15_iso380","iso_384","iso_385","MSGPD8_1_ISO-PGPR-S23-394","Ga0697863","63XJN7_4_ISO-PGPR-S23-413","QJM3NY_41","63XJN7_5_ISO-PGPR-S23-430","63XJN7_6_ISO-PGPR-S23-444","QJM3NY_42"],"source":["jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","local_nanopore","jgi_img","local_nanopore","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","local_nanopore","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","local_nanopore","local_nanopore","jgi_img","local_nanopore","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","jgi_img","local_nanopore","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","jgi_img","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","local_nanopore","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","local_nanopore","jgi_img","jgi_img","local_nanopore","local_nanopore","jgi_img","local_nanopore","local_nanopore","local_nanopore","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","local_nanopore","jgi_img","jgi_img","local_nanopore","jgi_img","local_nanopore","jgi_img","jgi_img","jgi_img","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","jgi_img","jgi_img","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore","jgi_img","local_nanopore","local_nanopore","local_nanopore","local_nanopore","local_nanopore"],"status":["jgi_released","jgi_released","jgi_awaiting_16S_confirmation","jgi_failed_sequencing","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_in_pipeline","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_rescoped_6-10kb","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","jgi_in_pipeline","jgi_released","jgi_in_pipeline","jgi_awaiting_16S_confirmation","jgi_failed_sample_QC","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","final_assembly","final_assembly","jgi_released","final_assembly","final_assembly","jgi_awaiting_16S_confirmation","jgi_failed_sample_QC","jgi_awaiting_16S_confirmation","jgi_in_pipeline","jgi_released","jgi_in_pipeline","jgi_awaiting_16S_confirmation","jgi_in_pipeline","jgi_in_pipeline","jgi_in_pipeline","jgi_released","final_assembly","jgi_rescoped_6-10kb","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","final_assembly","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_in_pipeline","jgi_released","final_assembly","jgi_released","jgi_released","final_assembly","jgi_in_pipeline","jgi_rescoped_6-10kb","final_assembly","jgi_in_pipeline","final_assembly","jgi_released","jgi_awaiting_16S_confirmation","jgi_failed_sequencing","vendor_assembly_not_in_paper","vendor_assembly_resequenced","jgi_failed_sample_QC","vendor_assembly_resequenced","final_assembly","jgi_rescoped_6-10kb","jgi_released","jgi_in_pipeline","jgi_failed_sample_QC","jgi_rescoped_6-10kb","jgi_in_pipeline","jgi_failed_sequencing","jgi_rescoped_6-10kb","jgi_released","jgi_released","final_assembly","jgi_released","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","jgi_released","jgi_released","jgi_awaiting_16S_confirmation","final_assembly","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","final_assembly","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","jgi_rescoped_6-10kb","jgi_failed_sequencing","jgi_failed_sample_QC","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_failed_sequencing","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_released","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","final_assembly","jgi_failed_sequencing","jgi_released","jgi_awaiting_16S_confirmation","jgi_in_pipeline","final_assembly","jgi_awaiting_16S_confirmation","jgi_awaiting_16S_confirmation","final_assembly","final_assembly","final_assembly","jgi_released","final_assembly","jgi_awaiting_16S_confirmation","jgi_released","final_assembly","final_assembly","final_assembly","jgi_released","jgi_in_pipeline","jgi_in_pipeline","final_assembly","vendor_assembly_resequenced","final_assembly","final_assembly","jgi_released","jgi_released","final_assembly","final_assembly","final_assembly","final_assembly","jgi_failed_sample_QC","jgi_released","final_assembly","final_assembly","jgi_awaiting_16S_confirmation","final_assembly","final_assembly","final_assembly","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","final_assembly","jgi_released","jgi_released","jgi_failed_sequencing","jgi_awaiting_16S_confirmation","final_assembly","jgi_awaiting_16S_confirmation","jgi_released","jgi_released","jgi_failed_sequencing","jgi_failed_sequencing","jgi_failed_sequencing","final_assembly","final_assembly","jgi_awaiting_16S_confirmation","jgi_in_pipeline","final_assembly","jgi_released","final_assembly","jgi_released","jgi_awaiting_16S_confirmation","jgi_failed_sample_QC","jgi_released","jgi_released","final_assembly","final_assembly","final_assembly","final_assembly","final_assembly","final_assembly","final_assembly","jgi_failed_sample_QC","jgi_failed_sample_QC","final_assembly","final_assembly","final_assembly","final_assembly","final_assembly","vendor_assembly_not_in_paper","final_assembly","final_assembly","final_assembly","jgi_awaiting_16S_confirmation","final_assembly","final_assembly","final_assembly","final_assembly","final_assembly"],"completeness":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"99.84","99.89",null,"99.45","98.25",null,null,null,null,null,null,null,null,null,null,null,"99.45",null,null,null,null,null,"98.91",null,null,null,null,null,null,null,null,"99.89",null,null,"98.91",null,null,"99.34",null,"99.17",null,null,null,null,null,null,null,"99.34",null,null,null,null,null,null,null,null,null,null,"99.89",null,null,null,null,null,null,null,null,null,null,null,null,"99.86",null,null,null,"99.45",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"100",null,null,null,null,"99.26",null,null,"99.89","99.66","99.34",null,"100",null,null,"100","99.6","99.89",null,null,null,"99.34",null,"98.7","98.85",null,null,"98.7","99.45","99.45","98.7",null,null,"100","99.62",null,"98.7","100","100",null,null,null,"98.91",null,null,null,null,"99.82",null,null,null,null,null,null,"100","100",null,null,"99.87",null,"100",null,null,null,null,null,"100","100","100","99.34","100","99.85","99.87",null,null,"98.34","99.71","99.85","99.85","99.36",null,"99.84","99.84","100",null,"99.34","99.56","99.34","98.7","100"],"contamination":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"0.18","0",null,"0.55","2.06",null,null,null,null,null,null,null,null,null,null,null,"0",null,null,null,null,null,"1.39",null,null,null,null,null,null,null,null,"2.1",null,null,"2.63",null,null,"0",null,"0.21",null,null,null,null,null,null,null,"0.22",null,null,null,null,null,null,null,null,null,null,"2.1",null,null,null,null,null,null,null,null,null,null,null,null,"0.27",null,null,null,"1.13",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"0.27",null,null,null,null,"0.21",null,null,"2.1","0.42","0.22",null,"0.55",null,null,"0.17","0.79","2.49",null,null,null,"1.1",null,"1.61","2.21",null,null,"2.52","0.27","0","2.52",null,null,"0","0.62",null,"0.23","0.84","0.69",null,null,null,"0.39",null,null,null,null,"0",null,null,null,null,null,null,"0.99","0.71",null,null,"0.77",null,"1.17",null,null,null,null,null,"1.17","1.17","0.99","0.22","0.99","0.38","1.24",null,null,"0","0.58","0.93","0.38","0",null,"0.12","0.45","0.58",null,"0.22","2.93","2.21","0.23","0"],"size_bp":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"7762081","7204954",null,"6751733","2650017",null,null,null,null,null,null,null,null,null,null,null,"6007045",null,null,null,null,null,"5545508",null,null,null,null,null,null,null,null,"5200376",null,null,"5767092",null,null,"3152785",null,"3740593",null,null,null,null,null,null,null,"3957637",null,null,null,null,null,null,null,null,null,null,"5199651",null,null,null,null,null,null,null,null,null,null,null,null,"7873175",null,null,null,"4775414",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"5588816",null,null,null,null,"5787930",null,null,"5199265","4176507","4277210",null,"6751743",null,null,"5247533","5795384","5447608",null,null,null,"4477628",null,"2543008","4306969",null,null,"2646245","6522017","6257979","2541901",null,null,"4598326","7873323",null,"2501044","5510622","5557342",null,null,null,"4096942",null,null,null,null,"5183388",null,null,null,null,null,null,"4990869","5396905",null,null,"5413584",null,"5062887",null,null,null,null,null,"5062893","5062896","5027636","4336065","5083309","5540427","5315821",null,null,"2380766","3896003","7610016","5540427","8144265",null,"8415247","8234552","3980176",null,"4267287","4941620","4297935","2543792","3151620"],"contigs":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"7","313",null,"1","241",null,null,null,null,null,null,null,null,null,null,null,"1",null,null,null,null,null,"1",null,null,null,null,null,null,null,null,"1",null,null,"4",null,null,"4",null,"1",null,null,null,null,null,null,null,"2",null,null,null,null,null,null,null,null,null,null,"1",null,null,null,null,null,null,null,null,null,null,null,null,"4",null,null,null,"1",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"2",null,null,null,null,"1",null,null,"1","2","1",null,"1",null,null,"2","4","1",null,null,null,"3",null,"6","1",null,null,"2","1","2","1",null,null,"1","1",null,"1","2","4",null,null,null,"2",null,null,null,null,"3",null,null,null,null,null,null,"1","2",null,null,"2",null,"1",null,null,null,null,null,"1","1","1","1","1","2","2",null,null,"1","1","4","2","229",null,"430","1266","2",null,"1","3","1","2","5"],"n50":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"7760773","6820198",null,"6751733","2549298",null,null,null,null,null,null,null,null,null,null,null,"6007045",null,null,null,null,null,"5545508",null,null,null,null,null,null,null,null,"5200376",null,null,"5293767",null,null,"3051613",null,"3740593",null,null,null,null,null,null,null,"3946859",null,null,null,null,null,null,null,null,null,null,"5199651",null,null,null,null,null,null,null,null,null,null,null,null,"7872998",null,null,null,"4775414",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"5552213",null,null,null,null,"5787930",null,null,"5199265","3402537","4277210",null,"6751743",null,null,"5120510","3649097","5447608",null,null,null,"4378656",null,"2406267","4306969",null,null,"2541900","6522017","6246188","2541901",null,null,"4598326","7873323",null,"2501044","3530860","4413590",null,null,null,"4083072",null,null,null,null,"3616450",null,null,null,null,null,null,"4990869","3447650",null,null,"3525625",null,"5062887",null,null,null,null,null,"5062893","5062896","5027636","4336065","5083309","3608784","3398780",null,null,"2380766","3896003","7272722","3608784","7723092",null,"7970327","7910516","3943748",null,"4267287","4722034","4297935","2426149","3030399"],"gc":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"71.98","73.42",null,"72.33","72.84",null,null,null,null,null,null,null,null,null,null,null,"71.01",null,null,null,null,null,"40.56",null,null,null,null,null,null,null,null,"44.32",null,null,"41.06",null,null,"46.78",null,"41.41",null,null,null,null,null,null,null,"38.34",null,null,null,null,null,null,null,null,null,null,"44.32",null,null,null,null,null,null,null,null,null,null,null,null,"72.27",null,null,null,"42.43",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"68.86",null,null,null,null,"61.86",null,null,"44.32","39.99","40.21",null,"72.33",null,null,"44.42","44.17","44.3",null,null,null,"40.03",null,"73","43.51",null,null,"72.72","70.98","71.12","72.88",null,null,"53.47","44.73",null,"72.96","44.16","39.22",null,null,null,"46.71",null,null,null,null,"47.43",null,null,null,null,null,null,"44.98","44.11",null,null,"44.14",null,"44.8",null,null,null,null,null,"44.8","44.8","44.91","40.11","44.97","44.11","44.38",null,null,"71.77","67.93","48.57","44.11","71.63",null,"71.39","71.36","72.7",null,"40.13","41","40.11","73.02","41.7"],"qc_tool":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"checkm1","checkm1",null,"checkm1","checkm1",null,null,null,null,null,null,null,null,null,null,null,"checkm1",null,null,null,null,null,"checkm1",null,null,null,null,null,null,null,null,"checkm1",null,null,"checkm1",null,null,"checkm1",null,"checkm1",null,null,null,null,null,null,null,"checkm1",null,null,null,null,null,null,null,null,null,null,"checkm1",null,null,null,null,null,null,null,null,null,null,null,null,"checkm1",null,null,null,"checkm1",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"checkm1",null,null,null,null,"checkm1",null,null,"checkm1","checkm1","checkm1",null,"checkm1",null,null,"checkm1","checkm1","checkm1",null,null,null,"checkm1",null,"checkm1","checkm1",null,null,"checkm1","checkm1","checkm1","checkm1",null,null,"checkm1","checkm1",null,"checkm1","checkm1","checkm1",null,null,null,"checkm1",null,null,null,null,"checkm1",null,null,null,null,null,null,"checkm1","checkm1",null,null,"checkm1",null,"checkm1",null,null,null,null,null,"checkm1","checkm1","checkm1","checkm1","checkm1","checkm1","checkm1",null,null,"checkm1","checkm1","checkm1","checkm1","checkm1",null,"checkm1","checkm1","checkm1",null,"checkm1","checkm1","checkm1","checkm1","checkm1"],"checkm2_version":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],"gtdb_version":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"r220","r220",null,"r220","r220",null,null,null,null,null,null,null,null,null,null,null,"r220",null,null,null,null,null,"r220",null,null,null,null,null,null,null,null,"r220",null,null,"r220",null,null,"r220",null,"r220",null,null,null,null,null,null,null,"r220",null,null,null,null,null,null,null,null,null,null,"r220",null,null,null,null,null,null,null,null,null,null,null,null,"r220",null,null,null,"r220",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"r220",null,null,null,null,"r220",null,null,"r220","r220","r220",null,"r220",null,null,"r220","r220","r220",null,null,null,"r220",null,"r220","r220",null,null,"r220","r220","r220","r220",null,null,"r220","r220",null,"r220","r220","r220",null,null,null,"r220",null,null,null,null,"r220",null,null,null,null,null,null,"r220","r220",null,null,"r220",null,"r220",null,null,null,null,null,"r220","r220","r220","r220","r220","r220","r220",null,null,"r220","r220","r220","r220","r220",null,"r220","r220","r220",null,"r220","r220","r220","r220","r220"],"file_path":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_22.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_23.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_25.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_26.fasta",null,null,null,null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_40.fasta",null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_7.fasta",null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_65.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_8.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_9.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_77.fasta",null,null,null,"archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_W6J_3_iso86","archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_W6J_3b_iso86",null,"archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_6b_iso87","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_87.fasta",null,null,null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_103.fasta",null,null,null,null,null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_1_ISO-PGPR-S23-121.fasta",null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_10.fasta",null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_186.fasta",null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_11.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_7_ISO-PGPR-S23-202.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_12.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_13.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_2_ISO-PGPR-S23-208.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_14.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_15.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_9_ISO-PGPR-S23-217.fasta",null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_17.fasta","archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_9b_iso229","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_229.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_18.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_236.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_237.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_238.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_239.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_5.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_6.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_8_ISO-PGPR-S23-253.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_21.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_22.fasta",null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_23.fasta",null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_24.fasta",null,null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_25.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_26.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_27.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_7.fasta",null,null,null,null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_29.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_30.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_8.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_32.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_33.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_34.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_35.fasta",null,null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_36.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_9.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_38.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_39.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_372.fasta","archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_15_iso380","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_384.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_385.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/MSGPD8_1_ISO-PGPR-S23-394.fasta",null,"archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_4_ISO-PGPR-S23-413.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_41.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_5_ISO-PGPR-S23-430.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_6_ISO-PGPR-S23-444.fasta","archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_42.fasta"],"genus":["Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudonocardia","Mycolicibacterium","Vibrio","Vibrio","Stutzerimonas","Exiguobacterium","Vibrio","Bacillus","Albirhodobacter","Bacillus","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Pseudoalteromonas","Staphylococcus","Bacillus","Marinomonas","Marinomonas","Streptomyces","Streptomyces","Agarivorans","Nocardiopsis","Micrococcus","Microbulbifer","Microbulbifer","Microbulbifer","Agarivorans","Agarivorans","Agarivorans","Dyadobacter","Dyadobacter","Pseudosulfitobacter","Albirhodobacter","Pseudalkalibacillus","Nocardiopsis","Pseudalkalibacillus","Streptomyces","Cytobacillus","Pseudalkalibacillus","Alkalicoccobacillus","Peribacillus","Cytobacillus","Vibrio","Pseudalkalibacillus","Agarivorans","Marinomonas","Microbulbifer","Pseudalkalibacillus","Alkalihalobacillus","Marinomonas","Marinomonas","Cytobacillus","Cytobacillus","Jeotgalibacillus","Priestia","Exiguobacterium_A","Pseudoalteromonas","Bacillus","Rossellomorea","Enterovibrio","Nocardiopsis","Streptomyces","Streptomyces","Streptomyces","Solibacillus","Solibacillus","Marinomonas","Marinomonas","Pseudoalteromonas","Marinomonas","Marinomonas","Pseudoalteromonas","Marinomonas","Marinomonas","Rossellomorea","Rossellomorea","Marinomonas","Pseudoalteromonas","Marinomonas","Pseudoalteromonas","Paenibacillus","Marinomonas","Pseudalkalibacillus","Alkalihalobacillus","Kitasatospora","Agarivorans","Marinomonas","Marinomonas","Marinomonas","Streptomyces","Marinomonas","Bacillus","Paracoccus","Mesobacillus","Marinomonas","Pseudoalteromonas","Agarivorans","Microbacterium","Isoptericola","Streptomyces","Rhodococcus","Streptomyces","Salinibacterium","Isoptericola","Isoptericola","Micrococcus","Oceanobacillus","Agarivorans","Alkalihalobacillus","Marinomonas","Streptomyces","Dietzia","Exiguobacterium","Marinomonas","Marinomonas","Thioclava","Micrococcus","Micrococcus","Thioclava","Agarivorans","Oceanisphaera","Streptomyces","Sporosarcina","Thioclava","Bacillus","Bacillus","Roseibium","Streptomyces","Streptomyces","Vibrio","Salinibacterium","Micrococcus","Nocardiopsis_D","Streptomyces","Rhodococcus","Micromonospora","Oceanobacillus","Roseibium","Rhodococcus","Rhodococcus","Marinomonas","Pseudoalteromonas","Anaerobacillus_A","Pseudalkalibacillus","Nocardiopsis","Shewanella","Microbulbifer","Paraglaciecola","Vibrio","Marinomonas","Marinobacterium","Enterovibrio","Alkalicoccobacillus","Anaerobacillus_A","Micrococcus","Micrococcus","Rossellomorea","Cytobacillus","Agarivorans","Micrococcus","Nocardiopsis","Nocardiopsis","Micrococcus","Agarivorans","Agarivorans","Thalassospira","Pristimantibacillus","Agarivorans","Micrococcus","Vibrio","Pseudoalteromonas","Microbacterium","Agarivorans","Shewanella","Shewanella","Vibrio","Agarivorans","Agarivorans","Enterovibrio","Enterovibrio","Vibrio","Shewanella","Vibrio","Vibrio","Micrococcus","Metabacillus","Agarivorans","Vibrio","Pseudalkalibacillus","Vibrio","Vibrio","Agarivorans","Agarivorans","Pseudalkalibacillus","Pseudalkalibacillus","Pseudalkalibacillus","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Anaerobacillus_A","Agarivorans","Vibrio","Vibrio","Agarivorans","Agarivorans","Rothia","Brevibacterium","Paenibacillus","Vibrio","Streptomyces",null,"Streptomyces","Streptomyces","Isoptericola","Thalassospira","Anaerobacillus_A","Bacillus_P","Anaerobacillus_A","Micrococcus","Acinetobacter"],"species":["arabiensis","arabiensis","arabiensis","alni","poriferae","alginolyticus","alginolyticus","stutzeri","undae","cortegadensis","licheniformis","confluentis","aerius","distincta","arctica","arctica","distincta","distincta","distincta","arctica","distincta","hominis","safensis","spartinae","algicida","sp001895105","albidoflavus","litoreus","dassonvillei","luteus","hydrolyticus","hydrolyticus","hydrolyticus","albus","litoreus","litoreus","jejuensis","jejuensis","pseudonitzschiae","marinus","hwajinpoensis","terrae","hwajinpoensis","marokkonensis","firmus","hwajinpoensis","murimartini","frigoritolerans","firmus","gallaecicus","hwajinpoensis","albus","spartinae","hydrolyticus","hwajinpoensis","algicola",null,"spartinae","firmus","pseudoceanisediminis","campisalis","megaterium","oxidotolerans","arctica","altitudinis","marisflavi","calviensis","tropica","ambofaciens","ambofaciens","ambofaciens",null,null,"spartinae","spartinae","distincta","spartinae","spartinae","distincta","spartinae","spartinae","arthrocnemi","arthrocnemi",null,"distincta","spartinae","distincta","mobilis","algicida","hwajinpoensis","algicola","cinereorecta","albus","spartinae","spartinae","spartinae",null,"spartinae","haikouensis","marcusii","sp018613315","spartinae","marina","albus","aquimaris","chiayiensis","intermedius","coprophilus","badius","amurskyense","chiayiensis","chiayiensis","yunnanensis","caeni","albus","algicola","spartinae","albogriseolus","maris;Dietzia","marinum","rhizomae","rhizomae","indica","aloeverae","aloeverae","indica","albus","arctica","champavatii","aquimarina","indica","toyonensis","cereus","polysiphoniae","pratensis","prasinus","hispanicus","amurskyense","endophyticus","ansamitocini","champavatii","coprophilus","zingiberis","caeni",null,"coprophilus","coprophilus",null,"sp028401415","hwajinpoensis_B","hwajinpoensis","dassonvillei","aestuarii","hydrolyticus","atlantica_A","lentus","spartinae_A","halophilum","calviensis","murimartini","hwajinpoensis_B","luteus","luteus",null,"oceanisediminis","albus","luteus",null,null,"luteus","litoreus","albus","lohafexi","sp001956295","albus","luteus","splendidus_K","fuliginea","diaminobutyricum","albus","colwelliana",null,"lentus","albus","litoreus","calviensis","norvegicus_A","cyclitrophicus","algidipiscicola","lentus","lentus","aloeverae","idriensis",null,"splendidus_K","hwajinpoensis","splendidus_K","splendidus_K",null,null,"hwajinpoensis","hwajinpoensis","hwajinpoensis","albus",null,null,null,null,"hwajinpoensis_B",null,"splendidus_K","splendidus_I","albus","albus","kristinae","casei","sp001860525","splendidus_K","sp002910825",null,"fimicarius","microflavus",null,"lohafexi","hwajinpoensis_B","idriensis","hwajinpoensis_B","luteus","radioresistens"]}}]}
+</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Sogin Lab Culture Collection</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./isolates.html"> 
+<span class="menu-text">Isolates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./genomes.html" aria-current="page"> 
+<span class="menu-text">Genomes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./assays.html"> 
+<span class="menu-text">Assays</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About the data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Genomes</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>One row per assembly or JGI sample. Local assemblies are Nanopore (Autocycler); quality values are from CheckM v1. JGI rows show where each GEBA IV sample stands.</p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Status</th>
+<th style="text-align: right;">Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_awaiting_16S_confirmation</td>
+<td style="text-align: right;">65</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_failed_sample_QC</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_failed_sequencing</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_in_pipeline</td>
+<td style="text-align: right;">17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_released</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jgi_img</td>
+<td style="text-align: left;">jgi_rescoped_6-10kb</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">local_nanopore</td>
+<td style="text-align: left;">final_assembly</td>
+<td style="text-align: right;">61</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">local_nanopore</td>
+<td style="text-align: left;">vendor_assembly_not_in_paper</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">local_nanopore</td>
+<td style="text-align: left;">vendor_assembly_resequenced</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="15" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 14;"><span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>gen <span class="op">=</span> <span class="fu">transpose</span>(gen_cols)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>viewof src <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>([<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(gen<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">status</span>))]<span class="op">.</span><span class="fu">sort</span>()<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Status"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> [<span class="op">...</span><span class="kw">new</span> <span class="bu">Set</span>(gen<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">status</span>))]})</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>viewof found <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">search</span>(gen<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> src<span class="op">.</span><span class="fu">includes</span>(d<span class="op">.</span><span class="at">status</span>))<span class="op">,</span> {<span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Search genomes…"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">400</span>})</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> x <span class="kw">=&gt;</span> x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> (<span class="op">+</span>x)<span class="op">.</span><span class="fu">toLocaleString</span>()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(found<span class="op">,</span> {</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"isolate_id"</span><span class="op">,</span> <span class="st">"genus"</span><span class="op">,</span> <span class="st">"species"</span><span class="op">,</span> <span class="st">"assembly_id"</span><span class="op">,</span> <span class="st">"source"</span><span class="op">,</span> <span class="st">"status"</span><span class="op">,</span> <span class="st">"completeness"</span><span class="op">,</span> <span class="st">"contamination"</span><span class="op">,</span> <span class="st">"size_bp"</span><span class="op">,</span> <span class="st">"contigs"</span><span class="op">,</span> <span class="st">"n50"</span><span class="op">,</span> <span class="st">"file_path"</span>]<span class="op">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> <span class="st">"Isolate"</span><span class="op">,</span> <span class="dt">genus</span><span class="op">:</span> <span class="st">"Genus"</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> <span class="st">"Species"</span><span class="op">,</span> <span class="dt">assembly_id</span><span class="op">:</span> <span class="st">"Assembly"</span><span class="op">,</span> <span class="dt">source</span><span class="op">:</span> <span class="st">"Source"</span><span class="op">,</span> <span class="dt">status</span><span class="op">:</span> <span class="st">"Status"</span><span class="op">,</span> <span class="dt">completeness</span><span class="op">:</span> <span class="st">"Compl. %"</span><span class="op">,</span> <span class="dt">contamination</span><span class="op">:</span> <span class="st">"Contam. %"</span><span class="op">,</span> <span class="dt">size_bp</span><span class="op">:</span> <span class="st">"Size (bp)"</span><span class="op">,</span> <span class="dt">contigs</span><span class="op">:</span> <span class="st">"Contigs"</span><span class="op">,</span> <span class="dt">n50</span><span class="op">:</span> <span class="st">"N50"</span><span class="op">,</span> <span class="dt">file_path</span><span class="op">:</span> <span class="st">"File on Box"</span>}<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> id <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;a href="isolate.html?id=</span><span class="sc">${</span><span class="pp">encodeURIComponent</span>(id)<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>id<span class="sc">}</span><span class="vs">&lt;/a&gt;`</span><span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>           <span class="dt">genus</span><span class="op">:</span> g <span class="kw">=&gt;</span> g <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>g<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> s <span class="kw">=&gt;</span> s <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>s<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="op">,</span> <span class="dt">size_bp</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">n50</span><span class="op">:</span> num<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>           <span class="dt">status</span><span class="op">:</span> s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="fu">replaceAll</span>(<span class="st">"_"</span><span class="op">,</span> <span class="st">" "</span>)}<span class="op">,</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdlbiA9IHRyYW5zcG9zZShnZW5fY29scylcbnZpZXdvZiBzcmMgPSBJbnB1dHMuY2hlY2tib3goWy4uLm5ldyBTZXQoZ2VuLm1hcChkID0+IGQuc3RhdHVzKSldLnNvcnQoKSwge2xhYmVsOiBcIlN0YXR1c1wiLCB2YWx1ZTogWy4uLm5ldyBTZXQoZ2VuLm1hcChkID0+IGQuc3RhdHVzKSldfSlcbnZpZXdvZiBmb3VuZCA9IElucHV0cy5zZWFyY2goZ2VuLmZpbHRlcihkID0+IHNyYy5pbmNsdWRlcyhkLnN0YXR1cykpLCB7cGxhY2Vob2xkZXI6IFwiU2VhcmNoIGdlbm9tZXPigKZcIiwgd2lkdGg6IDQwMH0pXG5udW0gPSB4ID0+IHggPT0gbnVsbCA/IFwiXCIgOiAoK3gpLnRvTG9jYWxlU3RyaW5nKClcbklucHV0cy50YWJsZShmb3VuZCwge1xuICBjb2x1bW5zOiBbXCJpc29sYXRlX2lkXCIsIFwiZ2VudXNcIiwgXCJzcGVjaWVzXCIsIFwiYXNzZW1ibHlfaWRcIiwgXCJzb3VyY2VcIiwgXCJzdGF0dXNcIiwgXCJjb21wbGV0ZW5lc3NcIiwgXCJjb250YW1pbmF0aW9uXCIsIFwic2l6ZV9icFwiLCBcImNvbnRpZ3NcIiwgXCJuNTBcIiwgXCJmaWxlX3BhdGhcIl0sXG4gIGhlYWRlcjoge2lzb2xhdGVfaWQ6IFwiSXNvbGF0ZVwiLCBnZW51czogXCJHZW51c1wiLCBzcGVjaWVzOiBcIlNwZWNpZXNcIiwgYXNzZW1ibHlfaWQ6IFwiQXNzZW1ibHlcIiwgc291cmNlOiBcIlNvdXJjZVwiLCBzdGF0dXM6IFwiU3RhdHVzXCIsIGNvbXBsZXRlbmVzczogXCJDb21wbC4gJVwiLCBjb250YW1pbmF0aW9uOiBcIkNvbnRhbS4gJVwiLCBzaXplX2JwOiBcIlNpemUgKGJwKVwiLCBjb250aWdzOiBcIkNvbnRpZ3NcIiwgbjUwOiBcIk41MFwiLCBmaWxlX3BhdGg6IFwiRmlsZSBvbiBCb3hcIn0sXG4gIGZvcm1hdDoge2lzb2xhdGVfaWQ6IGlkID0+IGh0bC5odG1sYDxhIGhyZWY9XCJpc29sYXRlLmh0bWw/aWQ9JHtlbmNvZGVVUklDb21wb25lbnQoaWQpfVwiPiR7aWR9PC9hPmAsXG4gICAgICAgICAgIGdlbnVzOiBnID0+IGcgPyBodGwuaHRtbGA8aT4ke2d9PC9pPmAgOiBcIlwiLCBzcGVjaWVzOiBzID0+IHMgPyBodGwuaHRtbGA8aT4ke3N9PC9pPmAgOiBcIlwiLCBzaXplX2JwOiBudW0sIG41MDogbnVtLFxuICAgICAgICAgICBzdGF0dXM6IHMgPT4gcy5yZXBsYWNlQWxsKFwiX1wiLCBcIiBcIil9LFxuICByb3dzOiAyNSwgc2VsZWN0OiBmYWxzZSwgbGF5b3V0OiBcImF1dG9cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc3JjJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZvdW5kJykifV19
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Rough draft for lab review. Built from tidy tables in <code>data/</code>; see About the data.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

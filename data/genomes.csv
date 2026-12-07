@@ -1,0 +1,230 @@
+isolate_id,assembly_id,source,status,completeness,contamination,size_bp,contigs,n50,gc,qc_tool,checkm2_version,gtdb_version,file_path
+042-AIP,Ga0697801,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+050-AIP,Ga0697849,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+053-AIP,Ga0697892,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+087-AIP,Ga0697899,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+094-AIP,Ga0697799,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+200-AIP,Ga0697781,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+202-AIP,Ga0697779,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+204-AIP,Ga0697812,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0002,Ga0697868,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0003,Ga0697857,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0004,Ga0697828,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0007,Ga0697814,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0008,Ga0697794,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0009,Ga0697769,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0010,Ga0697792,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0011,Ga0697897,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0012,Ga0697797,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0013,Ga0697766,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0014,Ga0697893,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0015,Ga0697741,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0016,Ga0697819,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0018,Ga0697879,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0019,Ga0697751,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0020,Ga0697783,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0021,Ga0697839,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0022,iso_22,local_nanopore,final_assembly,99.84,0.18,7762081,7,7760773,71.98,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_22.fasta
+ISO-PGPR-S23_0023,iso_23,local_nanopore,final_assembly,99.89,0,7204954,313,6820198,73.42,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_23.fasta
+ISO-PGPR-S23_0024,Ga0697816,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0025,iso_25,local_nanopore,final_assembly,99.45,0.55,6751733,1,6751733,72.33,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_25.fasta
+ISO-PGPR-S23_0026,iso_26,local_nanopore,final_assembly,98.25,2.06,2650017,241,2549298,72.84,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_26.fasta
+ISO-PGPR-S23_0027,Ga0697774,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0028,Ga0697866,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0029,Ga0697748,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0031,Ga0697862,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0032,Ga0697790,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0033,Ga0697788,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0035,Ga0697830,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0036,Ga0697786,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0037,Ga0697762,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0038,Ga0697860,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0039,Ga0697802,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0040,iso_40,local_nanopore,final_assembly,99.45,0,6007045,1,6007045,71.01,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_40.fasta
+ISO-PGPR-S23_0041,Ga0697855,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0042,Ga0697800,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0043,Ga0697798,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0044,Ga0697745,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0046,Ga0697744,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0049,QJM3NY_7,local_nanopore,final_assembly,98.91,1.39,5545508,1,5545508,40.56,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_7.fasta
+ISO-PGPR-S23_0054,Ga0697784,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0056,Ga0697772,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0057,Ga0697858,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0059,Ga0697743,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0060,Ga0697771,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0062,Ga0697770,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0063,Ga0697854,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0064,Ga0697782,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0065,iso_65,local_nanopore,final_assembly,99.89,2.1,5200376,1,5200376,44.32,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_65.fasta
+ISO-PGPR-S23_0066,Ga0697826,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0067,Ga0697761,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0068,QJM3NY_8,local_nanopore,final_assembly,98.91,2.63,5767092,4,5293767,41.06,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_8.fasta
+ISO-PGPR-S23_0070,Ga0697853,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0073,Ga0697760,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0074,QJM3NY_9,local_nanopore,final_assembly,99.34,0,3152785,4,3051613,46.78,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_9.fasta
+ISO-PGPR-S23_0076,Ga0697856,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0077,iso_77,local_nanopore,final_assembly,99.17,0.21,3740593,1,3740593,41.41,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_77.fasta
+ISO-PGPR-S23_0078,Ga0697780,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0079,Ga0697796,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0083,Ga0697824,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0086,Brache_W6J_3_iso86,local_nanopore,vendor_assembly_not_in_paper,NA,NA,NA,NA,NA,NA,NA,NA,NA,archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_W6J_3_iso86
+ISO-PGPR-S23_0086,Brache_W6J_3b_iso86,local_nanopore,vendor_assembly_resequenced,NA,NA,NA,NA,NA,NA,NA,NA,NA,archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_W6J_3b_iso86
+ISO-PGPR-S23_0086,Ga0697852,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0087,Brache_V2M_6b_iso87,local_nanopore,vendor_assembly_resequenced,NA,NA,NA,NA,NA,NA,NA,NA,NA,archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_6b_iso87
+ISO-PGPR-S23_0087,iso_87,local_nanopore,final_assembly,99.34,0.22,3957637,2,3946859,38.34,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_87.fasta
+ISO-PGPR-S23_0089,Ga0697778,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0090,Ga0697822,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0092,Ga0697820,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0095,Ga0697874,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0096,Ga0697768,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0097,Ga0697742,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0098,Ga0697872,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0100,Ga0697767,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0101,Ga0697759,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0102,Ga0697898,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0103,iso_103,local_nanopore,final_assembly,99.89,2.1,5199651,1,5199651,44.32,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_103.fasta
+ISO-PGPR-S23_0104,Ga0697833,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0105,Ga0697848,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0108,Ga0697837,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0109,Ga0697831,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0110,Ga0697835,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0111,Ga0697804,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0112,Ga0697829,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0116,Ga0697847,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0117,Ga0697896,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0118,Ga0697758,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0119,Ga0697827,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0120,Ga0697890,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0121,63XJN7_1_ISO-PGPR-S23-121,local_nanopore,final_assembly,99.86,0.27,7873175,4,7872998,72.27,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_1_ISO-PGPR-S23-121.fasta
+ISO-PGPR-S23_0122,Ga0697887,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0124,Ga0697757,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0126,Ga0697846,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0127,QJM3NY_10,local_nanopore,final_assembly,99.45,1.13,4775414,1,4775414,42.43,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_10.fasta
+ISO-PGPR-S23_0128,Ga0697795,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0130,Ga0697895,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0132,Ga0697885,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0134,Ga0697793,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0135,Ga0697825,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0136,Ga0697756,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0137,Ga0697845,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0138,Ga0697883,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0139,Ga0697844,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0141,Ga0697843,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0142,Ga0697823,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0143,Ga0697791,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0145,Ga0697891,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0147,Ga0697755,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0148,Ga0697754,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0151,Ga0697881,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0153,Ga0697889,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0154,Ga0697753,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0155,Ga0697789,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0156,Ga0697888,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0157,Ga0697821,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0159,Ga0697740,jgi_img,jgi_rescoped_6-10kb,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0160,Ga0697787,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0160,Ga0697861,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0162,Ga0697886,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0166,Ga0697884,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0167,Ga0697785,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0170,Ga0697765,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0171,Ga0697752,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0173,Ga0697842,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0176,Ga0697817,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0177,Ga0697739,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0178,Ga0697841,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0179,Ga0697870,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0181,Ga0697815,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0182,Ga0697877,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0184,Ga0697875,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0185,Ga0697840,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0186,iso_186,local_nanopore,final_assembly,100,0.27,5588816,2,5552213,68.86,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_186.fasta
+ISO-PGPR-S23_0187,Ga0697882,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0188,Ga0697859,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0193,Ga0697750,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0194,Ga0697818,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0195,QJM3NY_11,local_nanopore,final_assembly,99.26,0.21,5787930,1,5787930,61.86,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_11.fasta
+ISO-PGPR-S23_0196,Ga0697813,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0198,Ga0697749,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0202,63XJN7_7_ISO-PGPR-S23-202,local_nanopore,final_assembly,99.89,2.1,5199265,1,5199265,44.32,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_7_ISO-PGPR-S23-202.fasta
+ISO-PGPR-S23_0204,QJM3NY_12,local_nanopore,final_assembly,99.66,0.42,4176507,2,3402537,39.99,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_12.fasta
+ISO-PGPR-S23_0206,QJM3NY_13,local_nanopore,final_assembly,99.34,0.22,4277210,1,4277210,40.21,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_13.fasta
+ISO-PGPR-S23_0207,Ga0697851,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0208,63XJN7_2_ISO-PGPR-S23-208,local_nanopore,final_assembly,100,0.55,6751743,1,6751743,72.33,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_2_ISO-PGPR-S23-208.fasta
+ISO-PGPR-S23_0212,Ga0697894,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0213,Ga0697764,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0214,QJM3NY_14,local_nanopore,final_assembly,100,0.17,5247533,2,5120510,44.42,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_14.fasta
+ISO-PGPR-S23_0215,QJM3NY_15,local_nanopore,final_assembly,99.6,0.79,5795384,4,3649097,44.17,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_15.fasta
+ISO-PGPR-S23_0217,63XJN7_9_ISO-PGPR-S23-217,local_nanopore,final_assembly,99.89,2.49,5447608,1,5447608,44.3,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_9_ISO-PGPR-S23-217.fasta
+ISO-PGPR-S23_0219,Ga0697811,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0220,Ga0697738,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0227,Ga0697737,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0228,QJM3NY_17,local_nanopore,final_assembly,99.34,1.1,4477628,3,4378656,40.03,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_17.fasta
+ISO-PGPR-S23_0229,Brache_V2M_9b_iso229,local_nanopore,vendor_assembly_resequenced,NA,NA,NA,NA,NA,NA,NA,NA,NA,archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_9b_iso229
+ISO-PGPR-S23_0229,iso_229,local_nanopore,final_assembly,98.7,1.61,2543008,6,2406267,73,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_229.fasta
+ISO-PGPR-S23_0230,QJM3NY_18,local_nanopore,final_assembly,98.85,2.21,4306969,1,4306969,43.51,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_18.fasta
+ISO-PGPR-S23_0231,Ga0697777,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0233,Ga0697776,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0236,iso_236,local_nanopore,final_assembly,98.7,2.52,2646245,2,2541900,72.72,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_236.fasta
+ISO-PGPR-S23_0237,iso_237,local_nanopore,final_assembly,99.45,0.27,6522017,1,6522017,70.98,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_237.fasta
+ISO-PGPR-S23_0238,iso_238,local_nanopore,final_assembly,99.45,0,6257979,2,6246188,71.12,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_238.fasta
+ISO-PGPR-S23_0239,iso_239,local_nanopore,final_assembly,98.7,2.52,2541901,1,2541901,72.88,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_239.fasta
+ISO-PGPR-S23_0240A,Ga0697810,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0241,Ga0697838,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0250,Z349TD_5,local_nanopore,final_assembly,100,0,4598326,1,4598326,53.47,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_5.fasta
+ISO-PGPR-S23_0251,Z349TD_6,local_nanopore,final_assembly,99.62,0.62,7873323,1,7873323,44.73,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_6.fasta
+ISO-PGPR-S23_0252,Ga0697836,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0253,63XJN7_8_ISO-PGPR-S23-253,local_nanopore,final_assembly,98.7,0.23,2501044,1,2501044,72.96,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_8_ISO-PGPR-S23-253.fasta
+ISO-PGPR-S23_0255,QJM3NY_21,local_nanopore,final_assembly,100,0.84,5510622,2,3530860,44.16,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_21.fasta
+ISO-PGPR-S23_0259,QJM3NY_22,local_nanopore,final_assembly,100,0.69,5557342,4,4413590,39.22,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_22.fasta
+ISO-PGPR-S23_0260,Ga0697880,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0262,Ga0697809,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0268,Ga0697775,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0269,QJM3NY_23,local_nanopore,final_assembly,98.91,0.39,4096942,2,4083072,46.71,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_23.fasta
+ISO-PGPR-S23_0270,Ga0697873,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0271,Ga0697834,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0274,Ga0697808,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0275,Ga0697850,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0278,QJM3NY_24,local_nanopore,final_assembly,99.82,0,5183388,3,3616450,47.43,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_24.fasta
+ISO-PGPR-S23_0282,Ga0697807,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0283,Ga0697806,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0284,Ga0697864,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0285,Ga0697832,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0288,Ga0697871,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0289,Ga0697805,jgi_img,jgi_failed_sequencing,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0290,QJM3NY_25,local_nanopore,final_assembly,100,0.99,4990869,1,4990869,44.98,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_25.fasta
+ISO-PGPR-S23_0294,QJM3NY_26,local_nanopore,final_assembly,100,0.71,5396905,2,3447650,44.11,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_26.fasta
+ISO-PGPR-S23_0296,Ga0697878,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0298,Ga0697869,jgi_img,jgi_in_pipeline,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0298,QJM3NY_27,local_nanopore,final_assembly,99.87,0.77,5413584,2,3525625,44.14,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_27.fasta
+ISO-PGPR-S23_0299,Ga0697773,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0299,Z349TD_7,local_nanopore,final_assembly,100,1.17,5062887,1,5062887,44.8,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_7.fasta
+ISO-PGPR-S23_0300,Ga0697867,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0301,Ga0697747,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0304,Ga0697865,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0308,Ga0697746,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0309,Ga0697876,jgi_img,jgi_released,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0309,QJM3NY_29,local_nanopore,final_assembly,100,1.17,5062893,1,5062893,44.8,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_29.fasta
+ISO-PGPR-S23_0311,QJM3NY_30,local_nanopore,final_assembly,100,1.17,5062896,1,5062896,44.8,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_30.fasta
+ISO-PGPR-S23_0317,Z349TD_8,local_nanopore,final_assembly,100,0.99,5027636,1,5027636,44.91,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_8.fasta
+ISO-PGPR-S23_0322,QJM3NY_32,local_nanopore,final_assembly,99.34,0.22,4336065,1,4336065,40.11,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_32.fasta
+ISO-PGPR-S23_0324,QJM3NY_33,local_nanopore,final_assembly,100,0.99,5083309,1,5083309,44.97,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_33.fasta
+ISO-PGPR-S23_0325,QJM3NY_34,local_nanopore,final_assembly,99.85,0.38,5540427,2,3608784,44.11,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_34.fasta
+ISO-PGPR-S23_0327,QJM3NY_35,local_nanopore,final_assembly,99.87,1.24,5315821,2,3398780,44.38,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_35.fasta
+ISO-PGPR-S23_0329,Ga0697763,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0329,Ga0697803,jgi_img,jgi_failed_sample_QC,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0352,QJM3NY_36,local_nanopore,final_assembly,98.34,0,2380766,1,2380766,71.77,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_36.fasta
+ISO-PGPR-S23_0361,Z349TD_9,local_nanopore,final_assembly,99.71,0.58,3896003,1,3896003,67.93,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/Z349TD_9.fasta
+ISO-PGPR-S23_0362,QJM3NY_38,local_nanopore,final_assembly,99.85,0.93,7610016,4,7272722,48.57,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_38.fasta
+ISO-PGPR-S23_0364,QJM3NY_39,local_nanopore,final_assembly,99.85,0.38,5540427,2,3608784,44.11,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_39.fasta
+ISO-PGPR-S23_0372,iso_372,local_nanopore,final_assembly,99.36,0,8144265,229,7723092,71.63,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_372.fasta
+ISO-PGPR-S23_0380,Brache_V2M_15_iso380,local_nanopore,vendor_assembly_not_in_paper,NA,NA,NA,NA,NA,NA,NA,NA,NA,archive/raw_data/Whole_Genome/Plasmidasaurus_Assemblies_Good/Brache_V2M_15_iso380
+ISO-PGPR-S23_0384,iso_384,local_nanopore,final_assembly,99.84,0.12,8415247,430,7970327,71.39,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_384.fasta
+ISO-PGPR-S23_0385,iso_385,local_nanopore,final_assembly,99.84,0.45,8234552,1266,7910516,71.36,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/iso_385.fasta
+ISO-PGPR-S23_0394,MSGPD8_1_ISO-PGPR-S23-394,local_nanopore,final_assembly,100,0.58,3980176,2,3943748,72.7,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/MSGPD8_1_ISO-PGPR-S23-394.fasta
+ISO-PGPR-S23_0406,Ga0697863,jgi_img,jgi_awaiting_16S_confirmation,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+ISO-PGPR-S23_0413,63XJN7_4_ISO-PGPR-S23-413,local_nanopore,final_assembly,99.34,0.22,4267287,1,4267287,40.13,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_4_ISO-PGPR-S23-413.fasta
+ISO-PGPR-S23_0420,QJM3NY_41,local_nanopore,final_assembly,99.56,2.93,4941620,3,4722034,41,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_41.fasta
+ISO-PGPR-S23_0430,63XJN7_5_ISO-PGPR-S23-430,local_nanopore,final_assembly,99.34,2.21,4297935,1,4297935,40.11,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_5_ISO-PGPR-S23-430.fasta
+ISO-PGPR-S23_0444,63XJN7_6_ISO-PGPR-S23-444,local_nanopore,final_assembly,98.7,0.23,2543792,2,2426149,73.02,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/63XJN7_6_ISO-PGPR-S23-444.fasta
+ISO-PGPR-S23_0453,QJM3NY_42,local_nanopore,final_assembly,100,0,3151620,5,3030399,41.7,checkm1,NA,r220,archive/processed_data/Diane Brache/HPC_ARCHIVE/ZM-isolate-assemblies/fastas/QJM3NY_42.fasta

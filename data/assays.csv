@@ -1,0 +1,578 @@
+isolate_id,assay,result,value,unit,medium,replicate,date,tested_by
+ISO-PGPR-S23_0019,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0019,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0019,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0019,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0019,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0019,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0019,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0022,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0022,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0022,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0022,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0022,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0022,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0023,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0023,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0023,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0023,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0023,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0023,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0025,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0025,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0025,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0025,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0025,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0025,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0025,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0026,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0026,motility,NA,E,code as recorded,NA,NA,NA,NA
+ISO-PGPR-S23_0026,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0026,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0026,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0026,phosphate_solubilisation_strength,NA,Y,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0026,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0026,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0029,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0029,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0029,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0035,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0035,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0035,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0035,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0035,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0035,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0037,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0037,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0037,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0037,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0037,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0038,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0038,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0038,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0038,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0038,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0038,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0039,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0039,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0039,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0039,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0039,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0040,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0040,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0040,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0040,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0040,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0043,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0043,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0043,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0043,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0049,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0049,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0049,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0049,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0049,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0049,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0049,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0051,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0051,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0051,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0065,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0065,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0065,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0065,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0065,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0065,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0068,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0068,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0068,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0068,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0068,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0070,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0070,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0070,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0070,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0071,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0071,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0071,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0071,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0074,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0074,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0074,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0074,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0077,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0077,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0077,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0077,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0077,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0077,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0077,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0079,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0079,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0079,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0079,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0079,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0086,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0086,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0086,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0086,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0086,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0087,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0087,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0087,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0087,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0087,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0088,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0088,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0088,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0088,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0088,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0088,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0091,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0091,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0091,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0091,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0091,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0097,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0097,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0097,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0097,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0097,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0097,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0103,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0103,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0103,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0103,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0109,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0109,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0109,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0109,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0115,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0115,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0115,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0115,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0115,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0115,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0117,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0117,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0117,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0117,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0117,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0117,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0117,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0127,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0127,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0127,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0127,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0127,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0130,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0130,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0130,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0130,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0130,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0130,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0161,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0161,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0161,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0161,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0161,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0161,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0161,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0186,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0186,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0186,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0186,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0186,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0186,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0195,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0195,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0195,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0195,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0195,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0202,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0202,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0202,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0202,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0202,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0204,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0204,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0204,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0204,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0204,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0206,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0206,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0206,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0206,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0206,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0206,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0208,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0208,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0208,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0208,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0208,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0208,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0208,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0212,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0212,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0212,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0212,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0212,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0213,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0213,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0213,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0213,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0213,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0214,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0214,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0214,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0214,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0214,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0214,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0215,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0215,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0215,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0215,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0215,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0216,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0216,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0216,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0217,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0217,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0217,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0217,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0217,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0217,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0217,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0219,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0219,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0219,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0219,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0219,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0219,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0220,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0220,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0220,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0220,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0220,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0225,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0225,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0225,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0225,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0225,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0225,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0226,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0226,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0226,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0226,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0226,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0228,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0228,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0228,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0228,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0228,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0229,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0229,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0229,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0229,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0229,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0229,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0230,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0230,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0230,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0230,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0230,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0230,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0231,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0231,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0231,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0231,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0231,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0233,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0233,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0236,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0236,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0236,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0236,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0236,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0237,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0237,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0237,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0237,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0237,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0237,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0238,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0238,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0238,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0238,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0238,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0239,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0239,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0239,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0239,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0239,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0243,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0243,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0250,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0250,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0250,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0250,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0250,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0250,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0251,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0251,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0251,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0251,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0251,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0251,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0251,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0253,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0253,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0253,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0253,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0253,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0255,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0255,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0255,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0255,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0255,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0255,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0259,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0259,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0259,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0259,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0259,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0259,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0266,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0266,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0268,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0268,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0268,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0268,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0268,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0268,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0269,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0269,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0269,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0269,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0271,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0271,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0271,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0271,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0271,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0271,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0274,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0274,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0274,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0274,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0274,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0274,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0278,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0278,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0278,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0278,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0278,phosphate_solubilisation_strength,NA,N,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0278,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0282,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0282,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0282,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0282,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0282,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0282,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0290,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0290,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0290,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0290,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0290,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0290,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0292,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0292,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0292,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0292,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0292,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0294,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0294,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0294,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0294,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0298,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0298,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0298,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0298,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0298,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0299,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0299,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0299,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0299,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0299,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0299,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0309,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0309,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0309,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0309,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0309,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0309,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0310,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0310,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0310,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0310,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0310,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0310,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0311,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0311,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0311,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0311,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0311,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0311,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0317,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0317,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0317,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0317,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0317,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0317,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0322,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0322,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0322,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0322,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0322,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0324,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0324,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0324,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0324,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0324,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0324,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0325,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0325,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0325,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0325,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0325,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0325,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0327,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0327,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0327,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0327,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0327,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0327,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0344,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0344,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0344,sulfur_oxidation_growth,FALSE,N,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0352,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0352,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0352,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0352,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0352,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0352,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0352,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0359,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0359,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0359,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0359,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0359,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0361,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0361,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0361,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0361,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0361,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0361,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0361,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0362,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0362,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0362,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0362,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0362,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0362,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0363,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0363,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0363,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0363,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0364,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0364,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0364,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0364,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0364,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0367,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0367,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0367,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0367,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0367,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0372,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0372,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0372,nitrogen_fixation_medium_ph_change,NA,B,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0372,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0372,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0372,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0372,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0380,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0380,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0380,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0380,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0380,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0380,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0380,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0381,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0381,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0381,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0381,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0381,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0381,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0383,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0383,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0383,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0383,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0383,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0384,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0384,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0384,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0384,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0384,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0384,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0384,sulfur_oxidation_ph_change,TRUE,A,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0385,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0385,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0385,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0385,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0385,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0385,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0388,iaa_production,TRUE,P,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0388,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0388,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0388,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0388,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0388,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0390,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0390,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0390,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0390,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0390,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0394,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0394,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0394,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0394,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0394,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0394,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0413,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0413,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0413,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0413,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0413,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0420,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0420,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0420,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0420,phosphate_solubilisation,NA,M,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0420,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0420,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0430,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0430,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0430,phosphate_solubilisation,FALSE,N,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0430,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0430,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0444,iaa_production,FALSE,N,code P/N,NA,NA,NA,NA
+ISO-PGPR-S23_0444,nitrogen_fixation_growth,FALSE,N,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0444,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0444,phosphate_solubilisation_strength,NA,W,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0444,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0444,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA
+ISO-PGPR-S23_0453,nitrogen_fixation_growth,TRUE,Y,code Y/N,NA,NA,NA,NA
+ISO-PGPR-S23_0453,nitrogen_fixation_medium_ph_change,NA,A,code A=acidic B=basic,NA,NA,NA,NA
+ISO-PGPR-S23_0453,phosphate_solubilisation,TRUE,Y,code Y/M=maybe/N,NA,NA,NA,NA
+ISO-PGPR-S23_0453,phosphate_solubilisation_strength,NA,E,code E=excellent W=weak,NA,NA,NA,NA
+ISO-PGPR-S23_0453,sulfur_oxidation_growth,TRUE,G,code G=growth N=no growth,NA,NA,NA,NA
+ISO-PGPR-S23_0453,sulfur_oxidation_ph_change,FALSE,O,code A=acidic O=no pH change,NA,NA,NA,NA

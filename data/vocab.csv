@@ -1,0 +1,13 @@
+vocabulary,value,label,notes
+compartment,ZR,Zostera marina rhizosphere,NA
+compartment,ZP,Zostera marina rhizoplane,NA
+compartment,ZE,Zostera marina root endosphere,NA
+genome_source,local_nanopore,"Plasmidsaurus Nanopore, assembled in the lab",NA
+genome_source,jgi_img,"JGI GEBA IV PacBio, released on IMG",NA
+genome_source,local_nanopore_and_jgi_img,Both of the above,NA
+project_number,Prj006_Zm_DMBS,Zostera marina root isolate collection (D. Brache-Smith),NA
+project_number,PrjTBD_Aip_SM,"Exaiptasia diaphana isolates (S. MacVittie), Sogin lab culture collection",PLACEHOLDER: real project number to be confirmed with Sophia
+taxonomy_source,gtdbtk_r220,"GTDB-Tk v2.4.0, reference data r220, on the local assembly",NA
+taxonomy_source,16S_blast_ncbi,Best NCBI BLAST hit of the Sanger 16S sequence,NA
+taxonomy_source,16S_master_list,Genus/species typed in the master list from an earlier 16S lookup,NA
+taxonomy_source,jgi_submission,Name the genome was submitted to JGI under,NA
