@@ -30,7 +30,7 @@ label = (voc, v) => (vocab.find(x => x.vocabulary === voc && x.value === v) ?? {
   const name = d.genus ? htl.html`<i>${d.genus}${d.species ? " " + d.species : " sp."}</i>` : "genus not assigned";
   const rows = [
     ["Taxonomy source", d.taxonomy_source ? label("taxonomy_source", d.taxonomy_source) : null],
-    ["GTDB lineage", d.taxonomy_gtdb],
+    ["Lineage", d.lineage ? `${d.lineage} (${label("lineage_source", d.lineage_source)})` : null],
     ["Host", d.host ? htl.html`<i>${d.host}</i>` : null],
     ["Compartment", d.compartment ? `${d.compartment} (${label("compartment", d.compartment)})` : null],
     ["Site", d.site],

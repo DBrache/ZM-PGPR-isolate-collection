@@ -88,7 +88,9 @@ vocab <- tribble(
   "taxonomy_source", "gtdbtk_r220", "GTDB-Tk v2.4.0, reference data r220, on the local assembly", NA,
   "taxonomy_source", "16S_blast_ncbi", "Best NCBI BLAST hit of the Sanger 16S sequence", NA,
   "taxonomy_source", "16S_master_list", "Genus/species typed in the master list from an earlier 16S lookup", NA,
-  "taxonomy_source", "jgi_submission", "Name the genome was submitted to JGI under", NA
+  "taxonomy_source", "jgi_submission", "Name the genome was submitted to JGI under", NA,
+  "lineage_source", "gtdbtk_r220", "GTDB lineage of the isolate's own genome", NA,
+  "lineage_source", "ncbi_taxonomy_by_genus", "NCBI Taxonomy lineage of the assigned genus (higher ranks looked up, not measured)", NA
 )
 
 # ---- isolates.csv ----------------------------------------------------------------------------
@@ -115,6 +117,17 @@ tax_jgi <- jgi |> filter(!is.na(isolate_id)) |> distinct(isolate_id, .keep_all =
 taxonomy <- bind_rows(select(tax_gtdb, isolate_id, genus, species, taxonomy_source), tax_ncbi, tax_master, tax_jgi) |>
   filter(!is.na(genus)) |> distinct(isolate_id, .keep_all = TRUE)
 
+# Full lineage: the genome's own GTDB lineage where there is one; otherwise the NCBI Taxonomy lineage of the
+# assigned genus (data-raw/ncbi_taxonomy/genus_lineage.csv, written by cleanup/fetch_ncbi_lineage.R).
+ncbi_lin <- rc(file.path(raw, "ncbi_taxonomy/genus_lineage.csv")) |> filter(n_matches == "1")
+lineage <- taxonomy |> left_join(select(tax_gtdb, isolate_id, taxonomy_gtdb), by = "isolate_id") |>
+  left_join(select(ncbi_lin, genus, domain, phylum, class, order, family), by = "genus") |>
+  transmute(isolate_id,
+    lineage = case_when(
+      !is.na(taxonomy_gtdb) ~ str_replace_all(str_remove_all(taxonomy_gtdb, "[dpcofgs]__"), ";", "; "),
+      !is.na(phylum) ~ paste(domain, phylum, class, order, family, genus, paste(genus, coalesce(species, "sp.")), sep = "; ")),
+    lineage_source = case_when(!is.na(taxonomy_gtdb) ~ "gtdbtk_r220", !is.na(phylum) ~ "ncbi_taxonomy_by_genus"))
+
 local_genome_ids <- summ$proposed_isolate_id[summ$in_wgs_raw %in% "TRUE" | summ$in_61_genome_set %in% "TRUE"]
 jgi_released <- jgi |> filter(status == "released", !is.na(isolate_id)) |> distinct(isolate_id, .keep_all = TRUE)
 
@@ -123,6 +136,7 @@ isolates <- tibble(isolate_id = all_ids) |>
   left_join(select(meta, isolate_id, origin_plate, media_type, media_start, notes_raw, on_glycerol), by = "isolate_id") |>
   left_join(taxonomy, by = "isolate_id") |>
   left_join(select(tax_gtdb, isolate_id, taxonomy_gtdb), by = "isolate_id") |>
+  left_join(lineage, by = "isolate_id") |>
   left_join(comp, by = "isolate_id") |>
   left_join(ft, by = "isolate_id") |>
   left_join(select(jgi_released, isolate_id, img_taxon_oid, gold_id), by = "isolate_id") |>
@@ -156,7 +170,7 @@ isolates <- tibble(isolate_id = all_ids) |>
       if_else(aip, " [anemone isolate from the wider Sogin lab collection; not part of the seagrass root collection]", "")),
       "\\|", "/"))
   ) |>
-  select(isolate_id, project_number, legacy_ids, strain_name, genus, species, taxonomy_source, taxonomy_gtdb, host,
+  select(isolate_id, project_number, legacy_ids, strain_name, genus, species, taxonomy_source, taxonomy_gtdb, lineage, lineage_source, host,
          host_line, compartment, site, sample_id, date_isolated, isolation_medium, isolation_conditions, isolated_by,
          freezer_location, has_16S, has_genome, genome_source, ncbi_biosample, ncbi_assembly, img_taxon_oid,
          img_genome_id, notes) |>
@@ -276,7 +290,7 @@ iwalk(tables, function(d, nm) {
   chr <- d |> select(where(is.character))
   check(!any(map_lgl(chr, ~ any(!is.na(.x) & str_squish(.x) == ""))), paste0(nm, ": blank cells (use NA)"))
   check(!any(map_lgl(chr, ~ any(.x %in% c("Y", "N", "y", "n", "yes", "no")))) || nm == "assays", paste0(nm, ": Y/N values (use TRUE/FALSE)"))
-  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "notes", "evidence", "label", "file_path")))
+  not_list <- chr |> select(-any_of(c(list_cols, "taxonomy_gtdb", "lineage", "notes", "evidence", "label", "file_path")))
   check(!any(map_lgl(not_list, ~ any(str_detect(.x, "\\|"), na.rm = TRUE))), paste0(nm, ": pipe character outside a list column"))
 })
 check(!anyDuplicated(isolates$isolate_id), "isolates: isolate_id not unique")
@@ -289,6 +303,8 @@ check(in_vocab(isolates$compartment, "compartment"), "isolates: compartment not 
 check(in_vocab(isolates$genome_source, "genome_source"), "isolates: genome_source not in vocab.csv")
 check(in_vocab(isolates$project_number, "project_number"), "isolates: project_number not in vocab.csv")
 check(in_vocab(isolates$taxonomy_source, "taxonomy_source"), "isolates: taxonomy_source not in vocab.csv")
+check(in_vocab(isolates$lineage_source, "lineage_source"), "isolates: lineage_source not in vocab.csv")
+check(all(is.na(isolates$lineage) == is.na(isolates$lineage_source)), "isolates: lineage without lineage_source (or the reverse)")
 check(in_vocab(genomes$source, "genome_source"), "genomes: source not in vocab.csv")
 check(all(is.na(isolates$taxonomy_source) == is.na(isolates$genus)), "isolates: genus without taxonomy_source (or the reverse)")
 check(all(isolates$has_genome == !is.na(isolates$genome_source)), "isolates: has_genome and genome_source disagree")
@@ -322,7 +338,7 @@ cat(sprintf("isolates.csv      %d rows (%d %s, %d %s)\n", nrow(isolates), sum(is
 cat(sprintf("  has_16S %d | has_genome %d | compartment known %d | genus known %d | freezer_location known %d\n",
             sum(isolates$has_16S), sum(isolates$has_genome), sum(!is.na(isolates$compartment)), sum(!is.na(isolates$genus)),
             sum(!is.na(isolates$freezer_location))))
-print(count(isolates, genome_source)); print(count(isolates, taxonomy_source)); print(count(isolates, compartment))
+print(count(isolates, genome_source)); print(count(isolates, taxonomy_source)); print(count(isolates, lineage_source)); print(count(isolates, compartment))
 cat(sprintf("genomes.csv       %d rows\n", nrow(genomes))); print(count(genomes, source, status))
 cat(sprintf("assays.csv        %d rows, %d isolates\n", nrow(assays), n_distinct(assays$isolate_id)))
 cat(sprintf("annotations       %d rows, %d isolates\n", nrow(annotations), n_distinct(annotations$isolate_id))); print(count(annotations, tool))

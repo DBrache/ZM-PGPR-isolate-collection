@@ -33,6 +33,8 @@ What each source is and where it sits on Box: `cleanup/source_inventory.md`.
 | 2026-12-06 | `Brache-Smith sample names and IDs.xlsx` (JGI sample list from Danielle, added by Diane) copied to `data-raw/processed_data/GEBA_IV/`. Compared with `JGI_sample_manifest.csv`: same 163 samples, same GOLD IDs, same 55 IMG taxon IDs. Nothing new, so the build still reads the manifest. |
 | 2026-12-06 | Rough Quarto site written at Diane's request for lab review. Pages read only `data/`. Rendered locally; not checked in a browser and not published. |
 | 2026-12-06 | PGPT-finder parser added. Source: `PGPfinder_out/tables/gene_counts_sum_with_pathways.txt` (4,657 PGPT entries by 61 genomes). 91,316 rows with a count above zero go into `annotations.parquet` as tool `pgpt_finder`; `feature` is the PGPT ID, `value` the hit count, `evidence` the ontology path (levels 2 to 5). Pipe characters in PGPT names are written as `/`. All 61 sample names resolve to one isolate each. Tool version is not recorded in the output. |
+| 2026-12-06 | Committed and pushed to `DBrache/ZM-PGPR-isolate-collection` (public). Site published to GitHub Pages from the `gh-pages` branch: https://dbrache.github.io/ZM-PGPR-isolate-collection/ |
+| 2026-12-06 | Full lineages added (`lineage`, `lineage_source`) and shown on the Isolates, Genomes and isolate pages. |
 
 ## ID decisions
 
@@ -59,6 +61,7 @@ Full wording in `cleanup/id_decisions.md`.
 | `isolates.csv` gains `host_line` | Diane, 2026-12-05: the anemone host line is still to be obtained. All `NA` for now. |
 | `genomes.csv` gains `status` | Separates final assemblies, vendor-only assemblies, and each JGI state (released, awaiting 16S confirmation, failed...). |
 | `genomes.csv` gains `qc_tool` | Completeness and contamination on hand are from CheckM v1, not CheckM2. `checkm2_version` is `NA` until CheckM2 is run. |
+| `isolates.csv` gains `lineage`, `lineage_source` | Diane, 2026-12-06: full taxonomic strings on the Isolates and Genomes pages. |
 | `papers.csv` gains `journal` | Two papers in two journals. |
 | `vocab.csv` also covers `project_number` and `taxonomy_source` | Both are validated like `compartment` and `genome_source`. |
 
@@ -85,6 +88,7 @@ Full wording in `cleanup/id_decisions.md`.
 | `strain_name` | `NA`. No strain designations have been assigned. |
 | `genus`, `species`, `taxonomy_source` | First available of: GTDB-Tk call on the local assembly (`gtdbtk_r220`); NCBI BLAST hit in `NCBI_ID_FASTA_PGPR_collection.csv` (`16S_blast_ncbi`); master list genus column (`16S_master_list`); JGI project name (`jgi_submission`). `species` is `NA` when the name is only "sp." or GTDB gives no species. |
 | `taxonomy_gtdb` | Full GTDB-Tk lineage, 61 local assemblies only. |
+| `lineage`, `lineage_source` | Domain to species, `; ` separated. `gtdbtk_r220`: the genome's own GTDB lineage with rank prefixes removed (61 isolates). `ncbi_taxonomy_by_genus`: the NCBI Taxonomy lineage of the assigned genus, fetched from the NCBI Datasets API by `cleanup/fetch_ncbi_lineage.R` into `data-raw/ncbi_taxonomy/genus_lineage.csv` (2026-12-06). **Assumption:** ranks above genus are looked up from the genus name, not measured, and NCBI and GTDB names can differ for the same group. `NA` when there is no genus or NCBI has no single bacterial genus of that name. |
 | `host` | *Zostera marina*; *Exaiptasia diaphana* for `-AIP` (Diane, 2026-12-05). |
 | `compartment` | `isolate_compartment.csv` (decision 6). Values other than ZR/ZP/ZE in that file (four stray numbers) become `NA`. |
 | `site` | Master list `Metadata` sheet: Bodega Bay, about 38.333446, -123.058785. `NA` for anemone isolates. |

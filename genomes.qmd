@@ -2,11 +2,11 @@
 title: "Genomes"
 ---
 
-One row per assembly or JGI sample. Local assemblies are Nanopore (Autocycler); quality values are from CheckM v1. JGI rows show where each GEBA IV sample stands.
+One row per assembly or JGI sample. Local assemblies are Nanopore (Autocycler); quality values are from CheckM v1. JGI rows show where each GEBA IV sample stands. Lineage is the GTDB lineage for local assemblies; for JGI samples it is the NCBI Taxonomy lineage of the genus assigned from 16S.
 
 ```{r}
 source("R/site_data.R")
-g <- genomes |> left_join(select(isolates, isolate_id, genus, species), by = "isolate_id")
+g <- genomes |> left_join(select(isolates, isolate_id, genus, species, lineage, lineage_source), by = "isolate_id")
 ojs_define(gen_cols = g)
 knitr::kable(count(genomes, Source = source, Status = status, name = "Records"))
 ```
@@ -17,8 +17,8 @@ viewof src = Inputs.checkbox([...new Set(gen.map(d => d.status))].sort(), {label
 viewof found = Inputs.search(gen.filter(d => src.includes(d.status)), {placeholder: "Search genomes…", width: 400})
 num = x => x == null ? "" : (+x).toLocaleString()
 Inputs.table(found, {
-  columns: ["isolate_id", "genus", "species", "assembly_id", "source", "status", "completeness", "contamination", "size_bp", "contigs", "n50", "file_path"],
-  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", assembly_id: "Assembly", source: "Source", status: "Status", completeness: "Compl. %", contamination: "Contam. %", size_bp: "Size (bp)", contigs: "Contigs", n50: "N50", file_path: "File on Box"},
+  columns: ["isolate_id", "genus", "species", "lineage", "assembly_id", "source", "status", "completeness", "contamination", "size_bp", "contigs", "n50", "file_path"],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", lineage: "Lineage", assembly_id: "Assembly", source: "Source", status: "Status", completeness: "Compl. %", contamination: "Contam. %", size_bp: "Size (bp)", contigs: "Contigs", n50: "N50", file_path: "File on Box"},
   format: {isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}">${id}</a>`,
            genus: g => g ? htl.html`<i>${g}</i>` : "", species: s => s ? htl.html`<i>${s}</i>` : "", size_bp: num, n50: num,
            status: s => s.replaceAll("_", " ")},

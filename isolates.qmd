@@ -9,7 +9,7 @@ source("R/site_data.R")
 tbl <- isolates |>
   mutate(in_paper = isolate_id %in% unlist(str_split(papers$isolate_ids, "\\|")),
          has_assays = isolate_id %in% assays$isolate_id) |>
-  select(isolate_id, genus, species, taxonomy_source, compartment, host, has_16S, has_genome, genome_source,
+  select(isolate_id, genus, species, lineage, lineage_source, taxonomy_source, compartment, host, has_16S, has_genome, genome_source,
          has_assays, in_paper, freezer_location, project_number, legacy_ids, notes)
 ojs_define(iso_cols = tbl)
 ```
@@ -38,8 +38,8 @@ md`**${found.length}** of ${iso.length} isolates`
 ```{ojs}
 yn = x => x ? "yes" : ""
 Inputs.table(found, {
-  columns: ["isolate_id", "genus", "species", "compartment", "host", "has_16S", "has_genome", "genome_source", "has_assays", "in_paper", "freezer_location", "legacy_ids"],
-  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", compartment: "Compartment", host: "Host", has_16S: "16S", has_genome: "Genome",
+  columns: ["isolate_id", "genus", "species", "lineage", "compartment", "host", "has_16S", "has_genome", "genome_source", "has_assays", "in_paper", "freezer_location", "legacy_ids"],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", lineage: "Lineage", compartment: "Compartment", host: "Host", has_16S: "16S", has_genome: "Genome",
            genome_source: "Genome source", has_assays: "Assays", in_paper: "In a paper", freezer_location: "Freezer (shelf-rack-column-row)", legacy_ids: "Other names"},
   format: {
     isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}">${id}</a>`,
@@ -51,4 +51,4 @@ Inputs.table(found, {
 })
 ```
 
-Compartments: ZR = rhizosphere, ZP = rhizoplane, ZE = endosphere. Freezer positions are from the UC Merced freezer log.
+Lineage is the GTDB lineage of the genome where the isolate has a local assembly; otherwise it is the NCBI Taxonomy lineage of the genus assigned from 16S. Compartments: ZR = rhizosphere, ZP = rhizoplane, ZE = endosphere. Freezer positions are from the UC Merced freezer log.

@@ -10,7 +10,9 @@ On 2026-12-06 Diane asked for a rough dashboard to share with the lab. A first Q
 (`_quarto.yml`, `index/isolates/isolate/genomes/assays/about.qmd`, shared loader `R/site_data.R`).
 Isolate detail is one page driven by `?id=`, not one page per isolate. Quarto is installed without
 admin rights at `~/opt/quarto-1.11.9/bin/quarto` (not on PATH). Render: `quarto render`.
-Not yet published; publishing needs Diane's go-ahead. Deferred until after the build: cleanup step 4
+Published 2026-12-06 (public, with Diane's approval): repo `git@github.com:DBrache/ZM-PGPR-isolate-collection.git`,
+site https://dbrache.github.io/ZM-PGPR-isolate-collection/ served from the `gh-pages` branch. After the
+first publish, update with `quarto publish gh-pages --no-prompt --no-browser`. Ask Diane before each publish. Deferred until after the build: cleanup step 4
 (NCBI/JGI accessions), PGPT-finder parser, isolate 371/372, Sophia's project number, anemone host line.
 
 Keep `TRACEABILITY.md` current: every new source, decision, assumption or schema change goes there.
@@ -58,7 +60,7 @@ layout: inputs are copied into the repo so it does not depend on lab Box access.
 
 ## isolates.csv columns
 
-isolate_id, project_number, legacy_ids, strain_name, genus, species, taxonomy_source, taxonomy_gtdb,
+isolate_id, project_number, legacy_ids, strain_name, genus, species, taxonomy_source, taxonomy_gtdb, lineage, lineage_source,
 host, host_line, compartment, site, sample_id, date_isolated, isolation_medium, isolation_conditions,
 isolated_by, freezer_location, has_16S, has_genome, genome_source, ncbi_biosample,
 ncbi_assembly, img_taxon_oid, img_genome_id, notes
