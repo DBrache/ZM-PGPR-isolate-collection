@@ -153,7 +153,7 @@ ul.task-list li input[type="checkbox"] {
 <section id="where-this-comes-from" class="level2">
 <h2 class="anchored" data-anchor-id="where-this-comes-from">Where this comes from</h2>
 <p>Every page is generated from six tables (<code>isolates</code>, <code>genomes</code>, <code>assays</code>, <code>annotations</code>, <code>papers</code>, <code>vocab</code>), which are built by script from the archived project folder on Box (<code>Sogin Lab/data_repository/Prj006_Zm_DMBS/archive/</code>; see the <code>README.md</code> there). Nothing on the site is typed by hand.</p>
-<p>Download the tables: <a href="data/isolates.csv">isolates.csv</a> · <a href="data/genomes.csv">genomes.csv</a> · <a href="data/assays.csv">assays.csv</a> · <a href="data/papers.csv">papers.csv</a> · <a href="data/vocab.csv">vocab.csv</a></p>
+<p>Download the tables: <a href="data/isolates.csv">isolates.csv</a> · <a href="data/genomes.csv">genomes.csv</a> · <a href="data/assays.csv">assays.csv</a> · <a href="data/papers.csv">papers.csv</a> · <a href="data/vocab.csv">vocab.csv</a> · <a href="data/reports.csv">reports.csv</a></p>
 </section>
 <section id="isolate-ids" class="level2">
 <h2 class="anchored" data-anchor-id="isolate-ids">Isolate IDs</h2>
@@ -171,6 +171,7 @@ ul.task-list li input[type="checkbox"] {
 <li>NCBI BioSample and assembly accessions are not filled in yet. Raw reads are under BioProject PRJNA1260012.</li>
 <li>Genome quality values are CheckM v1. CheckM2 and rhizoSMASH have not been run.</li>
 <li>Annotations cover the 61 locally sequenced genomes only: the 122 KEGG orthologs screened in the paper (from eggNOG-mapper), PGPT-finder trait hits, and Prokka tRNA and rRNA counts. Full Prokka and eggNOG output files stay on Box.</li>
+<li>antiSMASH 7.1.0 reports are available for 20 isolates (21 runs; isolate 87 was run twice). The full reports are served as produced; their GenBank download links do not work here, and no known-cluster comparison was run. The run for isolate 161 did not finish and has no report.</li>
 <li>The assembly for isolate 372 is listed as 371 in one source; this is being checked.</li>
 <li>The anemone isolates’ project number and host line are placeholders.</li>
 </ul>

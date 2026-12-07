@@ -1,0 +1,22 @@
+isolate_id,tool,run_name,label,path
+ISO-PGPR-S23_0022,antismash,iso22,"antiSMASH 7.1.0 report, 34 regions",reports/antismash/iso22/index.html
+ISO-PGPR-S23_0023,antismash,iso23,"antiSMASH 7.1.0 report, 21 regions",reports/antismash/iso23/index.html
+ISO-PGPR-S23_0025,antismash,iso25,"antiSMASH 7.1.0 report, 14 regions",reports/antismash/iso25/index.html
+ISO-PGPR-S23_0026,antismash,iso26,"antiSMASH 7.1.0 report, 6 regions",reports/antismash/iso26/index.html
+ISO-PGPR-S23_0040,antismash,iso40,"antiSMASH 7.1.0 report, 17 regions",reports/antismash/iso40/index.html
+ISO-PGPR-S23_0065,antismash,iso65,"antiSMASH 7.1.0 report, 9 regions",reports/antismash/iso65/index.html
+ISO-PGPR-S23_0077,antismash,iso77,"antiSMASH 7.1.0 report, 11 regions",reports/antismash/iso77/index.html
+ISO-PGPR-S23_0086,antismash,iso86b,"antiSMASH 7.1.0 report, 30 regions (re-sequenced run)",reports/antismash/iso86b/index.html
+ISO-PGPR-S23_0087,antismash,iso87,"antiSMASH 7.1.0 report, 4 regions",reports/antismash/iso87/index.html
+ISO-PGPR-S23_0087,antismash,iso87b,"antiSMASH 7.1.0 report, 4 regions (re-sequenced run)",reports/antismash/iso87b/index.html
+ISO-PGPR-S23_0103,antismash,iso103,"antiSMASH 7.1.0 report, 9 regions",reports/antismash/iso103/index.html
+ISO-PGPR-S23_0186,antismash,iso186,"antiSMASH 7.1.0 report, 15 regions",reports/antismash/iso186/index.html
+ISO-PGPR-S23_0229,antismash,iso229b,"antiSMASH 7.1.0 report, 6 regions (re-sequenced run)",reports/antismash/iso229b/index.html
+ISO-PGPR-S23_0236,antismash,iso236,"antiSMASH 7.1.0 report, 6 regions",reports/antismash/iso236/index.html
+ISO-PGPR-S23_0237,antismash,iso237,"antiSMASH 7.1.0 report, 22 regions",reports/antismash/iso237/index.html
+ISO-PGPR-S23_0238,antismash,iso238,"antiSMASH 7.1.0 report, 22 regions",reports/antismash/iso238/index.html
+ISO-PGPR-S23_0239,antismash,iso239,"antiSMASH 7.1.0 report, 20 regions",reports/antismash/iso239/index.html
+ISO-PGPR-S23_0372,antismash,iso372,"antiSMASH 7.1.0 report, 28 regions",reports/antismash/iso372/index.html
+ISO-PGPR-S23_0380,antismash,iso380,"antiSMASH 7.1.0 report, 35 regions",reports/antismash/iso380/index.html
+ISO-PGPR-S23_0384,antismash,iso384,"antiSMASH 7.1.0 report, 35 regions",reports/antismash/iso384/index.html
+ISO-PGPR-S23_0385,antismash,iso385,"antiSMASH 7.1.0 report, 38 regions",reports/antismash/iso385/index.html
