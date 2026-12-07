@@ -1,0 +1,41 @@
+---
+title: "Metabolic reconstructions"
+---
+
+Genome-scale metabolic networks reconstructed for the 61 locally sequenced genomes with metage2metabo 1.6.1 (`m2m recon`, Pathway Tools 29.0). Each model can be downloaded as SBML. Community analyses are not shown here.
+
+```{r}
+source("R/site_data.R")
+m <- annotations |> filter(tool == "metage2metabo_recon") |> select(isolate_id, feature, value) |>
+  pivot_wider(names_from = feature, values_from = value) |>
+  left_join(select(isolates, isolate_id, genus, species), by = "isolate_id") |>
+  left_join(filter(reports, tool == "metage2metabo_recon") |> select(isolate_id, path), by = "isolate_id")
+ojs_define(m_cols = m)
+```
+
+```{ojs}
+m = transpose(m_cols).map(d => ({...d, reactions: +d.reactions, reactions_with_genes: +d.reactions_with_genes, genes: +d.genes, compounds: +d.compounds}))
+viewof found = Inputs.search(m, {placeholder: "Search by isolate or genus…", width: 400})
+Inputs.table(found, {
+  columns: ["isolate_id", "genus", "species", "reactions", "reactions_with_genes", "genes", "compounds", "path"],
+  header: {isolate_id: "Isolate", genus: "Genus", species: "Species", reactions: "Reactions", reactions_with_genes: "Reactions with genes", genes: "Genes", compounds: "Compounds", path: "Model"},
+  format: {isolate_id: id => htl.html`<a href="isolate.html?id=${encodeURIComponent(id)}">${id}</a>`,
+           genus: g => g ? htl.html`<i>${g}</i>` : "", species: s => s ? htl.html`<i>${s}</i>` : "",
+           path: p => htl.html`<a href="${p}" download>SBML</a>`},
+  sort: "reactions", reverse: true, rows: 61, select: false, layout: "auto"
+})
+```
+
+### Reactions per genome
+
+```{ojs}
+Plot.plot({
+  marginLeft: 170, height: m.length * 16 + 50, x: {label: "Reactions", grid: true, axis: "top"}, y: {label: null},
+  marks: [
+    Plot.barX(m, {x: "reactions", y: d => `${d.genus ?? ""} ${d.isolate_id.slice(-4)}`, sort: {y: "-x"}, fill: "#9fb8c9", title: d => `${d.isolate_id}: ${d.reactions} reactions, ${d.reactions_with_genes} with genes`}),
+    Plot.barX(m, {x: "reactions_with_genes", y: d => `${d.genus ?? ""} ${d.isolate_id.slice(-4)}`, fill: "#2a6f97"})
+  ]
+})
+```
+
+Dark portion: reactions with at least one gene assigned.

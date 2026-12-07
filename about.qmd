@@ -32,6 +32,8 @@ cat(sprintf("- %d JGI samples are not released (awaiting 16S confirmation, in th
 - Genome quality values are CheckM v1. CheckM2 and rhizoSMASH have not been run.
 - Annotations cover the 61 locally sequenced genomes only: the 122 KEGG orthologs screened in the paper (from eggNOG-mapper), PGPT-finder trait hits, and Prokka tRNA and rRNA counts. Full Prokka and eggNOG output files stay on Box.
 - antiSMASH 7.1.0 reports are available for 20 isolates (21 runs; isolate 87 was run twice). The full reports are served as produced; their GenBank download links do not work here, and no known-cluster comparison was run. The run for isolate 161 did not finish and has no report.
+- Metabolic reconstructions (metage2metabo 1.6.1) cover the 61 locally sequenced genomes. Only the reconstruction step is shown; community analyses are not on the site.
+- Assembly graph images are drawn with Bandage 0.8.1 from the 61 final assembly graphs. The Streptomyces assemblies (372, 384, 385) and Micrococcus 26 have messy ends or plasmids and many graph segments; the archive readme says they need further polishing.
 - The assembly for isolate 372 is listed as 371 in one source; this is being checked.
 - The anemone isolates' project number and host line are placeholders.
 

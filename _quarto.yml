@@ -19,6 +19,8 @@ website:
         text: Genomes
       - href: assays.qmd
         text: Assays
+      - href: metabolism.qmd
+        text: Metabolism
       - href: about.qmd
         text: About the data
   page-footer: "Rough draft for lab review. Built from tidy tables in `data/`; see About the data."

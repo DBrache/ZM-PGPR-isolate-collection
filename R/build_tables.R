@@ -288,7 +288,29 @@ reports <- as_key |> left_join(count(as_regions, run_name, name = "n"), by = "ru
             path = file.path("reports/antismash", run_name, "index.html")) |>
   arrange(isolate_id, run_name)
 
-annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt, ann_antismash) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
+# Metabolic reconstructions: metage2metabo 1.6.1 `m2m recon` (Pathway Tools 29.0). Names are Genus_NNN.
+m2m <- read_tsv(file.path(raw, "metage2metabo/recon/recon_stats.tsv"), col_types = cols(.default = "c"), progress = FALSE) |>
+  mutate(isolate_id = canon(as.integer(str_extract(species, "\\d+$"))))
+stopifnot(!anyNA(m2m$isolate_id), !anyDuplicated(m2m$isolate_id))
+ann_m2m <- m2m |> pivot_longer(starts_with("nb_"), names_to = "feature", values_to = "value") |>
+  transmute(isolate_id, tool = "metage2metabo_recon", tool_version = "1.6.1",
+            feature = str_remove(feature, "^nb_"), value, evidence = paste0("recon_stats.tsv: ", species))
+reports_sbml <- m2m |> transmute(isolate_id, tool = "metage2metabo_recon", run_name = species,
+                                 label = "Metabolic reconstruction (SBML model)", path = file.path("reports/sbml", paste0(isolate_id, ".sbml")))
+reports <- bind_rows(reports, reports_sbml) |> arrange(tool, isolate_id, run_name)
+
+# Bandage images of the final assembly graphs (cleanup/render_bandage.sh). File names are the run names of the
+# 61 final assemblies, resolved like the PGPT-finder sample names.
+bd <- read_delim("reports/bandage/segment_counts.txt", delim = " ", col_names = c("run_name", "segments"), col_types = "ci")
+bd_key <- rec |> filter(legacy_name %in% bd$run_name, !is.na(proposed_isolate_id), !flag %in% "resequenced") |>
+  distinct(legacy_name, proposed_isolate_id)
+stopifnot(!anyDuplicated(bd_key$legacy_name), all(bd$run_name %in% bd_key$legacy_name))
+reports_bandage <- bd |> transmute(isolate_id = bd_key$proposed_isolate_id[match(run_name, bd_key$legacy_name)], tool = "bandage", run_name,
+                                   label = paste0("Final assembly graph, ", segments, if_else(segments == 1, " segment", " segments")),
+                                   path = file.path("reports/bandage", paste0(run_name, ".png")))
+reports <- bind_rows(reports, reports_bandage) |> arrange(tool, isolate_id, run_name)
+
+annotations <- bind_rows(ann_kegg, ann_prokka, ann_pgpt, ann_antismash, ann_m2m) |> filter(!is.na(isolate_id), !is.na(value)) |> arrange(isolate_id, tool, feature)
 
 # ---- papers.csv ------------------------------------------------------------------------------
 paper_ids <- sort(unique(na.omit(c(id_of("Supp:T1", t1$isolate_id), id_of("Supp:T2", t2$Isolate_number)))))

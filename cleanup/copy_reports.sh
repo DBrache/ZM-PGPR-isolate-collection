@@ -16,3 +16,16 @@ for d in "$SRC"/*_consensus_cov; do
   echo "$run $(ls "$d" | grep -c 'region[0-9]*\.gbk$' || true)"
 done > "$DST/region_gbk_counts.txt"
 cat "$DST/region_gbk_counts.txt"
+
+# Metabolic reconstructions (metage2metabo recon, run on Diane's Mac): stats table to data-raw/, one SBML
+# model per isolate to reports/sbml/<isolate_id>.sbml. Source names are Genus_NNN (NNN = isolate number).
+M2M="$HOME/metage2metabo/recon"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+mkdir -p "$ROOT/data-raw/metage2metabo/recon" "$ROOT/reports/sbml"
+# m2m_metadata.json is not copied (it holds local paths); tool versions are recorded in TRACEABILITY.md.
+cp "$M2M/recon_stats.tsv" "$ROOT/data-raw/metage2metabo/recon/"
+for f in "$M2M"/sbml/*.sbml; do
+  n=$(basename "$f" .sbml | sed -E 's/^.*_([0-9]+)$/\1/')
+  cp "$f" "$ROOT/reports/sbml/$(printf 'ISO-PGPR-S23_%04d' "$((10#$n))").sbml"
+done
+echo "sbml: $(ls "$ROOT/reports/sbml" | wc -l | tr -d ' ') files"
