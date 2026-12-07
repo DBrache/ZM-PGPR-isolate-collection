@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Pangenome – Sogin Lab Culture Collection</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<script type="ojs-define">
+{"contents":[{"name":"run_cols","value":{"run":["all_wgs","merge_abp","merge_ab","actinomycetota","bacillota","pseudomonadota","alphaproteobacteria","moraxella","paraglaciecola","shewanella","brevibacteria"],"label":["All genomes, single run","All genomes, merged from the three phylum runs","Actinomycetota + Bacillota, merged","Actinomycetota","Bacillota","Pseudomonadota","Alphaproteobacteria","Moraxella group","Paraglaciecola group","Shewanella group","Brevibacteria group"],"status":["complete","complete","complete","complete","complete","complete","incomplete","failed","failed","failed","not_run"],"genomes":["62","61","36","21","15","25",null,null,null,null,null],"total_genes":["95580","96206","70085","44399","25720","26126",null,null,null,null,null],"core":["0","0","0","0","0","0",null,null,null,null,null],"soft_core":["0","0","0","0","0","0",null,null,null,null,null],"shell":["0","0","2238","3070","4240","12293",null,null,null,null,null],"cloud":["95580","96206","67847","41329","21480","13833",null,null,null,null,null],"download":["reports/pangenome/all_wgs/gene_presence_absence.csv","reports/pangenome/merge_abp/gene_presence_absence.csv","reports/pangenome/merge_ab/gene_presence_absence.csv","reports/pangenome/actinomycetota/gene_presence_absence.csv","reports/pangenome/bacillota/gene_presence_absence.csv","reports/pangenome/pseudomonadota/gene_presence_absence.csv",null,null,null,null,null],"box_folder":["archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome_WGS","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-A-B-P-merge/ABP_merge","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-A-B-P-merge/AB_merge","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Actinos/panaroo-results-actino","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Bacillus/panaroo-results-Bacillus","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Pseudomonadota/panaroo-results-Pseudomona","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Aplha/panaroo-results-alpha","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Moraxella","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Paraglaciecola","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Shewanella","archive/processed_data/Diane Brache/Panaroo_Pangenome/panaroo-pangenome-Brevi"],"notes":["Panaroo run directly on all genomes (strict clean mode). Isolate 290 was given to this run twice (columns 290_QJM3NY_25 and QJM3NY_25-iso_290_PROKKA_03032025), so it has 62 inputs for 61 genomes.","panaroo-merge of Actinomycetota + Bacillota, then + Pseudomonadota. The table in All-WGS-Panaroo/ is an identical copy.","Intermediate panaroo-merge of the two phylum runs.",null,null,null,"Stopped before the final graph; no presence/absence table.","Job failed at input (invalid file extension); no results.","Job failed at input (invalid file extension); no results.","Job failed at input (invalid file extension); no results.","Submission script only; no job output."]}},{"name":"pg_cols","value":{"run":["all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","all_wgs","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_abp","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","merge_ab","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","actinomycetota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","bacillota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota","pseudomonadota"],"isolate_id":["ISO-PGPR-S23_0251","ISO-PGPR-S23_0065","ISO-PGPR-S23_0420","ISO-PGPR-S23_0269","ISO-PGPR-S23_0364","ISO-PGPR-S23_0214","ISO-PGPR-S23_0444","ISO-PGPR-S23_0294","ISO-PGPR-S23_0394","ISO-PGPR-S23_0299","ISO-PGPR-S23_0103","ISO-PGPR-S23_0238","ISO-PGPR-S23_0049","ISO-PGPR-S23_0068","ISO-PGPR-S23_0322","ISO-PGPR-S23_0290","ISO-PGPR-S23_0023","ISO-PGPR-S23_0217","ISO-PGPR-S23_0236","ISO-PGPR-S23_0309","ISO-PGPR-S23_0204","ISO-PGPR-S23_0430","ISO-PGPR-S23_0290","ISO-PGPR-S23_0040","ISO-PGPR-S23_0453","ISO-PGPR-S23_0384","ISO-PGPR-S23_0317","ISO-PGPR-S23_0121","ISO-PGPR-S23_0255","ISO-PGPR-S23_0325","ISO-PGPR-S23_0352","ISO-PGPR-S23_0228","ISO-PGPR-S23_0362","ISO-PGPR-S23_0087","ISO-PGPR-S23_0327","ISO-PGPR-S23_0026","ISO-PGPR-S23_0298","ISO-PGPR-S23_0239","ISO-PGPR-S23_0077","ISO-PGPR-S23_0206","ISO-PGPR-S23_0413","ISO-PGPR-S23_0250","ISO-PGPR-S23_0215","ISO-PGPR-S23_0361","ISO-PGPR-S23_0385","ISO-PGPR-S23_0025","ISO-PGPR-S23_0324","ISO-PGPR-S23_0229","ISO-PGPR-S23_0202","ISO-PGPR-S23_0208","ISO-PGPR-S23_0372","ISO-PGPR-S23_0230","ISO-PGPR-S23_0237","ISO-PGPR-S23_0278","ISO-PGPR-S23_0195","ISO-PGPR-S23_0074","ISO-PGPR-S23_0259","ISO-PGPR-S23_0253","ISO-PGPR-S23_0022","ISO-PGPR-S23_0127","ISO-PGPR-S23_0311","ISO-PGPR-S23_0186","ISO-PGPR-S23_0103","ISO-PGPR-S23_0195","ISO-PGPR-S23_0202","ISO-PGPR-S23_0204","ISO-PGPR-S23_0214","ISO-PGPR-S23_0215","ISO-PGPR-S23_0217","ISO-PGPR-S23_0250","ISO-PGPR-S23_0255","ISO-PGPR-S23_0259","ISO-PGPR-S23_0269","ISO-PGPR-S23_0278","ISO-PGPR-S23_0290","ISO-PGPR-S23_0294","ISO-PGPR-S23_0298","ISO-PGPR-S23_0299","ISO-PGPR-S23_0309","ISO-PGPR-S23_0311","ISO-PGPR-S23_0317","ISO-PGPR-S23_0324","ISO-PGPR-S23_0325","ISO-PGPR-S23_0327","ISO-PGPR-S23_0364","ISO-PGPR-S23_0453","ISO-PGPR-S23_0065","ISO-PGPR-S23_0127","ISO-PGPR-S23_0206","ISO-PGPR-S23_0228","ISO-PGPR-S23_0230","ISO-PGPR-S23_0251","ISO-PGPR-S23_0322","ISO-PGPR-S23_0362","ISO-PGPR-S23_0413","ISO-PGPR-S23_0420","ISO-PGPR-S23_0430","ISO-PGPR-S23_0049","ISO-PGPR-S23_0068","ISO-PGPR-S23_0074","ISO-PGPR-S23_0077","ISO-PGPR-S23_0087","ISO-PGPR-S23_0121","ISO-PGPR-S23_0186","ISO-PGPR-S23_0208","ISO-PGPR-S23_0229","ISO-PGPR-S23_0022","ISO-PGPR-S23_0236","ISO-PGPR-S23_0237","ISO-PGPR-S23_0238","ISO-PGPR-S23_0239","ISO-PGPR-S23_0023","ISO-PGPR-S23_0253","ISO-PGPR-S23_0025","ISO-PGPR-S23_0026","ISO-PGPR-S23_0352","ISO-PGPR-S23_0361","ISO-PGPR-S23_0372","ISO-PGPR-S23_0384","ISO-PGPR-S23_0385","ISO-PGPR-S23_0394","ISO-PGPR-S23_0040","ISO-PGPR-S23_0444","ISO-PGPR-S23_0127","ISO-PGPR-S23_0206","ISO-PGPR-S23_0228","ISO-PGPR-S23_0230","ISO-PGPR-S23_0251","ISO-PGPR-S23_0322","ISO-PGPR-S23_0362","ISO-PGPR-S23_0413","ISO-PGPR-S23_0420","ISO-PGPR-S23_0430","ISO-PGPR-S23_0049","ISO-PGPR-S23_0068","ISO-PGPR-S23_0074","ISO-PGPR-S23_0077","ISO-PGPR-S23_0087","ISO-PGPR-S23_0121","ISO-PGPR-S23_0186","ISO-PGPR-S23_0208","ISO-PGPR-S23_0229","ISO-PGPR-S23_0022","ISO-PGPR-S23_0236","ISO-PGPR-S23_0237","ISO-PGPR-S23_0238","ISO-PGPR-S23_0239","ISO-PGPR-S23_0023","ISO-PGPR-S23_0253","ISO-PGPR-S23_0025","ISO-PGPR-S23_0026","ISO-PGPR-S23_0352","ISO-PGPR-S23_0361","ISO-PGPR-S23_0372","ISO-PGPR-S23_0384","ISO-PGPR-S23_0385","ISO-PGPR-S23_0394","ISO-PGPR-S23_0040","ISO-PGPR-S23_0444","ISO-PGPR-S23_0121","ISO-PGPR-S23_0186","ISO-PGPR-S23_0208","ISO-PGPR-S23_0229","ISO-PGPR-S23_0022","ISO-PGPR-S23_0236","ISO-PGPR-S23_0237","ISO-PGPR-S23_0238","ISO-PGPR-S23_0239","ISO-PGPR-S23_0023","ISO-PGPR-S23_0253","ISO-PGPR-S23_0025","ISO-PGPR-S23_0026","ISO-PGPR-S23_0352","ISO-PGPR-S23_0361","ISO-PGPR-S23_0372","ISO-PGPR-S23_0384","ISO-PGPR-S23_0385","ISO-PGPR-S23_0394","ISO-PGPR-S23_0040","ISO-PGPR-S23_0444","ISO-PGPR-S23_0127","ISO-PGPR-S23_0206","ISO-PGPR-S23_0228","ISO-PGPR-S23_0230","ISO-PGPR-S23_0251","ISO-PGPR-S23_0322","ISO-PGPR-S23_0362","ISO-PGPR-S23_0413","ISO-PGPR-S23_0420","ISO-PGPR-S23_0430","ISO-PGPR-S23_0049","ISO-PGPR-S23_0068","ISO-PGPR-S23_0074","ISO-PGPR-S23_0077","ISO-PGPR-S23_0087","ISO-PGPR-S23_0103","ISO-PGPR-S23_0195","ISO-PGPR-S23_0202","ISO-PGPR-S23_0204","ISO-PGPR-S23_0214","ISO-PGPR-S23_0215","ISO-PGPR-S23_0217","ISO-PGPR-S23_0250","ISO-PGPR-S23_0255","ISO-PGPR-S23_0259","ISO-PGPR-S23_0269","ISO-PGPR-S23_0278","ISO-PGPR-S23_0290","ISO-PGPR-S23_0294","ISO-PGPR-S23_0298","ISO-PGPR-S23_0299","ISO-PGPR-S23_0309","ISO-PGPR-S23_0311","ISO-PGPR-S23_0317","ISO-PGPR-S23_0324","ISO-PGPR-S23_0325","ISO-PGPR-S23_0327","ISO-PGPR-S23_0364","ISO-PGPR-S23_0453","ISO-PGPR-S23_0065"],"genome_column":["251_Z349TD_6","65_iso_65","420_QJM3NY_41","269_QJM3NY_23","364_QJM3NY_39","214_QJM3NY_14","444_63XJN7_6_ISO-PGPR-S23-444","294_QJM3NY_26","394_MSGPD8_1_ISO-PGPR-S23-394","299_Z349TD_7","103_iso_103","238_iso_238","49_QJM3NY_7","68_QJM3NY_8","322_QJM3NY_32","QJM3NY_25-iso_290_PROKKA_03032025","23_iso_23","217_63XJN7_9_ISO-PGPR-S23-217","236_iso_236","309_QJM3NY_29","204_QJM3NY_12","430_63XJN7_5_ISO-PGPR-S23-430","290_QJM3NY_25","40_iso_40","453_QJM3NY_42","384_iso_384","317_Z349TD_8","121_63XJN7_1_ISO-PGPR-S23-121","255_QJM3NY_21","325_QJM3NY_34","352_QJM3NY_36","228_QJM3NY_17","362_QJM3NY_38","87_iso_87","327_QJM3NY_35","26_iso_26","298_QJM3NY_27","239_iso_239","77_iso_77","206_QJM3NY_13","413_63XJN7_4_ISO-PGPR-S23-413","250_Z349TD_5","215_QJM3NY_15","361_Z349TD_9","385_iso_385","25_iso_25","324_QJM3NY_33","229_iso_229","202_63XJN7_7_ISO-PGPR-S23-202","208_63XJN7_2_ISO-PGPR-S23-208","372_iso_372","230_QJM3NY_18","237_iso_237","278_QJM3NY_24","195_QJM3NY_11","74_QJM3NY_9","259_QJM3NY_22","253_63XJN7_8_ISO-PGPR-S23-253","22_iso_22","127_QJM3NY_10","311_QJM3NY_30","186_iso_186","103","195","202","204","214","215","217","250","255","259","269","278","290","294","298","299","309","311","317","324","325","327","364","453","65","127","206","228","230","251","322","362","413","420","430","49","68","74","77","87","121","186","208","229","22","236","237","238","239","23","253","25","26","352","361","372","384","385","394","40","444","127","206","228","230","251","322","362","413","420","430","49","68","74","77","87","121","186","208","229","22","236","237","238","239","23","253","25","26","352","361","372","384","385","394","40","444","121","186","208","229","22","236","237","238","239","23","253","25","26","352","361","372","384","385","394","40","444","127","206","228","230","251","322","362","413","420","430","49","68","74","77","87","103","195","202","204","214","215","217","250","255","259","269","278","290","294","298","299","309","311","317","324","325","327","364","453","65"],"genes":["1294","4706","2695","0","4706","0","2298","4595","0","4556","4717","5533","1632","3994","4301","4514","4048","4959","2376","4556","3498","4296","4514","5176","0","7039","4487","5446","4652","4706","0","4349","4491","29","4553","2315","4594","2308","2436","4263","4259","0","4741","0","6551","5675","4536","2318","4704","5675","5923","1554","5771","533","0","42","4527","2254","6532","2854","4556","176","4716","0","4704","3498","0","4741","4959","0","4652","4527","0","533","4521","4595","4594","4559","4559","4559","4489","4538","4706","4554","4706","0","4706","3085","4263","4349","1554","1294","4301","4491","4259","2695","4296","1632","3994","42","2436","29","5446","176","5675","2320","6532","2376","5771","5533","2308","4048","2253","5675","2315","338","0","5923","7040","6553","1","5176","2298","3085","4263","4349","1554","1294","4301","4491","4259","2695","4296","1632","3994","42","2436","29","5446","176","5675","2320","6532","2376","5771","5533","2308","4048","2253","5675","2315","338","0","5923","7040","6553","1","5176","2298","5446","176","5675","2320","6532","2376","5771","5533","2308","4048","2253","5675","2315","338","0","5923","7040","6553","1","5176","2298","3085","4263","4349","1554","1294","4301","4491","4259","2695","4296","1632","3994","42","2436","29","4717","0","4704","3498","0","4741","4959","0","4652","4527","0","533","4521","4595","4594","4559","4559","4559","4489","4538","4706","4554","4706","0","4706"],"unique_genes":["1285","2","2585","0","0","0","135","220","0","0","13","527","1548","3832","164","0","3536","1212","41","0","2544","96","0","3795","0","2490","186","4225","269","0","0","147","4482","0","588","114","312","0","2365","118","141","0","682","0","2491","1","234","185","0","1","4743","1463","770","487","0","5","3573","159","2348","2693","0","122","12","0","0","2544","0","682","1211","0","269","3573","0","487","243","219","306","0","0","0","183","239","0","588","0","0","2","2916","117","147","1463","1285","164","4482","140","2583","94","1547","3839","5","2365","0","4224","122","1","194","2315","41","771","529","0","3531","159","1","114","336","0","4745","2545","2575","0","3799","136","2916","117","147","1463","1285","164","4482","140","2583","94","1547","3839","5","2365","0","4224","122","1","194","2315","41","771","529","0","3531","159","1","114","336","0","4746","2545","2575","0","3799","136","4224","122","1","194","2315","41","771","529","0","3532","159","1","115","336","0","4746","2545","2575","0","3799","137","2917","117","147","1463","1285","164","4482","140","2586","94","1547","3839","5","2365","0","13","0","0","2544","0","682","1212","0","269","3573","0","487","243","219","306","0","0","0","183","239","0","588","0","0","2"],"genus":["Pristimantibacillus","Marinomonas","Bacillus_P","Shewanella","Vibrio","Paraglaciecola","Micrococcus","Vibrio","Isoptericola","Agarivorans","Marinomonas","Nocardiopsis","Peribacillus","Cytobacillus","Anaerobacillus_A","Agarivorans","Streptomyces","Marinomonas","Micrococcus","Agarivorans","Pseudoalteromonas","Anaerobacillus_A","Agarivorans","Nocardiopsis","Acinetobacter","Streptomyces","Agarivorans","Streptomyces","Vibrio","Vibrio","Rothia","Anaerobacillus_A","Paenibacillus","Solibacillus","Vibrio","Micrococcus","Vibrio","Micrococcus","Bacillus","Anaerobacillus_A","Anaerobacillus_A","Thalassospira","Vibrio","Brevibacterium","Streptomyces","Nocardiopsis","Agarivorans","Micrococcus","Marinomonas","Nocardiopsis","Streptomyces","Rossellomorea","Nocardiopsis","Enterovibrio","Roseibium","Exiguobacterium_A","Pseudoalteromonas","Micrococcus","Streptomyces","Mesobacillus","Agarivorans","Nocardiopsis_D","Marinomonas","Roseibium","Marinomonas","Pseudoalteromonas","Paraglaciecola","Vibrio","Marinomonas","Thalassospira","Vibrio","Pseudoalteromonas","Shewanella","Enterovibrio","Agarivorans","Vibrio","Vibrio","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Vibrio","Vibrio","Vibrio","Acinetobacter","Marinomonas","Mesobacillus","Anaerobacillus_A","Anaerobacillus_A","Rossellomorea","Pristimantibacillus","Anaerobacillus_A","Paenibacillus","Anaerobacillus_A","Bacillus_P","Anaerobacillus_A","Peribacillus","Cytobacillus","Exiguobacterium_A","Bacillus","Solibacillus","Streptomyces","Nocardiopsis_D","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Micrococcus","Rothia","Brevibacterium","Streptomyces","Streptomyces","Streptomyces","Isoptericola","Nocardiopsis","Micrococcus","Mesobacillus","Anaerobacillus_A","Anaerobacillus_A","Rossellomorea","Pristimantibacillus","Anaerobacillus_A","Paenibacillus","Anaerobacillus_A","Bacillus_P","Anaerobacillus_A","Peribacillus","Cytobacillus","Exiguobacterium_A","Bacillus","Solibacillus","Streptomyces","Nocardiopsis_D","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Micrococcus","Rothia","Brevibacterium","Streptomyces","Streptomyces","Streptomyces","Isoptericola","Nocardiopsis","Micrococcus","Streptomyces","Nocardiopsis_D","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Nocardiopsis","Micrococcus","Streptomyces","Micrococcus","Nocardiopsis","Micrococcus","Rothia","Brevibacterium","Streptomyces","Streptomyces","Streptomyces","Isoptericola","Nocardiopsis","Micrococcus","Mesobacillus","Anaerobacillus_A","Anaerobacillus_A","Rossellomorea","Pristimantibacillus","Anaerobacillus_A","Paenibacillus","Anaerobacillus_A","Bacillus_P","Anaerobacillus_A","Peribacillus","Cytobacillus","Exiguobacterium_A","Bacillus","Solibacillus","Marinomonas","Roseibium","Marinomonas","Pseudoalteromonas","Paraglaciecola","Vibrio","Marinomonas","Thalassospira","Vibrio","Pseudoalteromonas","Shewanella","Enterovibrio","Agarivorans","Vibrio","Vibrio","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Agarivorans","Vibrio","Vibrio","Vibrio","Acinetobacter","Marinomonas"],"species":["sp001956295",null,"idriensis",null,"splendidus_K","atlantica_A","luteus","splendidus_K",null,null,null,null,"frigoritolerans","pseudoceanisediminis","hwajinpoensis_B",null,"albidoflavus","spartinae_A","luteus",null,"sp028401415","hwajinpoensis_B",null,"terrae","radioresistens","fimicarius",null,null,"splendidus_K","splendidus_K","kristinae","hwajinpoensis_B","sp001860525",null,"splendidus_I","luteus","splendidus_K","luteus","altitudinis","hwajinpoensis_B","hwajinpoensis_B","lohafexi","lentus","casei","microflavus","dassonvillei",null,"luteus",null,"dassonvillei","sp002910825",null,null,"norvegicus_A",null,"oxidotolerans","fuliginea","luteus","sp001895105","sp018613315",null,"ansamitocini",null,null,null,"sp028401415","atlantica_A","lentus","spartinae_A","lohafexi","splendidus_K","fuliginea",null,"norvegicus_A",null,"splendidus_K","splendidus_K",null,null,null,null,null,"splendidus_K","splendidus_I","splendidus_K","radioresistens",null,"sp018613315","hwajinpoensis_B","hwajinpoensis_B",null,"sp001956295","hwajinpoensis_B","sp001860525","hwajinpoensis_B","idriensis","hwajinpoensis_B","frigoritolerans","pseudoceanisediminis","oxidotolerans","altitudinis",null,null,"ansamitocini","dassonvillei","luteus","sp001895105","luteus",null,null,"luteus","albidoflavus","luteus","dassonvillei","luteus","kristinae","casei","sp002910825","fimicarius","microflavus",null,"terrae","luteus","sp018613315","hwajinpoensis_B","hwajinpoensis_B",null,"sp001956295","hwajinpoensis_B","sp001860525","hwajinpoensis_B","idriensis","hwajinpoensis_B","frigoritolerans","pseudoceanisediminis","oxidotolerans","altitudinis",null,null,"ansamitocini","dassonvillei","luteus","sp001895105","luteus",null,null,"luteus","albidoflavus","luteus","dassonvillei","luteus","kristinae","casei","sp002910825","fimicarius","microflavus",null,"terrae","luteus",null,"ansamitocini","dassonvillei","luteus","sp001895105","luteus",null,null,"luteus","albidoflavus","luteus","dassonvillei","luteus","kristinae","casei","sp002910825","fimicarius","microflavus",null,"terrae","luteus","sp018613315","hwajinpoensis_B","hwajinpoensis_B",null,"sp001956295","hwajinpoensis_B","sp001860525","hwajinpoensis_B","idriensis","hwajinpoensis_B","frigoritolerans","pseudoceanisediminis","oxidotolerans","altitudinis",null,null,null,null,"sp028401415","atlantica_A","lentus","spartinae_A","lohafexi","splendidus_K","fuliginea",null,"norvegicus_A",null,"splendidus_K","splendidus_K",null,null,null,null,null,"splendidus_K","splendidus_I","splendidus_K","radioresistens",null]}}]}
+</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Sogin Lab Culture Collection</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./isolates.html"> 
+<span class="menu-text">Isolates</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./genomes.html"> 
+<span class="menu-text">Genomes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./assays.html"> 
+<span class="menu-text">Assays</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./metabolism.html"> 
+<span class="menu-text">Metabolism</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./pangenome.html" aria-current="page"> 
+<span class="menu-text">Pangenome</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About the data</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Pangenome</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Panaroo pangenome analyses of the locally sequenced genomes. <strong>This work is unpublished.</strong> Every run found in the project folder is listed here, finished or not, so that future lab members can pick it up. The full output of each run (graphs, gene data, reference sequences) is on Box in the folder shown; the gene presence/absence table of each finished run can be downloaded here.</p>
+<section id="runs" class="level2">
+<h2 class="anchored" data-anchor-id="runs">Runs</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="17" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 16;"><span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>runs <span class="op">=</span> <span class="fu">transpose</span>(run_cols)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> x <span class="kw">=&gt;</span> x <span class="op">==</span> <span class="kw">null</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> (<span class="op">+</span>x)<span class="op">.</span><span class="fu">toLocaleString</span>()</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(runs<span class="op">,</span> {</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"label"</span><span class="op">,</span> <span class="st">"status"</span><span class="op">,</span> <span class="st">"genomes"</span><span class="op">,</span> <span class="st">"total_genes"</span><span class="op">,</span> <span class="st">"core"</span><span class="op">,</span> <span class="st">"soft_core"</span><span class="op">,</span> <span class="st">"shell"</span><span class="op">,</span> <span class="st">"cloud"</span><span class="op">,</span> <span class="st">"download"</span><span class="op">,</span> <span class="st">"notes"</span><span class="op">,</span> <span class="st">"box_folder"</span>]<span class="op">,</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Run"</span><span class="op">,</span> <span class="dt">status</span><span class="op">:</span> <span class="st">"Status"</span><span class="op">,</span> <span class="dt">genomes</span><span class="op">:</span> <span class="st">"Genomes"</span><span class="op">,</span> <span class="dt">total_genes</span><span class="op">:</span> <span class="st">"Gene clusters"</span><span class="op">,</span> <span class="dt">core</span><span class="op">:</span> <span class="st">"Core"</span><span class="op">,</span> <span class="dt">soft_core</span><span class="op">:</span> <span class="st">"Soft core"</span><span class="op">,</span> <span class="dt">shell</span><span class="op">:</span> <span class="st">"Shell"</span><span class="op">,</span> <span class="dt">cloud</span><span class="op">:</span> <span class="st">"Cloud"</span><span class="op">,</span> <span class="dt">download</span><span class="op">:</span> <span class="st">"Table"</span><span class="op">,</span> <span class="dt">notes</span><span class="op">:</span> <span class="st">"Notes"</span><span class="op">,</span> <span class="dt">box_folder</span><span class="op">:</span> <span class="st">"Folder on Box (under Prj006_Zm_DMBS/)"</span>}<span class="op">,</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">status</span><span class="op">:</span> s <span class="kw">=&gt;</span> s<span class="op">.</span><span class="fu">replaceAll</span>(<span class="st">"_"</span><span class="op">,</span> <span class="st">" "</span>)<span class="op">,</span> <span class="dt">genomes</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">total_genes</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">core</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">soft_core</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">shell</span><span class="op">:</span> num<span class="op">,</span> <span class="dt">cloud</span><span class="op">:</span> num<span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>           <span class="dt">download</span><span class="op">:</span> p <span class="kw">=&gt;</span> p <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;a href="</span><span class="sc">${</span>p<span class="sc">}</span><span class="vs">" download&gt;CSV&lt;/a&gt;`</span> <span class="op">:</span> <span class="st">""</span>}<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="dt">rows</span><span class="op">:</span> <span class="dv">20</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-1-3" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p>Categories use Panaroo’s thresholds: core, in at least 99% of genomes; soft core, 95 to 99%; shell, 15 to 95%; cloud, under 15%. The genomes span several phyla, so the all-genome runs have no core genes and almost everything is cloud.</p>
+</section>
+<section id="explore-a-finished-run" class="level2">
+<h2 class="anchored" data-anchor-id="explore-a-finished-run">Explore a finished run</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="33" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 32;"><span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>done <span class="op">=</span> runs<span class="op">.</span><span class="fu">filter</span>(r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">status</span> <span class="op">===</span> <span class="st">"complete"</span>)</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>viewof run <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>(done<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Run"</span><span class="op">,</span> <span class="dt">format</span><span class="op">:</span> r <span class="kw">=&gt;</span> r<span class="op">.</span><span class="at">label</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<section id="genes-per-genome" class="level3">
+<h3 class="anchored" data-anchor-id="genes-per-genome">Genes per genome</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="40" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 39;"><span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>myGenomes <span class="op">=</span> <span class="fu">transpose</span>(pg_cols)<span class="op">.</span><span class="fu">filter</span>(g <span class="kw">=&gt;</span> g<span class="op">.</span><span class="at">run</span> <span class="op">===</span> run<span class="op">.</span><span class="at">run</span>)<span class="op">.</span><span class="fu">map</span>(g <span class="kw">=&gt;</span> ({<span class="op">...</span>g<span class="op">,</span> <span class="dt">genes</span><span class="op">:</span> <span class="op">+</span>g<span class="op">.</span><span class="at">genes</span><span class="op">,</span> <span class="dt">unique_genes</span><span class="op">:</span> <span class="op">+</span>g<span class="op">.</span><span class="at">unique_genes</span>}))</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(myGenomes<span class="op">,</span> {</span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"isolate_id"</span><span class="op">,</span> <span class="st">"genus"</span><span class="op">,</span> <span class="st">"species"</span><span class="op">,</span> <span class="st">"genes"</span><span class="op">,</span> <span class="st">"unique_genes"</span><span class="op">,</span> <span class="st">"genome_column"</span>]<span class="op">,</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> <span class="st">"Isolate"</span><span class="op">,</span> <span class="dt">genus</span><span class="op">:</span> <span class="st">"Genus"</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> <span class="st">"Species"</span><span class="op">,</span> <span class="dt">genes</span><span class="op">:</span> <span class="st">"Gene clusters"</span><span class="op">,</span> <span class="dt">unique_genes</span><span class="op">:</span> <span class="st">"Only in this genome"</span><span class="op">,</span> <span class="dt">genome_column</span><span class="op">:</span> <span class="st">"Name in the run"</span>}<span class="op">,</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>  <span class="dt">format</span><span class="op">:</span> {<span class="dt">isolate_id</span><span class="op">:</span> id <span class="kw">=&gt;</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;a href="isolate.html?id=</span><span class="sc">${</span><span class="pp">encodeURIComponent</span>(id)<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>id<span class="sc">}</span><span class="vs">&lt;/a&gt;`</span><span class="op">,</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>           <span class="dt">genus</span><span class="op">:</span> g <span class="kw">=&gt;</span> g <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>g<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="op">,</span> <span class="dt">species</span><span class="op">:</span> s <span class="kw">=&gt;</span> s <span class="op">?</span> htl<span class="op">.</span><span class="fu">html</span><span class="vs">`&lt;i&gt;</span><span class="sc">${</span>s<span class="sc">}</span><span class="vs">&lt;/i&gt;`</span> <span class="op">:</span> <span class="st">""</span>}<span class="op">,</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sort</span><span class="op">:</span> <span class="st">"genes"</span><span class="op">,</span> <span class="dt">reverse</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">15</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="gene-clusters" class="level3">
+<h3 class="anchored" data-anchor-id="gene-clusters">Gene clusters</h3>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="53" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 52;"><span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>genes <span class="op">=</span> d3<span class="op">.</span><span class="fu">csv</span>(<span class="vs">`data/pangenome/</span><span class="sc">${</span>run<span class="op">.</span><span class="at">run</span><span class="sc">}</span><span class="vs">_genes.csv`</span><span class="op">,</span> d <span class="kw">=&gt;</span> ({<span class="dt">gene</span><span class="op">:</span> d<span class="op">.</span><span class="at">gene</span><span class="op">,</span> <span class="dt">annotation</span><span class="op">:</span> d<span class="op">.</span><span class="at">annotation</span> <span class="op">===</span> <span class="st">"NA"</span> <span class="op">?</span> <span class="st">""</span> <span class="op">:</span> d<span class="op">.</span><span class="at">annotation</span><span class="op">,</span> <span class="dt">n_genomes</span><span class="op">:</span> <span class="op">+</span>d<span class="op">.</span><span class="at">n_genomes</span><span class="op">,</span> <span class="dt">category</span><span class="op">:</span> d<span class="op">.</span><span class="at">category</span><span class="op">.</span><span class="fu">replace</span>(<span class="st">"_"</span><span class="op">,</span> <span class="st">" "</span>)}))</span>
+<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>viewof minGenomes <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="op">+</span>run<span class="op">.</span><span class="at">genomes</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Present in at least this many genomes"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">2</span>})</span>
+<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>viewof found <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">search</span>(genes<span class="op">.</span><span class="fu">filter</span>(g <span class="kw">=&gt;</span> g<span class="op">.</span><span class="at">n_genomes</span> <span class="op">&gt;=</span> minGenomes)<span class="op">,</span> {<span class="dt">placeholder</span><span class="op">:</span> <span class="st">"Search gene name or annotation…"</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="dv">400</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb5" data-startfrom="58" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 57;"><span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`**</span><span class="sc">${</span>found<span class="op">.</span><span class="at">length</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs">** gene clusters shown`</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="62" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 61;"><span id="cb6-62"><a href="#cb6-62" aria-hidden="true" tabindex="-1"></a>Inputs<span class="op">.</span><span class="fu">table</span>(found<span class="op">,</span> {</span>
+<span id="cb6-63"><a href="#cb6-63" aria-hidden="true" tabindex="-1"></a>  <span class="dt">columns</span><span class="op">:</span> [<span class="st">"gene"</span><span class="op">,</span> <span class="st">"annotation"</span><span class="op">,</span> <span class="st">"n_genomes"</span><span class="op">,</span> <span class="st">"category"</span>]<span class="op">,</span></span>
+<span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a>  <span class="dt">header</span><span class="op">:</span> {<span class="dt">gene</span><span class="op">:</span> <span class="st">"Gene cluster"</span><span class="op">,</span> <span class="dt">annotation</span><span class="op">:</span> <span class="st">"Annotation"</span><span class="op">,</span> <span class="dt">n_genomes</span><span class="op">:</span> <span class="st">"Genomes"</span><span class="op">,</span> <span class="dt">category</span><span class="op">:</span> <span class="st">"Category"</span>}<span class="op">,</span></span>
+<span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>  <span class="dt">sort</span><span class="op">:</span> <span class="st">"n_genomes"</span><span class="op">,</span> <span class="dt">reverse</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">rows</span><span class="op">:</span> <span class="dv">25</span><span class="op">,</span> <span class="dt">select</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">layout</span><span class="op">:</span> <span class="st">"auto"</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-6" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6InJ1bnMgPSB0cmFuc3Bvc2UocnVuX2NvbHMpXG5udW0gPSB4ID0+IHggPT0gbnVsbCA/IFwiXCIgOiAoK3gpLnRvTG9jYWxlU3RyaW5nKClcbklucHV0cy50YWJsZShydW5zLCB7XG4gIGNvbHVtbnM6IFtcImxhYmVsXCIsIFwic3RhdHVzXCIsIFwiZ2Vub21lc1wiLCBcInRvdGFsX2dlbmVzXCIsIFwiY29yZVwiLCBcInNvZnRfY29yZVwiLCBcInNoZWxsXCIsIFwiY2xvdWRcIiwgXCJkb3dubG9hZFwiLCBcIm5vdGVzXCIsIFwiYm94X2ZvbGRlclwiXSxcbiAgaGVhZGVyOiB7bGFiZWw6IFwiUnVuXCIsIHN0YXR1czogXCJTdGF0dXNcIiwgZ2Vub21lczogXCJHZW5vbWVzXCIsIHRvdGFsX2dlbmVzOiBcIkdlbmUgY2x1c3RlcnNcIiwgY29yZTogXCJDb3JlXCIsIHNvZnRfY29yZTogXCJTb2Z0IGNvcmVcIiwgc2hlbGw6IFwiU2hlbGxcIiwgY2xvdWQ6IFwiQ2xvdWRcIiwgZG93bmxvYWQ6IFwiVGFibGVcIiwgbm90ZXM6IFwiTm90ZXNcIiwgYm94X2ZvbGRlcjogXCJGb2xkZXIgb24gQm94ICh1bmRlciBQcmowMDZfWm1fRE1CUy8pXCJ9LFxuICBmb3JtYXQ6IHtzdGF0dXM6IHMgPT4gcy5yZXBsYWNlQWxsKFwiX1wiLCBcIiBcIiksIGdlbm9tZXM6IG51bSwgdG90YWxfZ2VuZXM6IG51bSwgY29yZTogbnVtLCBzb2Z0X2NvcmU6IG51bSwgc2hlbGw6IG51bSwgY2xvdWQ6IG51bSxcbiAgICAgICAgICAgZG93bmxvYWQ6IHAgPT4gcCA/IGh0bC5odG1sYDxhIGhyZWY9XCIke3B9XCIgZG93bmxvYWQ+Q1NWPC9hPmAgOiBcIlwifSxcbiAgcm93czogMjAsIHNlbGVjdDogZmFsc2UsIGxheW91dDogXCJhdXRvXCJcbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJkb25lID0gcnVucy5maWx0ZXIociA9PiByLnN0YXR1cyA9PT0gXCJjb21wbGV0ZVwiKVxudmlld29mIHJ1biA9IElucHV0cy5zZWxlY3QoZG9uZSwge2xhYmVsOiBcIlJ1blwiLCBmb3JtYXQ6IHIgPT4gci5sYWJlbH0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTMiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJteUdlbm9tZXMgPSB0cmFuc3Bvc2UocGdfY29scykuZmlsdGVyKGcgPT4gZy5ydW4gPT09IHJ1bi5ydW4pLm1hcChnID0+ICh7Li4uZywgZ2VuZXM6ICtnLmdlbmVzLCB1bmlxdWVfZ2VuZXM6ICtnLnVuaXF1ZV9nZW5lc30pKVxuSW5wdXRzLnRhYmxlKG15R2Vub21lcywge1xuICBjb2x1bW5zOiBbXCJpc29sYXRlX2lkXCIsIFwiZ2VudXNcIiwgXCJzcGVjaWVzXCIsIFwiZ2VuZXNcIiwgXCJ1bmlxdWVfZ2VuZXNcIiwgXCJnZW5vbWVfY29sdW1uXCJdLFxuICBoZWFkZXI6IHtpc29sYXRlX2lkOiBcIklzb2xhdGVcIiwgZ2VudXM6IFwiR2VudXNcIiwgc3BlY2llczogXCJTcGVjaWVzXCIsIGdlbmVzOiBcIkdlbmUgY2x1c3RlcnNcIiwgdW5pcXVlX2dlbmVzOiBcIk9ubHkgaW4gdGhpcyBnZW5vbWVcIiwgZ2Vub21lX2NvbHVtbjogXCJOYW1lIGluIHRoZSBydW5cIn0sXG4gIGZvcm1hdDoge2lzb2xhdGVfaWQ6IGlkID0+IGh0bC5odG1sYDxhIGhyZWY9XCJpc29sYXRlLmh0bWw/aWQ9JHtlbmNvZGVVUklDb21wb25lbnQoaWQpfVwiPiR7aWR9PC9hPmAsXG4gICAgICAgICAgIGdlbnVzOiBnID0+IGcgPyBodGwuaHRtbGA8aT4ke2d9PC9pPmAgOiBcIlwiLCBzcGVjaWVzOiBzID0+IHMgPyBodGwuaHRtbGA8aT4ke3N9PC9pPmAgOiBcIlwifSxcbiAgc29ydDogXCJnZW5lc1wiLCByZXZlcnNlOiB0cnVlLCByb3dzOiAxNSwgc2VsZWN0OiBmYWxzZSwgbGF5b3V0OiBcImF1dG9cIlxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNCIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImdlbmVzID0gZDMuY3N2KGBkYXRhL3Bhbmdlbm9tZS8ke3J1bi5ydW59X2dlbmVzLmNzdmAsIGQgPT4gKHtnZW5lOiBkLmdlbmUsIGFubm90YXRpb246IGQuYW5ub3RhdGlvbiA9PT0gXCJOQVwiID8gXCJcIiA6IGQuYW5ub3RhdGlvbiwgbl9nZW5vbWVzOiArZC5uX2dlbm9tZXMsIGNhdGVnb3J5OiBkLmNhdGVnb3J5LnJlcGxhY2UoXCJfXCIsIFwiIFwiKX0pKVxudmlld29mIG1pbkdlbm9tZXMgPSBJbnB1dHMucmFuZ2UoWzEsICtydW4uZ2Vub21lc10sIHtsYWJlbDogXCJQcmVzZW50IGluIGF0IGxlYXN0IHRoaXMgbWFueSBnZW5vbWVzXCIsIHN0ZXA6IDEsIHZhbHVlOiAyfSlcbnZpZXdvZiBmb3VuZCA9IElucHV0cy5zZWFyY2goZ2VuZXMuZmlsdGVyKGcgPT4gZy5uX2dlbm9tZXMgPj0gbWluR2Vub21lcyksIHtwbGFjZWhvbGRlcjogXCJTZWFyY2ggZ2VuZSBuYW1lIG9yIGFubm90YXRpb27igKZcIiwgd2lkdGg6IDQwMH0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTUiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtZGAqKiR7Zm91bmQubGVuZ3RoLnRvTG9jYWxlU3RyaW5nKCl9KiogZ2VuZSBjbHVzdGVycyBzaG93bmBcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtNiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IklucHV0cy50YWJsZShmb3VuZCwge1xuICBjb2x1bW5zOiBbXCJnZW5lXCIsIFwiYW5ub3RhdGlvblwiLCBcIm5fZ2Vub21lc1wiLCBcImNhdGVnb3J5XCJdLFxuICBoZWFkZXI6IHtnZW5lOiBcIkdlbmUgY2x1c3RlclwiLCBhbm5vdGF0aW9uOiBcIkFubm90YXRpb25cIiwgbl9nZW5vbWVzOiBcIkdlbm9tZXNcIiwgY2F0ZWdvcnk6IFwiQ2F0ZWdvcnlcIn0sXG4gIHNvcnQ6IFwibl9nZW5vbWVzXCIsIHJldmVyc2U6IHRydWUsIHJvd3M6IDI1LCBzZWxlY3Q6IGZhbHNlLCBsYXlvdXQ6IFwiYXV0b1wiXG59KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdydW4nKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnbWluR2Vub21lcycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdmb3VuZCcpIn1dfQ==
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/DBrache\.github\.io\/ZM-PGPR-isolate-collection\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Rough draft for lab review. Built from tidy tables in <code>data/</code>; see About the data.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

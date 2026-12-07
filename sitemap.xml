@@ -1,31 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/metabolism.html</loc>
-    <lastmod>2026-12-07T18:06:30.777Z</lastmod>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/pangenome.html</loc>
+    <lastmod>2026-12-07T18:16:29.397Z</lastmod>
   </url>
   <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/isolate.html</loc>
-    <lastmod>2026-12-07T18:09:31.542Z</lastmod>
-  </url>
-  <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/genomes.html</loc>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/isolates.html</loc>
     <lastmod>2026-12-07T18:01:23.800Z</lastmod>
-  </url>
-  <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/about.html</loc>
-    <lastmod>2026-12-07T18:09:31.543Z</lastmod>
-  </url>
-  <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/assays.html</loc>
-    <lastmod>2026-12-07T03:52:48.623Z</lastmod>
   </url>
   <url>
     <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/index.html</loc>
     <lastmod>2026-12-07T04:39:53.783Z</lastmod>
   </url>
   <url>
-    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/isolates.html</loc>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/assays.html</loc>
+    <lastmod>2026-12-07T03:52:48.623Z</lastmod>
+  </url>
+  <url>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/about.html</loc>
+    <lastmod>2026-12-07T18:16:29.399Z</lastmod>
+  </url>
+  <url>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/genomes.html</loc>
     <lastmod>2026-12-07T18:01:23.800Z</lastmod>
+  </url>
+  <url>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/isolate.html</loc>
+    <lastmod>2026-12-07T18:16:29.398Z</lastmod>
+  </url>
+  <url>
+    <loc>https://DBrache.github.io/ZM-PGPR-isolate-collection/metabolism.html</loc>
+    <lastmod>2026-12-07T18:06:30.777Z</lastmod>
   </url>
 </urlset>
